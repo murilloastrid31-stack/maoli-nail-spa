@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a2f27">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Maoli Nail Spa">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="imagenes/icono-app-192.png">
+    <title>Maoli Nail Spa | Manicure, Pedicure y Diseños en Yopal</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%23fcf8f6'/><path d='M14 24 A28 20 0 0 1 66 22' fill='none' stroke='%23a47864' stroke-width='2.4' stroke-linecap='round'/><path d='M14 56 A28 20 0 0 0 66 54' fill='none' stroke='%23a47864' stroke-width='2.4' stroke-linecap='round'/><path d='M65 14 L67 20 L73 22 L67 24 L65 30 L63 24 L57 22 L63 20 Z' fill='%238f4e56'/><text x='40' y='49' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ba8b8c'>MO</text></svg>">
+    <meta name="description" content="Manicure, pedicure spa y diseños reales en Maoli Nail Spa. Atención en salón o a domicilio en Yopal.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/inicio-dinamico.css">
+    <link rel="stylesheet" href="css/presentaciones.css">
+</head>
+
+<body>
+
+    <!-- Barra superior de anuncios rotativa -->
+    <div class="barra-anuncios" role="region" aria-label="Avisos del salón">
+        <div class="contenedor barra-anuncios-inner">
+            <button type="button" id="anuncio-ant" class="btn-anuncio" aria-label="Aviso anterior">‹</button>
+            <span id="anuncio-texto" class="anuncio-texto">8VO SERVICIO GRATIS · Active su tarjeta con su celular y acumule sellos</span>
+            <button type="button" id="anuncio-sig" class="btn-anuncio" aria-label="Aviso siguiente">›</button>
+        </div>
+    </div>
+
+    <!-- Encabezado fijo de 2 niveles en ciruela profundo -->
+    <header>
+        <div class="header-nivel-1">
+            <div class="contenedor barra">
+                <!-- Izquierda móvil: menú + lupa -->
+                <div class="izquierda-movil">
+                    <button type="button" id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil-panel">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                    </button>
+                    <button type="button" id="btn-buscar-movil" class="btn-menu-movil" aria-label="Buscar servicio o diseño" aria-expanded="false" aria-controls="buscador-movil-caja">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                    </button>
+                </div>
+
+                <!-- Buscador rápido escritorio -->
+                <div class="buscador-header">
+                    <label class="buscador-campo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                        <input type="search" class="buscador-input" placeholder="¿Busca manicure, francesa o 3D?" aria-label="Buscar servicio o diseño">
+                    </label>
+                    <div class="resultados-busqueda" hidden></div>
+                </div>
+
+                <!-- Logo centrado -->
+                <a class="logo" href="index.html">
+                    <svg class="logo-svg" viewBox="0 0 120 84" aria-hidden="true">
+                        <path class="logo-aro" d="M18 24 A46 32 0 0 1 102 20" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="logo-aro" d="M18 62 A46 32 0 0 0 102 60" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="logo-estrella" d="M100 12 L103 20 L111 23 L103 26 L100 34 L97 26 L89 23 L97 20 Z"/>
+                        <path class="logo-estrella" d="M19 52 L21 57 L26 59 L21 61 L19 66 L17 61 L12 59 L17 57 Z" opacity="0.85"/>
+                        <text class="logo-mo" x="60" y="51" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-weight="700">MO</text>
+                    </svg>
+                    <span class="logo-texto">
+                        <span class="logo-script">Maoli</span>
+                        <span class="logo-sub">Nail Spa</span>
+                    </span>
+                </a>
+
+                <!-- Utilidades derechas -->
+                <div class="acciones">
+                    <a id="btn-auth" class="util-link" href="login.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/></svg>
+                        <span id="texto-auth" class="util-texto">Mi tarjeta</span>
+                        <span id="badge-sellos-nav" class="badge-contador">GRATIS</span>
+                    </a>
+                    <a class="util-link" href="reservar.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="11" x2="21" y2="11"/></svg>
+                        <span class="util-texto">Pedir cita</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buscador desplegable en celular -->
+        <div id="buscador-movil-caja" class="buscador-movil-caja">
+            <div class="buscador-header">
+                <label class="buscador-campo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                    <input type="search" class="buscador-input" placeholder="Buscar servicio, diseño o precio..." aria-label="Buscar servicio o diseño en celular">
+                </label>
+                <div class="resultados-busqueda" hidden></div>
+            </div>
+        </div>
+
+        <!-- Segundo nivel escritorio -->
+        <div class="header-nivel-2">
+            <div class="contenedor">
+                <nav aria-label="Principal">
+                    <a class="nav-destacado" href="login.html">8vo Servicio Gratis</a>
+                    <a class="activo" href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios y precios</a>
+                    <a href="guia-formas.html">Guía de formas</a>
+                    <a href="disenos.html">Diseños reales</a>
+                    <a href="disenador.html">Crea tu diseño</a>
+                    <a href="cuidado.html">Cuidado</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a class="nav-destacado-laca" href="reservar.html">Pedir cita</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="menu-movil-panel" class="menu-movil-panel" aria-label="Menú móvil">
+            <a class="cta-movil" href="reservar.html">Pedir cita en 3 pasos <span>→</span></a>
+            <a class="destacado-movil" href="login.html">Mi tarjeta (8vo servicio gratis) <span>→</span></a>
+            <a href="disenador.html">Crea tu diseño (Mano interactiva) <span>→</span></a>
+            <a class="activo" href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios y precios</a>
+            <a href="guia-formas.html">Guía de formas</a>
+            <a href="disenos.html">Diseños reales</a>
+            <a href="cuidado.html">Cuidado de uñas</a>
+            <a href="nosotros.html">Sobre el spa</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO PANORÁMICO DINÁMICO -->
+        <section class="hero-panoramico" aria-roledescription="carrusel" aria-label="Destacados Maoli Nail Spa">
+            <div class="hero-track">
+                <!-- Slide 1 -->
+                <div class="hero-slide hero-slide-1 activo" aria-label="Diapositiva 1 de 3">
+                    <div class="contenedor hero-slide-grid">
+                        <div>
+                            <span class="hero-pill-estado">Salón y domicilio en Yopal</span>
+                            <h1>Sus manos merecen <em>una pausa real</em></h1>
+                            <p>Manicure spa, semipermanente y diseños hechos a mano con trabajos 100 % reales. Pida su turno en 3 pasos o hable directo por WhatsApp.</p>
+                            <div class="hero-cta-fila">
+                                <a class="boton pop" href="reservar.html">Pedir cita ahora →</a>
+                                <a class="boton rosa-claro" href="tel:+573142543018">Llamar 314 254 3018</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual-par">
+                            <div class="hero-marco-foto">
+                                <img src="imagenes/reales/trabajo-12.jpeg" alt="Manicure natural con pétalos blancos pintados a mano">
+                            </div>
+                            <div class="hero-marco-foto secundaria">
+                                <img src="imagenes/reales/trabajo-05.jpeg" alt="Francesa blanca con flor 3D y marco dorado">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide hero-slide-2" aria-label="Diapositiva 2 de 3">
+                    <div class="contenedor hero-slide-grid">
+                        <div>
+                            <span class="hero-pill-estado">Tarjeta de beneficios activa</span>
+                            <h1>Su octavo servicio es <em>totalmente GRATIS</em></h1>
+                            <p>Cada cita confirmada suma un sello automático con su celular. Al completar 7 visitas, su octavo servicio va por nuestra cuenta.</p>
+                            <div class="hero-cta-fila">
+                                <a class="boton pop" href="login.html">Ver mi tarjeta de sellos →</a>
+                                <a class="boton blanco" href="disenador.html">Probar mano interactiva</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual-par">
+                            <div class="hero-marco-foto">
+                                <img src="imagenes/reales/trabajo-18.jpg" alt="Uñas almendradas rosa con flores blancas y marco dorado">
+                            </div>
+                            <div class="hero-marco-foto secundaria">
+                                <img src="imagenes/reales/trabajo-16.jpg" alt="Uñas cuadradas con flor 3D rosa y francesa blanca">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="hero-slide hero-slide-3" aria-label="Diapositiva 3 de 3">
+                    <div class="contenedor hero-slide-grid">
+                        <div>
+                            <span class="hero-pill-estado">Descanso completo para manos y pies</span>
+                            <h1>Pedicure spa y <em>tarde con amigas</em></h1>
+                            <p>Sales tibias, exfoliación suave, masaje relajante y esmaltado duradero. Ideal para renovar sus pies o celebrar un cumpleaños.</p>
+                            <div class="hero-cta-fila">
+                                <a class="boton pop" href="reservar.html?servicio=Pedicure+Spa+Profundo">Reservar pedicure →</a>
+                                <a class="boton rosa-claro" href="disenos.html">Explorar galería</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual-par">
+                            <div class="hero-marco-foto">
+                                <img src="imagenes/pedicure/pedicure-07.jpg" data-slides="imagenes/pedicure/pedicure-07.jpg,imagenes/pedicure/pedicure-04.jpg,imagenes/pedicure/pedicure-01.jpg,imagenes/pedicure/pedicure-05.jpg" alt="Pedicure spa con exfoliación de sales tibias y francesa blanca">
+                            </div>
+                            <div class="hero-marco-foto secundaria">
+                                <img src="imagenes/pedicure/pedicure-03.jpg" data-slides="imagenes/pedicure/pedicure-03.jpg,imagenes/pedicure/pedicure-02.jpg,imagenes/pedicure/pedicure-06.jpg,imagenes/pedicure/pedicure-08.jpg" alt="Pedicure spa con flores 3D y francesa limpia">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-controles">
+                <div class="contenedor hero-controles-inner">
+                    <div class="hero-flechas">
+                        <button type="button" id="hero-ant" class="hero-btn-flecha" aria-label="Diapositiva anterior">‹</button>
+                        <button type="button" id="hero-sig" class="hero-btn-flecha" aria-label="Diapositiva siguiente">›</button>
+                    </div>
+                    <div class="hero-barra-progreso" role="group" aria-label="Seleccionar diapositiva">
+                        <button type="button" class="hero-segmento activo" aria-label="Diapositiva 1" aria-pressed="true"></button>
+                        <button type="button" class="hero-segmento" aria-label="Diapositiva 2" aria-pressed="false"></button>
+                        <button type="button" class="hero-segmento" aria-label="Diapositiva 3" aria-pressed="false"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CARRIL CIRCULAR ESTILO HISTORIAS (Acceso rápido visual) -->
+        <section class="franja-historias" aria-label="Accesos rápidos por estilo">
+            <div class="contenedor">
+                <div class="historias-rail">
+                    <a class="historia-item" href="servicios.html#srv-manicure">
+                        <div class="historia-aro"><img src="imagenes/reales/trabajo-12.jpeg" alt="Manicure Spa"></div>
+                        <span>Manicure Spa</span>
+                    </a>
+                    <a class="historia-item" href="servicios.html#srv-semi">
+                        <div class="historia-aro"><img src="imagenes/reales/trabajo-03.jpeg" alt="Semipermanente"></div>
+                        <span>Semipermanente</span>
+                    </a>
+                    <a class="historia-item" href="servicios.html#srv-pedicure">
+                        <div class="historia-aro"><img src="imagenes/pedicure/pedicure-05.jpg" alt="Pedicure Spa"></div>
+                        <span>Pedicure Spa</span>
+                    </a>
+                    <a class="historia-item" href="disenos.html">
+                        <div class="historia-aro"><img src="imagenes/reales/trabajo-05.jpeg" alt="Flores y 3D"></div>
+                        <span>Flores y 3D</span>
+                    </a>
+                    <a class="historia-item" href="disenos.html">
+                        <div class="historia-aro"><img src="imagenes/reales/trabajo-09.jpeg" alt="Francesas"></div>
+                        <span>Francesas</span>
+                    </a>
+                    <a class="historia-item" href="guia-formas.html">
+                        <div class="historia-aro"><img src="imagenes/reales/trabajo-07.jpeg" alt="Guía de formas"></div>
+                        <span>Guía de formas</span>
+                    </a>
+                    <a class="historia-item" href="disenador.html">
+                        <div class="historia-aro"><img src="imagenes/reales/trabajo-18.jpg" alt="Crea tu diseño"></div>
+                        <span>Crea tu diseño</span>
+                    </a>
+                    <a class="historia-item" href="login.html">
+                        <div class="historia-aro"><img src="imagenes/reales/trabajo-06.jpeg" alt="8va cita gratis"></div>
+                        <span>8va cita GRATIS</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BANDA OSCURA PUNTEADA DE CAMPAÑA + CARRUSEL FILTRABLE -->
+        <section class="banda-oscura banda-campana" aria-label="Servicios favoritos del salón">
+            <div class="contenedor">
+                <div class="campana-cabecera">
+                    <div>
+                        <span class="etiqueta-inclinada">Elija su tratamiento</span>
+                        <h2 class="campana-titulo">MAOLI <span>FAVORITOS</span></h2>
+                        <p class="campana-sub">Precios claros, duración real y reserva en menos de un minuto.</p>
+                    </div>
+                    <div class="insignias-promo" aria-hidden="true">
+                        <span class="forma-badge ovalo">8VA CITA GRATIS</span>
+                        <span class="forma-badge pildora">SALÓN O DOMICILIO</span>
+                        <span class="forma-badge sello">DESDE $15.000</span>
+                    </div>
+                </div>
+
+                <div class="fila-filtros-rail">
+                    <div class="filtros-pildoras" role="group" aria-label="Filtrar servicios">
+                        <button type="button" class="filtro-pill activo" data-cat="todos" aria-pressed="true">Todos</button>
+                        <button type="button" class="filtro-pill" data-cat="manos" aria-pressed="false">Manos</button>
+                        <button type="button" class="filtro-pill" data-cat="pies" aria-pressed="false">Pies</button>
+                        <button type="button" class="filtro-pill" data-cat="acrilicas" aria-pressed="false">Acrílicas</button>
+                        <button type="button" class="filtro-pill" data-cat="nailart" aria-pressed="false">Nail Art</button>
+                    </div>
+                    <div class="rail-controles">
+                        <button type="button" id="rail-servicios-ant" class="btn-rail" aria-label="Desplazar servicios a la izquierda">‹</button>
+                        <button type="button" id="rail-servicios-sig" class="btn-rail" aria-label="Desplazar servicios a la derecha">›</button>
+                    </div>
+                </div>
+
+                <div id="rail-servicios" class="rail-tarjetas">
+                    <article class="card-conversion" data-categoria="manos">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante">Más pedido</span>
+                                <img src="imagenes/reales/trabajo-03.jpeg" alt="Esmaltado Semipermanente con brillo firme">
+                            </div>
+                            <span class="chip-categoria">60 min · Brillo 21 días</span>
+                            <h3>Semipermanente Gel</h3>
+                            <div class="card-precio-fila">
+                                <strong>$60.000</strong>
+                                <small>Salón o casa</small>
+                            </div>
+                        </div>
+                        <a class="boton" href="reservar.html?servicio=Esmaltado+Semipermanente">Reservar ahora →</a>
+                    </article>
+
+                    <article class="card-conversion" data-categoria="manos">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante suave">Clásico</span>
+                                <img src="imagenes/reales/trabajo-12.jpeg" alt="Manicure Spa tradicional natural">
+                            </div>
+                            <span class="chip-categoria">45 min · Exfoliación</span>
+                            <h3>Manicure Spa</h3>
+                            <div class="card-precio-fila">
+                                <strong>$45.000</strong>
+                                <small>Uña natural</small>
+                            </div>
+                        </div>
+                        <a class="boton" href="reservar.html?servicio=Manicure+Spa">Reservar ahora →</a>
+                    </article>
+
+                    <article class="card-conversion" data-categoria="pies">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante">Relajante</span>
+                                <img src="imagenes/pedicure/pedicure-04.jpg" data-slides="imagenes/pedicure/pedicure-04.jpg,imagenes/pedicure/pedicure-07.jpg,imagenes/pedicure/pedicure-01.jpg,imagenes/pedicure/pedicure-02.jpg,imagenes/pedicure/pedicure-03.jpg,imagenes/pedicure/pedicure-05.jpg,imagenes/pedicure/pedicure-06.jpg,imagenes/pedicure/pedicure-08.jpg" alt="Pedicure Spa Profundo con espuma tibia, sales y diseño en pies">
+                            </div>
+                            <span class="chip-categoria">60 min · Sales tibias</span>
+                            <h3>Pedicure Spa Profundo</h3>
+                            <div class="card-precio-fila">
+                                <strong>$55.000</strong>
+                                <small>Masaje incluido</small>
+                            </div>
+                        </div>
+                        <a class="boton" href="reservar.html?servicio=Pedicure+Spa+Profundo">Reservar ahora →</a>
+                    </article>
+
+                    <article class="card-conversion" data-categoria="manos,acrilicas">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante suave">Larga duración</span>
+                                <img src="imagenes/reales/trabajo-06.jpeg" alt="Extensiones Acrílicas esculpidas">
+                            </div>
+                            <span class="chip-categoria">90 min · Gel incluido</span>
+                            <h3>Extensiones Acrílicas</h3>
+                            <div class="card-precio-fila">
+                                <strong>$95.000</strong>
+                                <small>Largo a medida</small>
+                            </div>
+                        </div>
+                        <a class="boton" href="reservar.html?servicio=Extensiones+Acr%C3%ADlicas">Reservar ahora →</a>
+                    </article>
+
+                    <article class="card-conversion" data-categoria="manos,nailart">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante">A mano alzada</span>
+                                <img src="imagenes/reales/trabajo-05.jpeg" alt="Nail Art Personalizado con flores 3D">
+                            </div>
+                            <span class="chip-categoria">Complemento decorativo</span>
+                            <h3>Nail Art Personalizado</h3>
+                            <div class="card-precio-fila">
+                                <strong>Desde $15.000</strong>
+                                <small>Según diseño</small>
+                            </div>
+                        </div>
+                        <a class="boton" href="reservar.html?servicio=Nail+Art+Personalizado">Reservar ahora →</a>
+                    </article>
+
+                    <article class="card-conversion" data-categoria="manos,pies">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante suave">Hidratación</span>
+                                <img src="imagenes/parafina/parafina-04.jpg" data-slides="imagenes/parafina/parafina-04.jpg,imagenes/parafina/parafina-03.jpg,imagenes/parafina/parafina-01.jpg,imagenes/parafina/parafina-02.jpg" alt="Baño de Parafina tibia hidratante para manos y pies">
+                            </div>
+                            <span class="chip-categoria">25 min · Vitaminas A y E</span>
+                            <h3>Baño de Parafina</h3>
+                            <div class="card-precio-fila">
+                                <strong>$25.000</strong>
+                                <small>Manos o pies</small>
+                            </div>
+                        </div>
+                        <a class="boton" href="reservar.html?servicio=Ba%C3%B1o+de+Parafina">Reservar ahora →</a>
+                    </article>
+                </div>
+
+                <div class="progreso-rail" aria-hidden="true">
+                    <div id="progreso-servicios" class="progreso-rail-fill"></div>
+                </div>
+
+                <div class="pie-rail">
+                    <a class="boton" href="servicios.html">Ver toda la carta de servicios ↗</a>
+                    <small id="contador-servicios">Mostrando 6 de 6 opciones disponibles</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BANNER HORIZONTAL CONTENIDO (Mano interactiva + Guía de formas) -->
+        <section class="franja-guia-banner">
+            <div class="contenedor">
+                <div class="banner-guia-card">
+                    <div>
+                        <span class="kicker">Nuevo · Exclusivo clientas registradas</span>
+                        <h2>Diseñe sus uñas en nuestra mano interactiva</h2>
+                        <p>Pruebe formas, tonos de piel, francesas, flores 3D y pincel libre como un juego mientras recibe asesoría de servicio y precio estimado.</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                            <a class="boton pop" href="disenador.html">Abrir mano interactiva →</a>
+                            <a class="boton suave" href="guia-formas.html">Probar guía de formas</a>
+                        </div>
+                    </div>
+                    <div class="banner-guia-fotos">
+                        <img src="imagenes/reales/trabajo-18.jpg" alt="Uñas almendradas rosa con flores y marco dorado">
+                        <img src="imagenes/reales/trabajo-24.jpg" alt="Uñas almendradas con francesa blanca y flores">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SPOTLIGHT 50/50 + TRÍO DE DISEÑOS ESTRELLA -->
+        <section class="banda-oscura banda-spotlight" aria-label="Diseños destacados del salón">
+            <div class="contenedor">
+                <div class="spotlight-top">
+                    <div>
+                        <span class="etiqueta-inclinada">Trabajos reales · Maoli Yopal</span>
+                        <h2>Diseños que se roban <em>todas las miradas</em></h2>
+                        <p>Elija uno de nuestros trabajos reales y lo dejamos anotado de una vez en su cita.</p>
+                    </div>
+                    <a class="enlace-subrayado-claro" href="disenos.html">Ver los 30 diseños ↗</a>
+                </div>
+
+                <article class="spotlight-card">
+                    <div class="spotlight-media">
+                        <span class="pill-flotante">Trabajo estrella</span>
+                        <img src="imagenes/reales/trabajo-05.jpeg" alt="Francesa cuadrada blanca con flores 3D y borde dorado">
+                    </div>
+                    <div class="spotlight-info">
+                        <span class="tag-oscuro">El favorito para eventos y bodas</span>
+                        <h3>Francesa Cuadrada con Flor 3D y Dorado</h3>
+                        <p>Puntas francesas definidas con flores en relieve hechas a mano, destellos finos y marco dorado delicado.</p>
+                        <div class="spotlight-precio">Desde $75.000</div>
+                        <span class="spotlight-beneficio">Suma 1 sello directo hacia su 8vo servicio GRATIS</span>
+                        <a class="boton pop" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Francesa+con+flor+3D+y+dorado">Pedir este diseño ↗</a>
+                    </div>
+                </article>
+
+                <div class="rail-tres">
+                    <article class="card-conversion">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante">Mano alzada</span>
+                                <img src="imagenes/reales/trabajo-11.jpeg" alt="Diseño artístico de catrina rosa y telaraña">
+                            </div>
+                            <span class="chip-categoria">Arte personalizado</span>
+                            <h3>Catrina Rosa y Telaraña</h3>
+                            <div class="card-precio-fila">
+                                <strong>Desde $70.000</strong>
+                                <small>Uña corta o media</small>
+                            </div>
+                        </div>
+                        <a class="boton pop" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Catrina+rosa+y+telara%C3%B1a">Pedir este diseño →</a>
+                    </article>
+
+                    <article class="card-conversion">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante suave">Color alegre</span>
+                                <img src="imagenes/reales/trabajo-02.jpeg" alt="Diseño de margarita, jirafa y francesa amarilla">
+                            </div>
+                            <span class="chip-categoria">Estilo divertido</span>
+                            <h3>Margarita, Jirafa y Francesa</h3>
+                            <div class="card-precio-fila">
+                                <strong>Desde $70.000</strong>
+                                <small>Base pastel</small>
+                            </div>
+                        </div>
+                        <a class="boton pop" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Margarita+jirafa+y+francesa">Pedir este diseño →</a>
+                    </article>
+
+                    <article class="card-conversion">
+                        <div>
+                            <div class="card-media">
+                                <span class="pill-flotante">Tendencia</span>
+                                <img src="imagenes/reales/trabajo-13.jpeg" alt="Francesa animal print rosa y gatita">
+                            </div>
+                            <span class="chip-categoria">Juvenil y delicado</span>
+                            <h3>Animal Print Rosa y Gatita</h3>
+                            <div class="card-precio-fila">
+                                <strong>Desde $68.000</strong>
+                                <small>Acabado brillante</small>
+                            </div>
+                        </div>
+                        <a class="boton pop" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Animal+print+rosa+y+gatita">Pedir este diseño →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BANDA BLANCA CON PESTAÑAS SUBRAYADAS (Reset visual limpio) -->
+        <section class="banda-blanca-tabs" aria-label="Recomendados según la ocasión">
+            <div class="contenedor">
+                <div class="encabezado-centrado">
+                    <span class="kicker">Inspiración real</span>
+                    <h2>Recomendados según su ocasión</h2>
+                </div>
+
+                <div class="tabs-subrayadas" role="tablist" aria-label="Ocasiones">
+                    <button type="button" class="tab-linea activo" role="tab" aria-selected="true" data-ocasion="tab-diario">Diario y oficina</button>
+                    <button type="button" class="tab-linea" role="tab" aria-selected="false" data-ocasion="tab-fiesta">Fiesta y noche</button>
+                    <button type="button" class="tab-linea" role="tab" aria-selected="false" data-ocasion="tab-boda">Boda o gala</button>
+                    <button type="button" class="tab-linea" role="tab" aria-selected="false" data-ocasion="tab-viaje">Vacaciones</button>
+                </div>
+
+                <!-- Tab Diario -->
+                <div id="tab-diario" class="grid-editorial" role="tabpanel">
+                    <a class="card-editorial" href="reservar.html?servicio=Manicure+Spa&diseno=Base+nude+y+flores+blancas">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Natural</span>
+                            <img src="imagenes/reales/trabajo-12.jpeg" alt="Base nude con flores blancas">
+                        </div>
+                        <span class="editorial-micro">Uña corta</span>
+                        <h3>Base nude y pétalos blancos</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Esmaltado+Semipermanente&diseno=Francesa+pastel+con+corazones">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Cómodo</span>
+                            <img src="imagenes/reales/trabajo-03.jpeg" alt="Francesa pastel corta">
+                        </div>
+                        <span class="editorial-micro">Semipermanente</span>
+                        <h3>Francesa pastel corta</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Manicure+Spa&diseno=Francesa+limpia">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Clásico</span>
+                            <img src="imagenes/manicure_natural.jpg" alt="Francesa clásica limpia">
+                        </div>
+                        <span class="editorial-micro">Oficina</span>
+                        <h3>Francesa clásica limpia</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Francesa+cl%C3%A1sica+y+flor+roja">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Sutil</span>
+                            <img src="imagenes/reales/trabajo-09.jpeg" alt="Francesa blanca y flor roja">
+                        </div>
+                        <span class="editorial-micro">Cuadrada suave</span>
+                        <h3>Francesa blanca y flor cereza</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                </div>
+
+                <!-- Tab Fiesta -->
+                <div id="tab-fiesta" class="grid-editorial" role="tabpanel" hidden>
+                    <a class="card-editorial" href="reservar.html?servicio=Esmaltado+Semipermanente&diseno=Almendradas+rojo+y+copos">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Brillante</span>
+                            <img src="imagenes/reales/trabajo-07.jpeg" alt="Almendradas rojo brillante">
+                        </div>
+                        <span class="editorial-micro">Almendradas</span>
+                        <h3>Rojo intenso escarchado</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Catrina+rosa+y+telara%C3%B1a">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Arte</span>
+                            <img src="imagenes/reales/trabajo-11.jpeg" alt="Catrina rosa a mano alzada">
+                        </div>
+                        <span class="editorial-micro">Mano alzada</span>
+                        <h3>Catrina rosa y francesa</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Esmaltado+Semipermanente&diseno=Almendradas+en+tono+cereza">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Noche</span>
+                            <img src="imagenes/reales/trabajo-08.jpeg" alt="Almendradas tono cereza">
+                        </div>
+                        <span class="editorial-micro">Efecto brillo</span>
+                        <h3>Almendradas tono cereza</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Relieve+y+detalle+fino">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">3D</span>
+                            <img src="imagenes/reales/trabajo-10.jpeg" alt="Diseño artístico con brillo">
+                        </div>
+                        <span class="editorial-micro">Destacado</span>
+                        <h3>Diseño nocturno con destellos</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                </div>
+
+                <!-- Tab Boda -->
+                <div id="tab-boda" class="grid-editorial" role="tabpanel" hidden>
+                    <a class="card-editorial" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Francesa+con+flor+3D+y+dorado">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Gala</span>
+                            <img src="imagenes/reales/trabajo-05.jpeg" alt="Francesa con flor 3D y marco dorado">
+                        </div>
+                        <span class="editorial-micro">Relieve 3D</span>
+                        <h3>Francesa con flor y oro</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Pedicure+Spa+Profundo&diseno=Pedicure+nude+con+flores+y+oro">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Pedicure</span>
+                            <img src="imagenes/pedicure/pedicure-01.jpg" data-slides="imagenes/pedicure/pedicure-01.jpg,imagenes/pedicure/pedicure-03.jpg,imagenes/pedicure/pedicure-05.jpg,imagenes/pedicure/pedicure-08.jpg" alt="Pedicure floral con flores 3D y francesa">
+                        </div>
+                        <span class="editorial-micro">Pies listos</span>
+                        <h3>Pedicure floral con francesa</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Francesa+cuadrada+y+relieve">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Dorado</span>
+                            <img src="imagenes/reales/trabajo-06.jpeg" alt="Francesa cuadrada y relieve">
+                        </div>
+                        <span class="editorial-micro">Elegante</span>
+                        <h3>Francesa cuadrada y borde oro</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Manicure+Spa&diseno=Ovaladas+perladas">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Perladas</span>
+                            <img src="imagenes/ovaladas.jpg" alt="Uñas ovaladas perladas">
+                        </div>
+                        <span class="editorial-micro">Clásico suave</span>
+                        <h3>Ovaladas en brillo perla</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                </div>
+
+                <!-- Tab Viaje -->
+                <div id="tab-viaje" class="grid-editorial" role="tabpanel" hidden>
+                    <a class="card-editorial" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Margarita+jirafa+y+francesa">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Verano</span>
+                            <img src="imagenes/reales/trabajo-02.jpeg" alt="Margarita y francesa amarilla">
+                        </div>
+                        <span class="editorial-micro">Alegre</span>
+                        <h3>Margarita y punta amarilla</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Nail+Art+Personalizado&diseno=Animal+print+rosa+y+gatita">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Juvenil</span>
+                            <img src="imagenes/reales/trabajo-13.jpeg" alt="Animal print rosa">
+                        </div>
+                        <span class="editorial-micro">Color rosa</span>
+                        <h3>Animal print rosa y gatita</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Esmaltado+Semipermanente&diseno=Francesa+pastel+con+corazones">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Resistente</span>
+                            <img src="imagenes/reales/trabajo-03.jpeg" alt="Pasteles con corazones">
+                        </div>
+                        <span class="editorial-micro">21 días</span>
+                        <h3>Pasteles y corazones</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                    <a class="card-editorial" href="reservar.html?servicio=Esmaltado+Semipermanente&diseno=Cortas+resistentes">
+                        <div class="card-editorial-img">
+                            <span class="cinta-esquina">Práctico</span>
+                            <img src="imagenes/cuadradas_suavizadas.jpg" alt="Cuadradas suavizadas resistentes">
+                        </div>
+                        <span class="editorial-micro">Sin enganches</span>
+                        <h3>Cuadradas cortas suaves</h3>
+                        <span class="editorial-cta">Pedir cita →</span>
+                    </a>
+                </div>
+
+                <div class="centrado">
+                    <a class="boton" href="disenos.html">Ver catálogo completo de diseños</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DOS BLOQUES PROMOCIONALES A COLOR LADO A LADO -->
+        <section class="banda-split-promo" aria-label="Beneficios y atención directa">
+            <div class="contenedor">
+                <div class="grid-split-promo">
+                    <a class="tile-promo blush" href="login.html">
+                        <div>
+                            <span class="sub-promo">Tarjeta de clienta frecuente</span>
+                            <h3>SU 8VO SERVICIO ES TOTALMENTE GRATIS</h3>
+                            <p>Revise sus sellos y fechas tomadas ingresando solo su número de celular.</p>
+                        </div>
+                        <span class="tile-promo-link">Abrir mi tarjeta →</span>
+                    </a>
+
+                    <a class="tile-promo laca" href="disenador.html">
+                        <div>
+                            <span class="sub-promo">Solo para clientas registradas</span>
+                            <h3>PRUEBE LA MANO INTERACTIVA Y CREE SU DISEÑO</h3>
+                            <p>Combine colores, formas y detalles 3D antes de su cita y reciba asesoría al instante.</p>
+                        </div>
+                        <span class="tile-promo-link">Entrar al estudio interactivo →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. SALÓN Y DOMICILIO EN YOPAL -->
+        <section class="banda-salon" aria-label="Ubicación y horario">
+            <div class="contenedor grid-salon">
+                <div class="salon-ficha-visual">
+                    <img src="imagenes/pedicure/pedicure-07.jpg" data-slides="imagenes/pedicure/pedicure-07.jpg,imagenes/pedicure/pedicure-04.jpg,imagenes/pedicure/pedicure-05.jpg,imagenes/pedicure/pedicure-01.jpg" alt="Trabajo real de pedicure spa en Maoli Nail Spa">
+                    <div class="salon-datos">
+                        <div>
+                            <strong>Ciudad</strong>
+                            Yopal, Casanare
+                        </div>
+                        <div>
+                            <strong>Horario</strong>
+                            Lunes a sábado · 9:00 a.m. a 7:00 p.m.
+                        </div>
+                        <div>
+                            <strong>Higiene</strong>
+                            Herramientas esterilizadas en autoclave y limas nuevas.
+                        </div>
+                        <div>
+                            <strong>Atención directa</strong>
+                            +57 314 254 3018
+                        </div>
+                    </div>
+                </div>
+
+                <div class="salon-texto">
+                    <span class="etiqueta-inclinada">Salón y domicilio</span>
+                    <h2>Reserve en el salón o reciba la atención en su casa</h2>
+                    <p>Llevamos el kit completo y esterilizado hasta su dirección en Yopal, o la recibimos en un espacio tranquilo con música suave y sin filas.</p>
+                    <div class="salon-botones">
+                        <a class="boton pop" href="reservar.html">Agendar mi turno →</a>
+                        <a class="boton rosa-claro" href="nosotros.html">Conocer el spa</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONSEJOS MAOLI (3 columnas limpias sobre blanco) -->
+        <section class="banda-consejos" aria-label="Consejos y cuidado">
+            <div class="contenedor">
+                <div class="encabezado-centrado">
+                    <span class="kicker">Salud y cuidado</span>
+                    <h2>Consejos Maoli para sus uñas</h2>
+                </div>
+
+                <div class="grid-consejos">
+                    <a class="card-consejo" href="cuidado.html">
+                        <img src="imagenes/reales/trabajo-08.jpeg" alt="Uñas sanas y bien cuidadas">
+                        <span>Prevención</span>
+                        <h3>Señales de alerta antes de aplicar semipermanente o acrílico</h3>
+                    </a>
+                    <a class="card-consejo" href="cuidado.html">
+                        <img src="imagenes/reales/trabajo-09.jpeg" alt="Cuidado de cutículas e hidratación">
+                        <span>Rutina en casa</span>
+                        <h3>Cómo mantener sus cutículas suaves y evitar que la uña se abra</h3>
+                    </a>
+                    <a class="card-consejo" href="guia-formas.html">
+                        <img src="imagenes/reales/trabajo-01.jpeg" alt="Formas de uñas para manos activas">
+                        <span>Guía rápida</span>
+                        <h3>Qué forma de uña dura más si trabaja mucho con las manos</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contenedor">
+            <div class="cols">
+                <div>
+                    <a class="logo" href="index.html">
+                        <svg class="logo-svg" viewBox="0 0 120 84" aria-hidden="true">
+                            <path class="logo-aro" d="M18 24 A46 32 0 0 1 102 20" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                            <path class="logo-aro" d="M18 62 A46 32 0 0 0 102 60" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                            <path class="logo-estrella" d="M100 12 L103 20 L111 23 L103 26 L100 34 L97 26 L89 23 L97 20 Z"/>
+                            <path class="logo-estrella" d="M19 52 L21 57 L26 59 L21 61 L19 66 L17 61 L12 59 L17 57 Z" opacity="0.85"/>
+                            <text class="logo-mo" x="60" y="51" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-weight="700">MO</text>
+                        </svg>
+                        <span class="logo-texto">
+                            <span class="logo-script">Maoli</span>
+                            <span class="logo-sub">Nail Spa</span>
+                        </span>
+                    </a>
+                    <p>Yopal, Casanare<br>Lunes a sábado, 9:00 a.m. a 7:00 p.m.</p>
+                </div>
+                <div>
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="servicios.html#srv-manicure">Manicure Spa</a></li>
+                        <li><a href="servicios.html#srv-pedicure">Pedicure Spa Profundo</a></li>
+                        <li><a href="servicios.html#srv-semi">Semipermanente Gel</a></li>
+                        <li><a href="servicios.html#srv-acrilicas">Extensiones Acrílicas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Explorar</h4>
+                    <ul>
+                        <li><a href="disenos.html">Galería de diseños</a></li>
+                        <li><a href="disenador.html">Crea tu diseño</a></li>
+                        <li><a href="guia-formas.html">Guía de formas</a></li>
+                        <li><a href="login.html">Mi tarjeta (8vo gratis)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <div class="redes">
+                        <a href="https://wa.me/573142543018?text=Hola%20Maoli%20Nail%20Spa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <a href="https://www.instagram.com/maoli_nail_spa" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </div>
+                    <p>Línea directa: <a href="tel:+573142543018">+57 314 254 3018</a></p>
+                </div>
+            </div>
+
+            <div class="footer-pipes">
+                <a href="reservar.html">Reservar cita</a>
+                <span>|</span>
+                <a href="servicios.html">Precios</a>
+                <span>|</span>
+                <a href="guia-formas.html">Guía de formas</a>
+                <span>|</span>
+                <a href="disenos.html">Diseños</a>
+                <span>|</span>
+                <a href="cuidado.html">Salud de uñas</a>
+                <span>|</span>
+                <a href="nosotros.html">Sobre el spa</a>
+                <span>|</span>
+                <a href="admin-tarjetas.html">Acceso equipo</a>
+            </div>
+
+            <div class="copy">© 2026 Maoli Nail Spa · Yopal, Casanare. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <a class="boton-whatsapp-flotante" href="https://wa.me/573142543018?text=Hola%20Maoli%20Nail%20Spa,%20quisiera%20pedir%20una%20cita" target="_blank" rel="noopener noreferrer" aria-label="Escríbanos por WhatsApp al 314 254 3018">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.37C9.37 7.37 9.11 7.43 8.89 7.67C8.67 7.91 8.05 8.49 8.05 9.68C8.05 10.87 8.92 12.02 9.04 12.18C9.16 12.34 10.74 14.77 13.16 15.82C13.74 16.07 14.19 16.22 14.54 16.33C15.12 16.52 15.65 16.49 16.07 16.43C16.54 16.36 17.52 15.84 17.72 15.28C17.92 14.72 17.92 14.24 17.86 14.14C17.8 14.04 17.64 13.98 17.4 13.86C17.16 13.74 15.98 13.16 15.76 13.08C15.54 13 15.38 12.96 15.22 13.2C15.06 13.44 14.6 14.04 14.46 14.2C14.32 14.36 14.18 14.38 13.94 14.26C13.7 14.14 12.93 13.89 12.01 13.07C11.3 12.44 10.81 11.65 10.67 11.41C10.53 11.17 10.66 11.04 10.78 10.92C10.89 10.81 11.02 10.63 11.14 10.49C11.26 10.35 11.3 10.25 11.38 10.09C11.46 9.93 11.42 9.79 11.36 9.67C11.3 9.55 10.84 8.42 10.65 7.96C10.46 7.51 10.27 7.57 10.13 7.56C10 7.56 9.84 7.56 9.68 7.56L9.53 7.37Z"/></svg>
+        <span>WhatsApp</span>
+    </a>
+
+    <script src="js/fidelidad.js"></script>
+    <script src="js/inicio.js"></script>
+    <script src="js/presentaciones.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

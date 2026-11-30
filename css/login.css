@@ -1,0 +1,410 @@
+/* Estilos para inicio de sesión simple y tarjeta de membresía boutique */
+.seccion-auth {
+    padding: 56px 0 80px;
+}
+
+.caja-auth {
+    max-width: 560px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    background: var(--perla);
+    border: 1px solid var(--borde);
+    border-radius: 26px;
+    padding: 36px 32px;
+    box-shadow: var(--sombra);
+    transition: max-width 240ms var(--ease-out);
+}
+
+.caja-auth.modo-perfil {
+    max-width: 820px;
+}
+
+.pestanas-auth {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--secundario-suave);
+    padding: 6px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+}
+
+.pestana-auth {
+    min-height: 46px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: 600 0.95rem var(--texto);
+    color: var(--ciruela);
+    cursor: pointer;
+    transition: transform 150ms var(--ease-out), background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.pestana-auth:active {
+    transform: scale(0.97);
+}
+
+.pestana-auth.activa {
+    background: var(--perla);
+    color: var(--laca-oscura);
+    box-shadow: 0 4px 12px rgba(130, 56, 84, 0.1);
+}
+
+.formulario-auth {
+    display: grid;
+    gap: 18px;
+}
+
+.formulario-auth label {
+    font-weight: 600;
+    font-size: 0.96rem;
+    display: grid;
+    gap: 7px;
+    color: var(--ciruela);
+}
+
+.formulario-auth input,
+.formulario-auth select {
+    font: inherit;
+    min-height: 48px;
+    padding: 11px 15px;
+    border-radius: 14px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    color: var(--ciruela);
+    transition: border-color 160ms ease, box-shadow 180ms ease, background-color 160ms ease;
+}
+
+.formulario-auth input:focus,
+.formulario-auth select:focus {
+    border-color: var(--laca);
+    background: var(--perla);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(182, 70, 106, 0.14);
+}
+
+.formulario-auth[hidden] {
+    display: none;
+}
+
+.nota-auth {
+    font-size: 0.92rem;
+    color: var(--ciruela-suave);
+    line-height: 1.55;
+    margin-top: -4px;
+}
+
+.alerta-auth {
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    animation: fadeIn 220ms var(--ease-out);
+}
+
+.alerta-auth[hidden] {
+    display: none;
+}
+
+.alerta-auth.exito {
+    background: var(--champana-suave);
+    border: 1px solid var(--champana);
+    color: var(--ciruela);
+}
+
+.alerta-auth.error {
+    background: #fdf0f2;
+    border: 1px solid var(--laca);
+    color: var(--laca-oscura);
+}
+
+.perfil-guardado {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+}
+
+.perfil-guardado[hidden] {
+    display: none;
+}
+
+.perfil-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.perfil-identidad {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar-usuario {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: var(--champana-suave);
+    color: var(--laca-oscura);
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-family: var(--display);
+    font-weight: 700;
+    border: 1.5px solid var(--champana);
+    flex-shrink: 0;
+}
+
+.datos-usuario {
+    background: var(--secundario-suave);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    font-size: 0.94rem;
+}
+
+/* Tarjeta de membresía editorial (8 sellos + 30% descuento) */
+.tarjeta-beneficios {
+    background: linear-gradient(145deg, #fff9fb 0%, #faf1eb 100%);
+    border: 1.5px solid var(--champana);
+    border-radius: 24px;
+    padding: 24px;
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+    box-shadow: var(--sombra);
+}
+
+.beneficios-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.beneficios-top h3 {
+    font-size: 1.7rem;
+    color: var(--ciruela);
+}
+
+.badge-progreso {
+    background: var(--ciruela);
+    color: #fff;
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.badge-progreso.listo {
+    background: var(--laca);
+}
+
+.sellos-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+}
+
+.sello-item {
+    background: var(--perla);
+    border: 1.5px dashed var(--champana);
+    border-radius: 14px;
+    min-height: 70px;
+    min-width: 0;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 3px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ciruela-suave);
+    overflow-wrap: break-word;
+}
+
+.sello-item.completo {
+    background: var(--ciruela);
+    border-style: solid;
+    border-color: var(--ciruela);
+    color: #fff;
+}
+
+.sello-item.premio {
+    border-color: var(--laca);
+    color: var(--laca-oscura);
+    background: var(--perla);
+}
+
+.sello-item.premio.activo {
+    background: var(--laca);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(148, 48, 82, 0.25);
+}
+
+.sello-num {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.aviso-descuento {
+    background: var(--perla);
+    border-left: 4px solid var(--laca);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ciruela);
+}
+
+/* Tabla de servicios tomados */
+.bloque-historial {
+    min-width: 0;
+}
+
+.bloque-historial h3 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    color: var(--ciruela);
+}
+
+.tabla-contenedor {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+}
+
+.tabla-servicios {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    background: var(--perla);
+}
+
+.tabla-servicios th,
+.tabla-servicios td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+}
+
+.tabla-servicios th {
+    background: var(--secundario-suave);
+    color: var(--ciruela);
+    font-weight: 700;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tabla-servicios tr:last-child td {
+    border-bottom: 0;
+}
+
+.estado-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.estado-pill.confirmado {
+    background: var(--champana-suave);
+    border: 1px solid var(--champana);
+    color: var(--ciruela);
+}
+
+.estado-pill.pendiente {
+    background: var(--secundario-suave);
+    color: var(--laca-oscura);
+}
+
+.acciones-perfil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 720px) {
+    .caja-auth {
+        padding: 20px 14px;
+        border-radius: 20px;
+    }
+    .datos-usuario {
+        grid-template-columns: 1fr;
+    }
+    .tarjeta-beneficios {
+        padding: 16px 12px;
+        border-radius: 18px;
+    }
+    .sellos-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .sello-item {
+        min-height: 60px;
+        padding: 6px 2px;
+        font-size: 0.74rem;
+    }
+    .sello-num {
+        font-size: 1.1rem;
+    }
+    .tabla-contenedor {
+        border: 0;
+        border-radius: 0;
+        overflow-x: visible;
+    }
+    .tabla-servicios,
+    .tabla-servicios tbody {
+        display: grid;
+        gap: 10px;
+        width: 100%;
+    }
+    .tabla-servicios thead {
+        display: none;
+    }
+    .tabla-servicios tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 12px 14px;
+        border: 1px solid var(--borde);
+        border-radius: 14px;
+        background: var(--dominante);
+    }
+    .tabla-servicios td {
+        padding: 0;
+        border-bottom: 0;
+        font-size: 0.9rem;
+    }
+    .tabla-servicios td:first-child {
+        grid-column: 1 / -1;
+    }
+    .tabla-servicios td:last-child {
+        justify-self: end;
+    }
+    .estado-pill {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+    }
+}

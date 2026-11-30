@@ -1,0 +1,10 @@
+# Archivos internos de herramientas y sistema
+.agents/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de prueba antiguos no enlazados en el sitio
+deagoiset.html
+ejemplos-prueba.html
+logos-maoli.html

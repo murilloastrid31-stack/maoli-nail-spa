@@ -1,0 +1,848 @@
+/* Guía interactiva de cuidado, atlas visual de onicopatías y evaluador de síntomas */
+.atajos-cuidado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.atajo-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(250, 221, 225, 0.14);
+    border: 1px solid rgba(250, 221, 225, 0.34);
+    color: var(--rosa-claro);
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: background-color 160ms ease, color 160ms ease, transform 150ms var(--ease-out);
+}
+
+.atajo-chip:hover {
+    background: var(--rosa-claro);
+    color: var(--ciruela);
+    transform: translateY(-1px);
+}
+
+/* 1. Evaluador orientativo de síntomas */
+.banda-evaluador {
+    padding: 46px 0 36px;
+    background: var(--dominante);
+}
+
+.evaluador-caja {
+    background: var(--perla);
+    border: 1.5px solid var(--borde);
+    border-radius: 26px;
+    padding: 34px;
+    box-shadow: var(--sombra);
+    display: grid;
+    gap: 24px;
+}
+
+.evaluador-cabecera h2 {
+    margin-bottom: 10px;
+    color: var(--ciruela);
+}
+
+.evaluador-cabecera p {
+    color: var(--ciruela-suave);
+    max-width: 68ch;
+}
+
+.evaluador-cuerpo {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.evaluador-entrada {
+    display: grid;
+    gap: 18px;
+}
+
+.bloque-sintomas {
+    display: grid;
+    gap: 10px;
+}
+
+.sub-label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--ciruela);
+}
+
+.chips-sintomas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip-sintoma {
+    min-height: 38px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    color: var(--ciruela);
+    font: 600 0.84rem var(--texto);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out);
+}
+
+.chip-sintoma:hover {
+    border-color: var(--mocha);
+}
+
+.chip-sintoma.activo {
+    background: var(--ciruela);
+    border-color: var(--ciruela);
+    color: #fff;
+}
+
+.evaluador-entrada textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    font: inherit;
+    color: var(--ciruela);
+    resize: vertical;
+    min-height: 92px;
+}
+
+.evaluador-entrada textarea:focus {
+    outline: none;
+    border-color: var(--laca);
+    background: var(--perla);
+    box-shadow: 0 0 0 3px rgba(164, 120, 100, 0.22);
+}
+
+.ejemplos-rapidos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--gris);
+    font-weight: 700;
+}
+
+.btn-ejemplo {
+    border: 1px dashed var(--mocha);
+    background: var(--champana-suave);
+    color: var(--ciruela);
+    padding: 5px 11px;
+    border-radius: 10px;
+    font: 600 0.8rem var(--texto);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.btn-ejemplo:hover {
+    background: var(--rosa-claro);
+    border-style: solid;
+}
+
+.evaluador-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Panel de resultado del evaluador */
+.evaluador-resultado {
+    background: var(--ciruela-oscuro);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px;
+    min-height: 290px;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.resultado-vacio {
+    display: grid;
+    gap: 10px;
+    padding: 18px 8px;
+}
+
+.resultado-vacio strong {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    color: var(--rosa-claro);
+}
+
+.resultado-vacio p {
+    color: #eddcd8;
+    font-size: 0.95rem;
+}
+
+.match-principal {
+    display: grid;
+    gap: 14px;
+    animation: fadeIn 240ms var(--ease-out);
+}
+
+.match-top {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 16px;
+    align-items: center;
+}
+
+.match-top img {
+    width: 112px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid var(--rosa-medio);
+    background: var(--dominante);
+}
+
+.match-etiqueta {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+.match-etiqueta.alta {
+    background: var(--rosa-claro);
+    color: var(--ciruela);
+}
+
+.match-etiqueta.media {
+    background: var(--mocha);
+    color: #fff;
+}
+
+.match-top h3 {
+    font-size: 1.55rem;
+    color: #fff;
+    line-height: 1.15;
+}
+
+.match-sub {
+    font-size: 0.86rem;
+    color: var(--rosa-claro);
+    font-weight: 600;
+}
+
+.barra-similitud {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(250, 221, 225, 0.2);
+    overflow: hidden;
+}
+
+.barra-similitud-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--rosa-claro), var(--mocha));
+    transition: width 360ms var(--ease-out);
+}
+
+.coincidencias-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.coincidencia-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--rosa-claro);
+}
+
+.semaforo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.semaforo-pill.rojo {
+    background: rgba(186, 86, 94, 0.26);
+    border: 1px solid #e29da3;
+    color: #ffe8ea;
+}
+
+.semaforo-pill.ambar {
+    background: rgba(196, 146, 92, 0.26);
+    border: 1px solid #e7c299;
+    color: #fff4e4;
+}
+
+.semaforo-pill.verde {
+    background: rgba(111, 158, 122, 0.28);
+    border: 1px solid #b5d9be;
+    color: #ecfaef;
+}
+
+.match-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.otros-matches {
+    border-top: 1px solid rgba(250, 221, 225, 0.16);
+    padding-top: 12px;
+    display: grid;
+    gap: 8px;
+}
+
+.otros-matches small {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rosa-medio);
+    font-weight: 700;
+}
+
+.otro-match-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(250, 221, 225, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font: 600 0.86rem var(--texto);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 150ms ease;
+}
+
+.otro-match-btn:hover {
+    background: rgba(250, 221, 225, 0.16);
+}
+
+.aviso-medico {
+    background: var(--champana-suave);
+    border-left: 4px solid var(--laca);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    color: var(--ciruela);
+}
+
+/* 2. Atlas interactivo de onicopatías */
+.seccion-atlas {
+    padding: 52px 0 68px;
+    background: var(--perla);
+}
+
+.filtros-atlas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.filtro-atlas {
+    min-height: 42px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    color: var(--ciruela);
+    font: 700 0.88rem var(--texto);
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.filtro-atlas:hover {
+    border-color: var(--mocha);
+}
+
+.filtro-atlas.activo {
+    background: var(--ciruela);
+    border-color: var(--ciruela);
+    color: #fff;
+}
+
+/* Panel de detalle ampliado del atlas */
+.ficha-detalle-oni {
+    background: var(--dominante);
+    border: 1.5px solid var(--borde);
+    border-radius: 24px;
+    padding: 26px;
+    margin-bottom: 26px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 28px;
+    align-items: center;
+    box-shadow: var(--sombra);
+}
+
+.ficha-visual {
+    display: grid;
+    gap: 10px;
+}
+
+.ficha-visual img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1.5px solid var(--borde);
+    background: var(--perla);
+}
+
+.ficha-pie-img {
+    font-size: 0.8rem;
+    color: var(--gris);
+    text-align: center;
+    font-weight: 600;
+}
+
+.ficha-info {
+    display: grid;
+    gap: 14px;
+}
+
+.ficha-titulo-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ficha-titulo-fila h3 {
+    font-size: 1.9rem;
+    color: var(--ciruela);
+}
+
+.ficha-sub {
+    color: var(--ciruela-suave);
+    font-size: 0.96rem;
+}
+
+.ficha-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ficha-tab {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--borde);
+    background: var(--perla);
+    color: var(--ciruela);
+    font: 700 0.84rem var(--texto);
+    cursor: pointer;
+}
+
+.ficha-tab.activo {
+    background: var(--laca);
+    border-color: var(--laca);
+    color: #fff;
+}
+
+.ficha-lista {
+    background: var(--perla);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 16px 20px;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 0.93rem;
+    color: var(--ciruela-suave);
+}
+
+.ficha-lista li::before {
+    content: "• ";
+    color: var(--laca);
+    font-weight: 800;
+}
+
+.semaforo-claro {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.semaforo-claro.rojo {
+    background: #f8e1e3;
+    color: #7c262e;
+    border: 1px solid #d99ba1;
+}
+
+.semaforo-claro.ambar {
+    background: #f8ecd9;
+    color: #754b18;
+    border: 1px solid #dfc094;
+}
+
+.semaforo-claro.verde {
+    background: #e3f1e6;
+    color: #265934;
+    border: 1px solid #a7cca9;
+}
+
+/* Grilla de tarjetas de onicopatías */
+.grid-onicopatias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card-oni {
+    background: var(--perla);
+    border: 1.5px solid var(--borde);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 180ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 180ms ease;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+}
+
+.card-oni:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
+    border-color: var(--mocha);
+}
+
+.card-oni.activa {
+    border-color: var(--laca);
+    box-shadow: 0 0 0 3px rgba(143, 78, 86, 0.16);
+}
+
+.card-oni-media {
+    position: relative;
+    background: var(--dominante);
+    border-bottom: 1px solid var(--borde);
+}
+
+.card-oni-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.card-oni-body {
+    padding: 16px 18px 18px;
+    display: grid;
+    gap: 8px;
+}
+
+.card-oni-body h3 {
+    font-size: 1.32rem;
+    color: var(--ciruela);
+}
+
+.card-oni-body p {
+    font-size: 0.88rem;
+    color: var(--ciruela-suave);
+    line-height: 1.48;
+}
+
+.card-oni-ver {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--laca);
+    margin-top: 2px;
+}
+
+/* 3. Rutina interactiva y chequeo pre-cita */
+.grid-rutina-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.tarjeta-cuidado-interactiva {
+    background: var(--perla);
+    border: 1.5px solid var(--borde);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--sombra);
+    display: grid;
+    gap: 14px;
+}
+
+.tarjeta-cuidado-interactiva h2 {
+    font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+    margin-bottom: 0;
+}
+
+.sub-cuidado {
+    color: var(--ciruela-suave);
+    font-size: 0.94rem;
+}
+
+.checklist-precita {
+    display: grid;
+    gap: 10px;
+}
+
+.item-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    cursor: pointer;
+    font-size: 0.92rem;
+    color: var(--ciruela);
+    font-weight: 600;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.item-check:hover {
+    border-color: var(--mocha);
+}
+
+.item-check input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--laca);
+    flex-shrink: 0;
+}
+
+.progreso-check-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progreso-check-barra {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--champana-suave);
+    overflow: hidden;
+}
+
+.progreso-check-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--mocha), var(--laca));
+    transition: width 260ms var(--ease-out);
+}
+
+.progreso-check-wrap strong {
+    font-size: 0.86rem;
+    color: var(--ciruela);
+    white-space: nowrap;
+}
+
+.estado-precita {
+    background: var(--champana-suave);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    color: var(--ciruela);
+    font-weight: 600;
+}
+
+.estado-precita.listo {
+    background: #e6f2e8;
+    border-color: #a9caa9;
+    color: #245231;
+}
+
+.tabs-habitos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tab-habito {
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    color: var(--ciruela);
+    font: 700 0.85rem var(--texto);
+    cursor: pointer;
+}
+
+.tab-habito.activo {
+    background: var(--ciruela);
+    border-color: var(--ciruela);
+    color: #fff;
+}
+
+.panel-habito {
+    display: grid;
+    gap: 14px;
+    animation: fadeIn 220ms var(--ease-out);
+}
+
+.habito-bloque {
+    border-radius: 16px;
+    padding: 16px 18px;
+    border: 1.5px solid var(--borde);
+    display: grid;
+    gap: 8px;
+}
+
+.habito-bloque.si {
+    background: #f2f8f3;
+    border-color: #c2d9c6;
+}
+
+.habito-bloque.no {
+    background: var(--secundario-suave);
+    border-color: var(--rosa-medio);
+}
+
+.habito-bloque h3 {
+    font-family: var(--texto);
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ciruela);
+}
+
+.habito-bloque ul {
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.91rem;
+    color: var(--ciruela-suave);
+}
+
+/* 4. Preguntas frecuentes */
+.faq-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.faq-buscador {
+    display: grid;
+    gap: 6px;
+    min-width: 260px;
+}
+
+.faq-buscador span {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gris);
+}
+
+.faq-buscador input {
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    font: inherit;
+    color: var(--ciruela);
+}
+
+.consejos {
+    display: grid;
+    gap: 14px;
+    max-width: 920px;
+}
+
+details {
+    border: 1.5px solid var(--borde);
+    border-radius: 18px;
+    padding: 18px 22px;
+    background: var(--perla);
+    transition: border-color 180ms ease, box-shadow 200ms var(--ease-out);
+}
+
+details:hover {
+    box-shadow: var(--sombra);
+}
+
+summary {
+    font-weight: 700;
+    font-size: 1.02rem;
+    cursor: pointer;
+    color: var(--ciruela);
+    user-select: none;
+}
+
+details[open] {
+    border-color: var(--laca);
+}
+
+details p {
+    margin-top: 12px;
+    color: var(--ciruela-suave);
+    line-height: 1.6;
+    font-size: 0.94rem;
+    animation: fadeIn 200ms var(--ease-out);
+}
+
+@media (max-width: 980px) {
+    .evaluador-cuerpo,
+    .ficha-detalle-oni,
+    .grid-rutina-doble {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-onicopatias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .evaluador-caja,
+    .ficha-detalle-oni,
+    .tarjeta-cuidado-interactiva {
+        padding: 20px;
+    }
+
+    .grid-onicopatias {
+        grid-template-columns: 1fr;
+    }
+
+    .match-top {
+        grid-template-columns: 1fr;
+    }
+
+    .match-top img {
+        width: 100%;
+        height: 160px;
+    }
+}

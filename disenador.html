@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a2f27">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Maoli Nail Spa">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="imagenes/icono-app-192.png">
+    <title>Crea tu Diseño — Mano Interactiva | Maoli Nail Spa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%23fcf8f6'/><path d='M14 24 A28 20 0 0 1 66 22' fill='none' stroke='%23a47864' stroke-width='2.4' stroke-linecap='round'/><path d='M14 56 A28 20 0 0 0 66 54' fill='none' stroke='%23a47864' stroke-width='2.4' stroke-linecap='round'/><path d='M65 14 L67 20 L73 22 L67 24 L65 30 L63 24 L57 22 L63 20 Z' fill='%238f4e56'/><text x='40' y='49' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ba8b8c'>MO</text></svg>">
+    <meta name="description" content="Pruebe colores, formas, francesas y decoraciones en nuestra mano interactiva exclusiva para clientas registradas de Maoli Nail Spa.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/disenador.css">
+</head>
+
+<body>
+
+    <div class="barra-anuncios" role="region" aria-label="Avisos del salón">
+        <div class="contenedor barra-anuncios-inner">
+            <button type="button" id="anuncio-ant" class="btn-anuncio" aria-label="Aviso anterior">‹</button>
+            <span id="anuncio-texto" class="anuncio-texto">8VO SERVICIO GRATIS · Active su tarjeta con su celular y sume sellos</span>
+            <button type="button" id="anuncio-sig" class="btn-anuncio" aria-label="Aviso siguiente">›</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-nivel-1">
+            <div class="contenedor barra">
+                <div class="izquierda-movil">
+                    <button type="button" id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil-panel">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                    </button>
+                    <button type="button" id="btn-buscar-movil" class="btn-menu-movil" aria-label="Buscar servicio o diseño" aria-expanded="false" aria-controls="buscador-movil-caja">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                    </button>
+                </div>
+
+                <div class="buscador-header">
+                    <label class="buscador-campo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                        <input type="search" class="buscador-input" placeholder="¿Busca manicure, francesa o 3D?" aria-label="Buscar servicio o diseño">
+                    </label>
+                    <div class="resultados-busqueda" hidden></div>
+                </div>
+
+                <a class="logo" href="index.html">
+                    <svg class="logo-svg" viewBox="0 0 120 84" aria-hidden="true">
+                        <path class="logo-aro" d="M18 24 A46 32 0 0 1 102 20" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="logo-aro" d="M18 62 A46 32 0 0 0 102 60" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="logo-estrella" d="M100 12 L103 20 L111 23 L103 26 L100 34 L97 26 L89 23 L97 20 Z"/>
+                        <path class="logo-estrella" d="M19 52 L21 57 L26 59 L21 61 L19 66 L17 61 L12 59 L17 57 Z" opacity="0.85"/>
+                        <text class="logo-mo" x="60" y="51" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-weight="700">MO</text>
+                    </svg>
+                    <span class="logo-texto">
+                        <span class="logo-script">Maoli</span>
+                        <span class="logo-sub">Nail Spa</span>
+                    </span>
+                </a>
+
+                <div class="acciones">
+                    <a id="btn-auth" class="util-link" href="login.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/></svg>
+                        <span id="texto-auth" class="util-texto">Mi tarjeta</span>
+                        <span id="badge-sellos-nav" class="badge-contador">GRATIS</span>
+                    </a>
+                    <a class="util-link" href="reservar.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="11" x2="21" y2="11"/></svg>
+                        <span class="util-texto">Pedir cita</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="buscador-movil-caja" class="buscador-movil-caja">
+            <div class="buscador-header">
+                <label class="buscador-campo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                    <input type="search" class="buscador-input" placeholder="Buscar servicio, diseño o precio..." aria-label="Buscar servicio o diseño en celular">
+                </label>
+                <div class="resultados-busqueda" hidden></div>
+            </div>
+        </div>
+
+        <div class="header-nivel-2">
+            <div class="contenedor">
+                <nav aria-label="Principal">
+                    <a class="nav-destacado" href="login.html">8vo Servicio Gratis</a>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios y precios</a>
+                    <a href="guia-formas.html">Guía de formas</a>
+                    <a href="disenos.html">Diseños reales</a>
+                    <a class="activo" href="disenador.html">Crea tu diseño</a>
+                    <a href="cuidado.html">Cuidado</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a class="nav-destacado-laca" href="reservar.html">Pedir cita</a>
+                </nav>
+            </div>
+        </div>
+
+        <div id="menu-movil-panel" class="menu-movil-panel" aria-label="Menú móvil">
+            <a class="cta-movil" href="reservar.html">Pedir cita en 3 pasos <span>→</span></a>
+            <a class="destacado-movil" href="login.html">Mi tarjeta (8vo servicio gratis) <span>→</span></a>
+            <a class="activo" href="disenador.html">Crea tu diseño (Mano interactiva) <span>→</span></a>
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios y precios</a>
+            <a href="guia-formas.html">Guía de formas</a>
+            <a href="disenos.html">Diseños reales</a>
+            <a href="cuidado.html">Cuidado de uñas</a>
+            <a href="nosotros.html">Sobre el spa</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="cabecera-pagina">
+            <div class="contenedor">
+                <span class="kicker">Estudio interactivo · Clientas registradas</span>
+                <h1>Diseñe sus uñas <em>en vivo</em></h1>
+                <p class="intro">Pruebe tonos de piel, formas, colores, francesas, flores 3D y pincel libre antes de su cita. Reciba asesoría de servicio y precio al instante.</p>
+            </div>
+        </div>
+
+        <section class="seccion-disenador">
+            <div class="contenedor">
+
+                <!-- Puerta de acceso exclusiva para clientas registradas -->
+                <div id="gate-disenador" class="gate-disenador">
+                    <span class="etiqueta-inclinada">Beneficio exclusivo para registradas</span>
+                    <h2>Active su estudio interactivo</h2>
+                    <p>Esta herramienta funciona para clientas registradas en Maoli Nail Spa. Entre con su número de celular para diseñar su mano, guardar sus ideas y pasar su diseño directo a la cita.</p>
+
+                    <div id="gate-alerta" class="gate-alerta" role="alert" hidden></div>
+
+                    <form id="gate-form" class="gate-form">
+                        <label for="gate-telefono">Su número de celular o WhatsApp
+                            <input id="gate-telefono" type="tel" required placeholder="Ej. 314 254 3018" autocomplete="tel">
+                        </label>
+                        <label id="gate-nombre-wrap" for="gate-nombre" hidden>Su nombre completo (para registrarse gratis)
+                            <input id="gate-nombre" type="text" placeholder="Ej. Mariana López" autocomplete="name">
+                        </label>
+                        <button type="submit" class="boton pop">Entrar a diseñar mis uñas →</button>
+                    </form>
+
+                    <p style="font-size: 0.9rem;">También puede registrarse o revisar sus sellos en <a href="login.html" style="color: var(--laca); font-weight: 700; text-decoration: underline;">Mi tarjeta</a>.</p>
+                </div>
+
+                <!-- Estudio interactivo completo (visible solo si está registrada) -->
+                <div id="estudio-activo" hidden>
+                    <div class="estudio-barra-clienta">
+                        <div>
+                            Hola, <strong id="saludo-disenador">Clienta</strong>. Toque cualquier uña para personalizarla o edite las 5 a la vez.
+                        </div>
+                        <div class="estudio-barra-acciones">
+                            <button type="button" id="btn-reiniciar-mano" class="boton rosa-claro">Reiniciar mano</button>
+                            <a class="boton suave" href="login.html">Ver mi tarjeta</a>
+                        </div>
+                    </div>
+
+                    <div class="estudio-grid">
+                        <!-- Escenario visual de la mano + Asesoría Maoli -->
+                        <div class="escenario-mano">
+                            <div class="marco-canvas">
+                                <div class="barra-dedos" role="group" aria-label="Elegir dedo a diseñar">
+                                    <button type="button" class="btn-dedo todas activo" data-dedo="todas">Todas las uñas</button>
+                                    <button type="button" class="btn-dedo" data-dedo="0">Pulgar</button>
+                                    <button type="button" class="btn-dedo" data-dedo="1">Índice</button>
+                                    <button type="button" class="btn-dedo" data-dedo="2">Medio</button>
+                                    <button type="button" class="btn-dedo" data-dedo="3">Anular</button>
+                                    <button type="button" class="btn-dedo" data-dedo="4">Meñique</button>
+                                </div>
+
+                                <div class="canvas-envoltura">
+                                    <canvas id="canvas-mano" width="760" height="860" aria-label="Mano interactiva para diseñar uñas"></canvas>
+                                </div>
+                                <p class="pista-canvas">Toque una uña para seleccionarla sola, o active el pincel libre para dibujar encima.</p>
+                            </div>
+
+                            <!-- Asesoría en vivo -->
+                            <div class="asesoria-card" aria-live="polite">
+                                <div class="asesoria-top">
+                                    <h3>Asesoría Maoli en vivo</h3>
+                                    <span id="asesoria-precio" class="asesoria-precio">Aprox. $75.000</span>
+                                </div>
+                                <div class="asesoria-lista">
+                                    <div><strong>Servicio recomendado:</strong> <span id="asesoria-servicio">Esmaltado Semipermanente</span></div>
+                                    <div><strong>Tiempo estimado:</strong> <span id="asesoria-tiempo">75 minutos</span></div>
+                                    <div><strong>Consejo del salón:</strong> <span id="asesoria-consejo">Esta silueta alarga visualmente los dedos y luce muy estilizada.</span></div>
+                                </div>
+
+                                <div id="estado-guardado" class="estado-guardado" hidden></div>
+
+                                <div class="asesoria-acciones">
+                                    <button type="button" id="btn-agendar-diseno" class="boton pop">Pedir cita con este diseño →</button>
+                                    <button type="button" id="btn-guardar-diseno" class="boton rosa-claro">Guardar en mi perfil</button>
+                                    <button type="button" id="btn-descargar-diseno" class="boton suave">Descargar imagen</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel derecho de controles -->
+                        <div class="panel-herramientas">
+                            <div class="bloque-control">
+                                <h3>Inspiración real del salón (1 clic)</h3>
+                                <div class="presets-grid">
+                                    <button type="button" class="preset-card" data-preset="gatita-print">
+                                        <img src="imagenes/reales/trabajo-13.jpeg" alt="">
+                                        <span>Gatita y animal print</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="flor-concha">
+                                        <img src="imagenes/reales/trabajo-16.jpg" alt="">
+                                        <span>Flor 3D y concha</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="lechoso-cristal">
+                                        <img src="imagenes/reales/trabajo-15.jpg" alt="">
+                                        <span>Lechoso flor cristal</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="mocha-botanico">
+                                        <img src="imagenes/reales/trabajo-19.jpg" alt="">
+                                        <span>Mocha botánico</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="oro-marco">
+                                        <img src="imagenes/reales/trabajo-14.jpg" alt="">
+                                        <span>Francesa oro y marco</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="mariposa-oro">
+                                        <img src="imagenes/reales/trabajo-22.jpg" alt="">
+                                        <span>Mariposa y cristales</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="lunares-margarita">
+                                        <img src="imagenes/reales/trabajo-29.jpg" alt="">
+                                        <span>Lunares y margarita</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="borgona-fiesta">
+                                        <img src="imagenes/reales/trabajo-30.jpg" alt="">
+                                        <span>Borgoña y destellos</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="pastel-corazones">
+                                        <img src="imagenes/reales/trabajo-03.jpeg" alt="">
+                                        <span>Pastel y corazones</span>
+                                    </button>
+                                    <button type="button" class="preset-card" data-preset="fucsia-crema">
+                                        <img src="imagenes/reales/trabajo-23.jpg" alt="">
+                                        <span>Crema y flor fucsia</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bloque-control">
+                                <h3>1. Tono de piel</h3>
+                                <div id="paleta-pieles" class="paleta-circulos"></div>
+                            </div>
+
+                            <div class="bloque-control">
+                                <h3>2. Forma y largo</h3>
+                                <div class="chips-opciones">
+                                    <button type="button" class="chip-opcion" data-forma="redonda">Redonda</button>
+                                    <button type="button" class="chip-opcion" data-forma="cuadrada-suave">Cuadrada suave</button>
+                                    <button type="button" class="chip-opcion" data-forma="cuadrada">Cuadrada</button>
+                                    <button type="button" class="chip-opcion" data-forma="ovalada">Ovalada</button>
+                                    <button type="button" class="chip-opcion activo" data-forma="almendrada">Almendrada</button>
+                                    <button type="button" class="chip-opcion" data-forma="coffin">Coffin</button>
+                                </div>
+                                <div class="chips-opciones">
+                                    <button type="button" class="chip-opcion" data-largo="corta">Largo corto</button>
+                                    <button type="button" class="chip-opcion activo" data-largo="media">Largo medio</button>
+                                    <button type="button" class="chip-opcion" data-largo="larga">Largo largo</button>
+                                </div>
+                            </div>
+
+                            <div class="bloque-control">
+                                <h3>3. Color base</h3>
+                                <div id="paleta-tonos" class="paleta-circulos"></div>
+                                <label class="color-libre">
+                                    <span>Otro color exacto:</span>
+                                    <input type="color" id="color-libre" value="#fadde1">
+                                </label>
+                            </div>
+
+                            <div class="bloque-control">
+                                <h3>4. Acabado y efecto</h3>
+                                <div class="chips-opciones">
+                                    <button type="button" class="chip-opcion activo" data-efecto="brillo">Brillo gel</button>
+                                    <button type="button" class="chip-opcion" data-efecto="mate">Mate suave</button>
+                                    <button type="button" class="chip-opcion" data-efecto="perla">Perla glaseada</button>
+                                    <button type="button" class="chip-opcion" data-efecto="ojo-gato">Ojo de gato</button>
+                                    <button type="button" class="chip-opcion" data-efecto="escarcha">Escarcha fina</button>
+                                    <button type="button" class="chip-opcion" data-efecto="baby-boomer">Baby Boomer</button>
+                                </div>
+                            </div>
+
+                            <div class="bloque-control">
+                                <h3>5. Estilo o francesa</h3>
+                                <div class="chips-opciones">
+                                    <button type="button" class="chip-opcion" data-patron="liso">Tono liso</button>
+                                    <button type="button" class="chip-opcion activo" data-patron="francesa">Francesa clásica</button>
+                                    <button type="button" class="chip-opcion" data-patron="francesa-sonrisa">Francés tipo sonrisa</button>
+                                    <button type="button" class="chip-opcion" data-patron="francesa-color">Francesa color</button>
+                                    <button type="button" class="chip-opcion" data-patron="francesa-oro">Francesa oro</button>
+                                    <button type="button" class="chip-opcion" data-patron="microfrancesa">Microfrancesa oro</button>
+                                    <button type="button" class="chip-opcion" data-patron="marco-oro">Marco dorado 3D</button>
+                                    <button type="button" class="chip-opcion" data-patron="animal-print">Animal print rosa</button>
+                                    <button type="button" class="chip-opcion" data-patron="cebra-rosa">Cebra pastel</button>
+                                    <button type="button" class="chip-opcion" data-patron="textura-concha">Concha y relieve</button>
+                                    <button type="button" class="chip-opcion" data-patron="lineas-oro">Ondas y oro</button>
+                                    <button type="button" class="chip-opcion" data-patron="lunares-oro">Lunares finos</button>
+                                    <button type="button" class="chip-opcion" data-patron="hojas-botanicas">Hojas botánicas</button>
+                                    <button type="button" class="chip-opcion" data-patron="enredadera-corazones">Enredadera corazones</button>
+                                </div>
+                                <label class="color-libre">
+                                    <span>Color de punta francesa:</span>
+                                    <input type="color" id="color-punta" value="#8f4e56">
+                                </label>
+                            </div>
+
+                            <div class="bloque-control">
+                                <h3>6. Decoración y relieve 3D</h3>
+                                <div class="chips-opciones">
+                                    <button type="button" class="chip-opcion activo" data-deco="ninguna">Sin detalle</button>
+                                    <button type="button" class="chip-opcion" data-deco="flor-3d">Flor 3D rosa</button>
+                                    <button type="button" class="chip-opcion" data-deco="flor-fucsia-3d">Flor 3D fucsia</button>
+                                    <button type="button" class="chip-opcion" data-deco="flor-cristal">Flor cristal</button>
+                                    <button type="button" class="chip-opcion" data-deco="flor-blanca">Margarita blanca</button>
+                                    <button type="button" class="chip-opcion" data-deco="gatita">Gatita con moño</button>
+                                    <button type="button" class="chip-opcion" data-deco="mariposa">Mariposa dorada</button>
+                                    <button type="button" class="chip-opcion" data-deco="pedreria">Corona cristales</button>
+                                    <button type="button" class="chip-opcion" data-deco="hojilla-oro">Hojilla oro</button>
+                                    <button type="button" class="chip-opcion" data-deco="destello">Estrella oro</button>
+                                    <button type="button" class="chip-opcion" data-deco="corazon">Corazones</button>
+                                </div>
+                            </div>
+
+                            <div class="bloque-control">
+                                <h3>7. Pincel libre (dibuje a su gusto)</h3>
+                                <div class="pincel-controles">
+                                    <button type="button" id="btn-modo-pincel" class="chip-opcion">Activar pincel libre</button>
+                                    <label class="color-libre">
+                                        <span>Tono:</span>
+                                        <input type="color" id="color-pincel" value="#8f4e56">
+                                    </label>
+                                    <label class="color-libre">
+                                        <span>Grosor:</span>
+                                        <input type="range" id="grosor-pincel" min="2" max="10" value="4">
+                                    </label>
+                                    <button type="button" id="btn-deshacer-trazo" class="chip-opcion">Deshacer</button>
+                                    <button type="button" id="btn-limpiar-trazos" class="chip-opcion">Limpiar trazos</button>
+                                </div>
+                            </div>
+
+                            <div class="bloque-control">
+                                <h3>Mis diseños guardados</h3>
+                                <div id="lista-guardados" class="lista-guardados"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contenedor">
+            <div class="cols">
+                <div>
+                    <a class="logo" href="index.html">
+                        <svg class="logo-svg" viewBox="0 0 120 84" aria-hidden="true">
+                            <path class="logo-aro" d="M18 24 A46 32 0 0 1 102 20" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                            <path class="logo-aro" d="M18 62 A46 32 0 0 0 102 60" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                            <path class="logo-estrella" d="M100 12 L103 20 L111 23 L103 26 L100 34 L97 26 L89 23 L97 20 Z"/>
+                            <path class="logo-estrella" d="M19 52 L21 57 L26 59 L21 61 L19 66 L17 61 L12 59 L17 57 Z" opacity="0.85"/>
+                            <text class="logo-mo" x="60" y="51" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-weight="700">MO</text>
+                        </svg>
+                        <span class="logo-texto">
+                            <span class="logo-script">Maoli</span>
+                            <span class="logo-sub">Nail Spa</span>
+                        </span>
+                    </a>
+                    <p>Yopal, Casanare<br>Lunes a sábado, 9:00 a.m. a 7:00 p.m.</p>
+                </div>
+                <div>
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="servicios.html#srv-manicure">Manicure Spa</a></li>
+                        <li><a href="servicios.html#srv-pedicure">Pedicure Spa Profundo</a></li>
+                        <li><a href="servicios.html#srv-semi">Semipermanente Gel</a></li>
+                        <li><a href="servicios.html#srv-acrilicas">Extensiones Acrílicas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Explorar</h4>
+                    <ul>
+                        <li><a href="disenos.html">Galería de diseños</a></li>
+                        <li><a href="disenador.html">Crea tu diseño</a></li>
+                        <li><a href="guia-formas.html">Guía de formas</a></li>
+                        <li><a href="login.html">Mi tarjeta (8vo gratis)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <div class="redes">
+                        <a href="https://wa.me/573142543018?text=Hola%20Maoli%20Nail%20Spa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <a href="https://www.instagram.com/maoli_nail_spa" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </div>
+                    <p>Línea directa: <a href="tel:+573142543018">+57 314 254 3018</a></p>
+                </div>
+            </div>
+            <div class="footer-pipes">
+                <a href="reservar.html">Reservar cita</a>
+                <span>|</span>
+                <a href="servicios.html">Precios</a>
+                <span>|</span>
+                <a href="disenador.html">Crea tu diseño</a>
+                <span>|</span>
+                <a href="guia-formas.html">Guía de formas</a>
+                <span>|</span>
+                <a href="disenos.html">Diseños</a>
+                <span>|</span>
+                <a href="cuidado.html">Salud de uñas</a>
+                <span>|</span>
+                <a href="admin-tarjetas.html">Acceso equipo</a>
+            </div>
+            <div class="copy">© 2026 Maoli Nail Spa · Yopal, Casanare. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <a class="boton-whatsapp-flotante" href="https://wa.me/573142543018?text=Hola%20Maoli%20Nail%20Spa,%20dise%C3%B1%C3%A9%20mis%20u%C3%B1as%20en%20la%20p%C3%A1gina%20y%20quiero%20agendar" target="_blank" rel="noopener noreferrer" aria-label="Escríbanos por WhatsApp al 314 254 3018">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.37C9.37 7.37 9.11 7.43 8.89 7.67C8.67 7.91 8.05 8.49 8.05 9.68C8.05 10.87 8.92 12.02 9.04 12.18C9.16 12.34 10.74 14.77 13.16 15.82C13.74 16.07 14.19 16.22 14.54 16.33C15.12 16.52 15.65 16.49 16.07 16.43C16.54 16.36 17.52 15.84 17.72 15.28C17.92 14.72 17.92 14.24 17.86 14.14C17.8 14.04 17.64 13.98 17.4 13.86C17.16 13.74 15.98 13.16 15.76 13.08C15.54 13 15.38 12.96 15.22 13.2C15.06 13.44 14.6 14.04 14.46 14.2C14.32 14.36 14.18 14.38 13.94 14.26C13.7 14.14 12.93 13.89 12.01 13.07C11.3 12.44 10.81 11.65 10.67 11.41C10.53 11.17 10.66 11.04 10.78 10.92C10.89 10.81 11.02 10.63 11.14 10.49C11.26 10.35 11.3 10.25 11.38 10.09C11.46 9.93 11.42 9.79 11.36 9.67C11.3 9.55 10.84 8.42 10.65 7.96C10.46 7.51 10.27 7.57 10.13 7.56C10 7.56 9.84 7.56 9.68 7.56L9.53 7.37Z"/></svg>
+        <span>WhatsApp</span>
+    </a>
+
+    <script src="js/fidelidad.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/disenador.js"></script>
+</body>
+
+</html>

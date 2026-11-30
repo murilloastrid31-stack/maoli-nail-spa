@@ -1,0 +1,301 @@
+/* Sistema de diseño Maoli Nail Spa — Paleta Pantone Mocha Mousse & Blushing Bride
+   - Chocolate Fondant (19-1432 TCX): #4a2f27 / #331f19 (bandas editoriales, barra superior y tipografía)
+   - Mocha Mousse (17-1230 TCX): #a47864 (acentos cálidos, marcos, insignias y detalles boutique)
+   - Dusty Rose (17-1718 TCX): #ba8b8c / #8f4e56 (botones de acción, precios destacados y etiquetas)
+   - Blushing Bride (12-1310 TCX): #fadde1 (barra superior, fondos suaves e insignias)
+*/
+:root {
+    --chocolate: #4a2f27;
+    --chocolate-oscuro: #331f19;
+    --mocha: #a47864;
+    --dusty-rose: #ba8b8c;
+    --blushing-bride: #fadde1;
+
+    --dominante: #fcf8f6;
+    --perla: #ffffff;
+    --secundario-suave: #f9eff0;
+    --rosa-claro: #fadde1;
+    --rosa-medio: #e0b3b8;
+    --champana: #a47864;
+    --champana-suave: #f6ede8;
+    --ciruela: #4a2f27;
+    --ciruela-oscuro: #331f19;
+    --ciruela-suave: #65483f;
+    --laca: #8f4e56;
+    --laca-oscura: #733b42;
+    --gris: #75584f;
+    --borde: #e8d5d0;
+    --sombra: 0 14px 32px rgba(74, 47, 39, 0.11);
+    --sombra-hover: 0 20px 42px rgba(74, 47, 39, 0.17);
+    --sombra-pop: 3px 3px 0 #331f19;
+
+    /* Tipografía editorial + sans geométrica nítida */
+    --display: "Cormorant Garamond", Georgia, serif;
+    --texto: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+    /* Curvas táctiles */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--texto);
+    font-size: 16.5px;
+    color: var(--ciruela);
+    background: var(--perla);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+}
+
+button, a, input, select, textarea {
+    touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 2.5px solid var(--laca);
+    outline-offset: 3px;
+}
+
+.contenedor {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+section {
+    padding: 68px 0;
+}
+
+section.fondo-rosa {
+    background: var(--secundario-suave);
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+
+.banda-oscura {
+    background-color: var(--ciruela-oscuro);
+    background-image: radial-gradient(rgba(248, 220, 230, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #fff;
+}
+
+.kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--laca);
+    margin-bottom: 10px;
+}
+
+.etiqueta-inclinada {
+    display: inline-block;
+    background: var(--rosa-claro);
+    color: var(--ciruela);
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 5px 14px;
+    border-radius: 6px;
+    transform: rotate(-1.5deg);
+    margin-bottom: 12px;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+h1 em, h2 em, h3 em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--laca);
+}
+
+h2 {
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+    margin-bottom: 16px;
+}
+
+.intro {
+    max-width: 62ch;
+    margin: -4px 0 28px;
+    color: var(--ciruela-suave);
+    font-size: 1.03rem;
+}
+
+.centrado {
+    text-align: center;
+    margin-top: 32px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Botones táctiles con personalidad pop-editorial */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    background: var(--laca);
+    color: #fff;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font: 700 0.95rem var(--texto);
+    cursor: pointer;
+    will-change: transform;
+    transition:
+        transform 160ms var(--ease-out),
+        background-color 180ms ease,
+        box-shadow 200ms var(--ease-out);
+}
+
+.boton:hover {
+    background: var(--laca-oscura);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(143, 78, 86, 0.30);
+}
+
+.boton:active {
+    transform: scale(0.97);
+}
+
+.boton.pop {
+    box-shadow: var(--sombra-pop);
+    border: 1.5px solid var(--ciruela);
+}
+
+.boton.pop:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0 var(--ciruela);
+}
+
+.boton.suave {
+    background: var(--perla);
+    color: var(--ciruela);
+    border: 1.5px solid var(--borde);
+}
+
+.boton.suave:hover {
+    background: var(--secundario-suave);
+    border-color: var(--mocha);
+    color: var(--ciruela);
+    box-shadow: 0 8px 18px rgba(74, 47, 39, 0.12);
+}
+
+.boton.blanco {
+    background: var(--perla);
+    color: var(--ciruela);
+    border: 1.5px solid transparent;
+}
+
+.boton.blanco:hover {
+    background: var(--rosa-claro);
+    color: var(--ciruela);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.boton.rosa-claro {
+    background: var(--rosa-claro);
+    color: var(--ciruela);
+    border: 1.5px solid transparent;
+}
+
+.boton.rosa-claro:hover {
+    background: #fff;
+    color: var(--ciruela);
+}
+
+/* Cabecera editorial de alto contraste para páginas interiores */
+.cabecera-pagina {
+    background-color: var(--ciruela-oscuro);
+    background-image: radial-gradient(rgba(248, 220, 230, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+    padding: 46px 0 40px;
+    border-bottom: 3px solid var(--laca);
+    color: #fff;
+}
+
+.cabecera-pagina .kicker {
+    background: var(--rosa-claro);
+    color: var(--ciruela);
+    padding: 4px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.14em;
+    transform: rotate(-1deg);
+    margin-bottom: 12px;
+}
+
+.cabecera-pagina h1 {
+    font-size: clamp(2.15rem, 4.2vw, 3.25rem);
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.cabecera-pagina h1 em {
+    color: var(--rosa-medio);
+}
+
+.cabecera-pagina .intro {
+    color: #edd9e2;
+    margin-bottom: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

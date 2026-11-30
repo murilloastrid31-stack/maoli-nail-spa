@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" role="img" aria-label="Ilustración clínica de onicocriptosis: uña del pie encarnada presionando la esquina lateral de la piel">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fdf9f7"/>
+      <stop offset="100%" stop-color="#f3e4e2"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99577"/>
+      <stop offset="32%" stop-color="#ecc2a8"/>
+      <stop offset="68%" stop-color="#dfad8f"/>
+      <stop offset="100%" stop-color="#b98365"/>
+    </linearGradient>
+    <radialGradient id="redCorner" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#cf4954" stop-opacity="0.82"/>
+      <stop offset="60%" stop-color="#e38288" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#e38288" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="toeNail" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0a8a3"/>
+      <stop offset="40%" stop-color="#f6d2cc"/>
+      <stop offset="100%" stop-color="#d59a94"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4a2f27" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="440" height="320" fill="url(#bg)"/>
+  <circle cx="80" cy="68" r="56" fill="#fadde1" opacity="0.48"/>
+  <circle cx="368" cy="256" r="66" fill="#e8d5d0" opacity="0.42"/>
+  <g filter="url(#shadow)">
+    <!-- Dedo gordo del pie (más ancho) -->
+    <path d="M126 320 L128 148 C130 74, 166 44, 220 44 C274 44, 310 74, 314 148 L316 320 Z" fill="url(#skin)"/>
+    <!-- Zona enrojecida por presión de esquina clavada -->
+    <ellipse cx="288" cy="118" rx="28" ry="34" fill="url(#redCorner)"/>
+    <!-- Uña del pie con esquina derecha curvándose hacia la piel -->
+    <path d="M156 206 L156 106 C156 94, 184 90, 220 90 C256 90, 276 96, 290 112 C284 134, 282 174, 282 206 C282 224, 254 234, 220 234 C186 234, 156 224, 156 206 Z" fill="url(#toeNail)" stroke="#b47e78" stroke-width="1.6"/>
+    <!-- Pliegue lateral montado sobre la esquina encarnada -->
+    <path d="M294 94 C280 112, 278 138, 288 164" fill="none" stroke="#9e3942" stroke-width="4.2" stroke-linecap="round" opacity="0.72"/>
+    <path d="M158 112 Q216 102 276 112" fill="none" stroke="#fff7f3" stroke-width="5" opacity="0.82" stroke-linecap="round"/>
+    <ellipse cx="220" cy="224" rx="34" ry="10" fill="#fff4ef" opacity="0.55"/>
+    <path d="M174 274 Q220 284 266 274" fill="none" stroke="#9e6d52" stroke-width="2" opacity="0.32" stroke-linecap="round"/>
+  </g>
+  <circle cx="284" cy="118" r="20" fill="none" stroke="#8f4e56" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="284" cy="118" r="4" fill="#8f4e56"/>
+</svg>

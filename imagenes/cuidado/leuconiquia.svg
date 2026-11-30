@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" role="img" aria-label="Ilustración clínica de leuconiquia: pequeños puntos o líneas blancas dentro de una uña natural lisa">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fdf9f7"/>
+      <stop offset="100%" stop-color="#f3e4e2"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99577"/>
+      <stop offset="32%" stop-color="#ecc2a8"/>
+      <stop offset="68%" stop-color="#dfad8f"/>
+      <stop offset="100%" stop-color="#b98365"/>
+    </linearGradient>
+    <linearGradient id="nailHealthy" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e3a9a9"/>
+      <stop offset="35%" stop-color="#f8d4d4"/>
+      <stop offset="100%" stop-color="#dda3a3"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4a2f27" flood-opacity="0.16"/>
+    </filter>
+    <clipPath id="nailClip">
+      <path d="M170 190 C170 112, 176 68, 220 66 C264 68, 270 112, 270 190 C270 212, 248 224, 220 224 C192 224, 170 212, 170 190 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="440" height="320" fill="url(#bg)"/>
+  <circle cx="364" cy="68" r="56" fill="#fadde1" opacity="0.5"/>
+  <circle cx="72" cy="254" r="64" fill="#e8d5d0" opacity="0.42"/>
+  <g filter="url(#shadow)">
+    <path d="M150 320 L154 134 C155 68, 178 38, 220 38 C262 38, 285 68, 286 134 L290 320 Z" fill="url(#skin)"/>
+    <path d="M182 266 Q220 276 258 266" fill="none" stroke="#9e6d52" stroke-width="2" opacity="0.34" stroke-linecap="round"/>
+    <path d="M170 190 C170 112, 176 68, 220 66 C264 68, 270 112, 270 190 C270 212, 248 224, 220 224 C192 224, 170 212, 170 190 Z" fill="url(#nailHealthy)" stroke="#bc8a89" stroke-width="1.5"/>
+    <g clip-path="url(#nailClip)">
+      <path d="M174 90 Q220 82 266 90 L268 62 L172 62 Z" fill="#fff7f3" opacity="0.88"/>
+      <!-- Puntos y rayitas blancas tipo tiza por microtraumatismo -->
+      <ellipse cx="206" cy="136" rx="11" ry="4.6" transform="rotate(-6 206 136)" fill="#ffffff" opacity="0.94"/>
+      <ellipse cx="238" cy="156" rx="7.5" ry="3.6" transform="rotate(5 238 156)" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="216" cy="176" rx="5.5" ry="3.2" fill="#ffffff" opacity="0.86"/>
+      <ellipse cx="220" cy="216" rx="28" ry="11" fill="#fff7f4" opacity="0.62"/>
+      <ellipse cx="195" cy="144" rx="7" ry="40" fill="#ffffff" opacity="0.32"/>
+    </g>
+  </g>
+  <circle cx="208" cy="138" r="19" fill="none" stroke="#a47864" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="208" cy="138" r="4" fill="#a47864"/>
+</svg>

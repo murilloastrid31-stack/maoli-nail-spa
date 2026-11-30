@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" role="img" aria-label="Ilustración clínica de onicólisis: desprendimiento de la punta de la uña con zona blanca opaca">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fdf9f7"/>
+      <stop offset="100%" stop-color="#f3e4e2"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99577"/>
+      <stop offset="32%" stop-color="#ecc2a8"/>
+      <stop offset="68%" stop-color="#dfad8f"/>
+      <stop offset="100%" stop-color="#b98365"/>
+    </linearGradient>
+    <linearGradient id="pinkBed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dfa2a2"/>
+      <stop offset="38%" stop-color="#f5c6c6"/>
+      <stop offset="100%" stop-color="#d89b9b"/>
+    </linearGradient>
+    <linearGradient id="lifted" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="65%" stop-color="#f5efe4"/>
+      <stop offset="100%" stop-color="#e7decb"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4a2f27" flood-opacity="0.16"/>
+    </filter>
+    <clipPath id="nailClip">
+      <path d="M170 190 C170 112, 176 66, 220 64 C264 66, 270 112, 270 190 C270 212, 248 224, 220 224 C192 224, 170 212, 170 190 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="440" height="320" fill="url(#bg)"/>
+  <circle cx="74" cy="64" r="52" fill="#fadde1" opacity="0.5"/>
+  <circle cx="378" cy="252" r="64" fill="#e8d5d0" opacity="0.45"/>
+  <g filter="url(#shadow)">
+    <path d="M150 320 L154 134 C155 68, 178 38, 220 38 C262 38, 285 68, 286 134 L290 320 Z" fill="url(#skin)"/>
+    <path d="M182 266 Q220 276 258 266" fill="none" stroke="#9e6d52" stroke-width="2" opacity="0.34" stroke-linecap="round"/>
+    <path d="M168 190 C168 216, 192 228, 220 228 C248 228, 272 216, 272 190" fill="none" stroke="#9d6452" stroke-width="3" opacity="0.34"/>
+    <path d="M170 190 C170 112, 176 66, 220 64 C264 66, 270 112, 270 190 C270 212, 248 224, 220 224 C192 224, 170 212, 170 190 Z" fill="url(#pinkBed)" stroke="#b78582" stroke-width="1.5"/>
+    <g clip-path="url(#nailClip)">
+      <!-- Zona desprendida blanca opaca irregular -->
+      <path d="M162 58 L278 58 L278 158 C258 148, 245 166, 224 152 C202 138, 186 122, 162 118 Z" fill="url(#lifted)"/>
+      <!-- Sombra del espacio de aire bajo el desprendimiento -->
+      <path d="M162 118 C186 122, 202 138, 224 152 C245 166, 258 148, 278 158" fill="none" stroke="#bfa99a" stroke-width="3.2" opacity="0.72"/>
+      <!-- Lúnula sana -->
+      <ellipse cx="220" cy="216" rx="28" ry="11" fill="#fff7f5" opacity="0.65"/>
+      <!-- Brillo longitudinal sutil -->
+      <ellipse cx="196" cy="144" rx="8" ry="42" fill="#ffffff" opacity="0.32"/>
+    </g>
+  </g>
+  <!-- Anillo de enfoque en línea de separación -->
+  <circle cx="236" cy="140" r="20" fill="none" stroke="#8f4e56" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="236" cy="140" r="4" fill="#8f4e56"/>
+</svg>

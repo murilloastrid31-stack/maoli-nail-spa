@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a2f27">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Maoli Nail Spa">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="imagenes/icono-app-192.png">
+    <title>Cuidado, Onicopatías y Evaluador | Maoli Nail Spa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%23fcf8f6'/><path d='M14 24 A28 20 0 0 1 66 22' fill='none' stroke='%23a47864' stroke-width='2.4' stroke-linecap='round'/><path d='M14 56 A28 20 0 0 0 66 54' fill='none' stroke='%23a47864' stroke-width='2.4' stroke-linecap='round'/><path d='M65 14 L67 20 L73 22 L67 24 L65 30 L63 24 L57 22 L63 20 Z' fill='%238f4e56'/><text x='40' y='49' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ba8b8c'>MO</text></svg>">
+    <meta name="description" content="Guía visual interactiva de onicopatías, evaluador orientativo de síntomas y rutina diaria para cuidar la salud de sus uñas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/cuidado.css">
+</head>
+
+<body>
+
+    <div class="barra-anuncios" role="region" aria-label="Avisos del salón">
+        <div class="contenedor barra-anuncios-inner">
+            <button type="button" id="anuncio-ant" class="btn-anuncio" aria-label="Aviso anterior">‹</button>
+            <span id="anuncio-texto" class="anuncio-texto">8VO SERVICIO GRATIS · Active su tarjeta con su celular y acumule sellos</span>
+            <button type="button" id="anuncio-sig" class="btn-anuncio" aria-label="Aviso siguiente">›</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-nivel-1">
+            <div class="contenedor barra">
+                <div class="izquierda-movil">
+                    <button type="button" id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil-panel">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                    </button>
+                    <button type="button" id="btn-buscar-movil" class="btn-menu-movil" aria-label="Buscar servicio o diseño" aria-expanded="false" aria-controls="buscador-movil-caja">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                    </button>
+                </div>
+
+                <div class="buscador-header">
+                    <label class="buscador-campo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                        <input type="search" class="buscador-input" placeholder="¿Busca manicure, francesa o 3D?" aria-label="Buscar servicio o diseño">
+                    </label>
+                    <div class="resultados-busqueda" hidden></div>
+                </div>
+
+                <a class="logo" href="index.html">
+                    <svg class="logo-svg" viewBox="0 0 120 84" aria-hidden="true">
+                        <path class="logo-aro" d="M18 24 A46 32 0 0 1 102 20" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="logo-aro" d="M18 62 A46 32 0 0 0 102 60" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="logo-estrella" d="M100 12 L103 20 L111 23 L103 26 L100 34 L97 26 L89 23 L97 20 Z"/>
+                        <path class="logo-estrella" d="M19 52 L21 57 L26 59 L21 61 L19 66 L17 61 L12 59 L17 57 Z" opacity="0.85"/>
+                        <text class="logo-mo" x="60" y="51" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-weight="700">MO</text>
+                    </svg>
+                    <span class="logo-texto">
+                        <span class="logo-script">Maoli</span>
+                        <span class="logo-sub">Nail Spa</span>
+                    </span>
+                </a>
+
+                <div class="acciones">
+                    <a id="btn-auth" class="util-link" href="login.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/></svg>
+                        <span id="texto-auth" class="util-texto">Mi tarjeta</span>
+                        <span id="badge-sellos-nav" class="badge-contador">GRATIS</span>
+                    </a>
+                    <a class="util-link" href="reservar.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="11" x2="21" y2="11"/></svg>
+                        <span class="util-texto">Pedir cita</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="buscador-movil-caja" class="buscador-movil-caja">
+            <div class="buscador-header">
+                <label class="buscador-campo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                    <input type="search" class="buscador-input" placeholder="Buscar servicio, diseño o precio..." aria-label="Buscar servicio o diseño en celular">
+                </label>
+                <div class="resultados-busqueda" hidden></div>
+            </div>
+        </div>
+
+        <div class="header-nivel-2">
+            <div class="contenedor">
+                <nav aria-label="Principal">
+                    <a class="nav-destacado" href="login.html">8vo Servicio Gratis</a>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios y precios</a>
+                    <a href="guia-formas.html">Guía de formas</a>
+                    <a href="disenos.html">Diseños reales</a>
+                    <a href="disenador.html">Crea tu diseño</a>
+                    <a class="activo" href="cuidado.html">Cuidado</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a class="nav-destacado-laca" href="reservar.html">Pedir cita</a>
+                </nav>
+            </div>
+        </div>
+
+        <div id="menu-movil-panel" class="menu-movil-panel" aria-label="Menú móvil">
+            <a class="cta-movil" href="reservar.html">Pedir cita en 3 pasos <span>→</span></a>
+            <a class="destacado-movil" href="login.html">Mi tarjeta (8vo servicio gratis) <span>→</span></a>
+            <a href="disenador.html">Crea tu diseño (Mano interactiva) <span>→</span></a>
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios y precios</a>
+            <a href="guia-formas.html">Guía de formas</a>
+            <a href="disenos.html">Diseños reales</a>
+            <a class="activo" href="cuidado.html">Cuidado de uñas</a>
+            <a href="nosotros.html">Sobre el spa</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="cabecera-pagina">
+            <div class="contenedor">
+                <span class="kicker">Salud, prevención y orientación</span>
+                <h1>Cuidado y <em>salud de sus uñas</em></h1>
+                <p class="intro">Explore ejemplos visuales de onicopatías frecuentes, describa sus síntomas para recibir orientación inmediata y revise su rutina diaria.</p>
+                <div class="atajos-cuidado">
+                    <a class="atajo-chip" href="#evaluador-sintomas">Evaluar mis síntomas</a>
+                    <a class="atajo-chip" href="#atlas-onicopatias">Atlas visual de onicopatías</a>
+                    <a class="atajo-chip" href="#rutina-interactiva">Rutina y chequeo pre-cita</a>
+                    <a class="atajo-chip" href="#preguntas-cuidado">Preguntas frecuentes</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. EVALUADOR ORIENTATIVO DE SÍNTOMAS -->
+        <section id="evaluador-sintomas" class="banda-evaluador">
+            <div class="contenedor">
+                <div class="evaluador-caja">
+                    <div class="evaluador-cabecera">
+                        <span class="etiqueta-inclinada">Orientación en vivo</span>
+                        <h2>¿Nota algo distinto en sus uñas? <em>Describa sus síntomas</em></h2>
+                        <p>Toque los signos que observa o escriba con sus propias palabras qué nota. El sistema compara su descripción con las 7 onicopatías más comunes.</p>
+                    </div>
+
+                    <div class="evaluador-cuerpo">
+                        <div class="evaluador-entrada">
+                            <div class="bloque-sintomas">
+                                <span class="sub-label">1. Toque las señales que nota (opcional):</span>
+                                <div id="chips-sintomas" class="chips-sintomas" role="group" aria-label="Señales frecuentes"></div>
+                            </div>
+
+                            <div class="bloque-sintomas">
+                                <label for="texto-sintomas" class="sub-label">2. O escriba con sus palabras cómo ve o siente su uña:</label>
+                                <textarea id="texto-sintomas" rows="3" placeholder="Ejemplo: Tengo una uña del pie amarilla, gruesa y quebradiza; o me salió una mancha verde después de retirar el acrílico..."></textarea>
+                            </div>
+
+                            <div class="ejemplos-rapidos">
+                                <span>Ejemplos rápidos:</span>
+                                <button type="button" class="btn-ejemplo" data-texto="Tengo la uña del pie amarilla, gruesa y se desmorona en la punta">Uña amarilla y gruesa</button>
+                                <button type="button" class="btn-ejemplo" data-texto="Me salió una mancha verde plana en el centro después de usar gel acrílico">Mancha verde tras gel</button>
+                                <button type="button" class="btn-ejemplo" data-texto="Mis uñas se abren en capas delgadas y se parten fácil cuando lavo platos">Se abren en capas</button>
+                                <button type="button" class="btn-ejemplo" data-texto="La esquina de la uña del dedo gordo se clava en la piel y duele al caminar">Uña clavada en el pie</button>
+                            </div>
+
+                            <div class="evaluador-acciones">
+                                <button type="button" id="btn-analizar-sintomas" class="boton pop">Analizar similitud →</button>
+                                <button type="button" id="btn-limpiar-sintomas" class="boton suave">Limpiar</button>
+                            </div>
+                        </div>
+
+                        <div id="resultado-evaluador" class="evaluador-resultado" aria-live="polite">
+                            <div class="resultado-vacio">
+                                <strong>Aquí verá el resultado orientativo</strong>
+                                <p>Marque uno o varios signos o escriba su molestia y toque <em>Analizar similitud</em>. Le mostraremos la ilustración más parecida, qué hacer y si conviene aplazar el esmaltado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="aviso-medico">
+                        <strong>Aviso importante:</strong> Esta herramienta es solo educativa y orientativa. No reemplaza el diagnóstico de un médico dermatólogo ni de un podólogo. Si tiene diabetes, dolor intenso, fiebre o secreción, acuda primero a consulta médica.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ATLAS VISUAL INTERACTIVO DE ONICOPATÍAS -->
+        <section id="atlas-onicopatias" class="seccion-atlas">
+            <div class="contenedor">
+                <div class="cabecera-seccion-cuidado">
+                    <div>
+                        <span class="kicker">Ejemplos visuales claros</span>
+                        <h2>Atlas interactivo de <em>onicopatías frecuentes</em></h2>
+                        <p class="intro">Filtre por tipo o toque cualquier tarjeta para ver la ilustración ampliada, señales clave, qué hacer en casa y si es seguro aplicar esmalte.</p>
+                    </div>
+                </div>
+
+                <div class="filtros-atlas" role="tablist" aria-label="Filtrar onicopatías">
+                    <button type="button" class="filtro-atlas activo" data-cat="todas" role="tab" aria-selected="true">Todas (7)</button>
+                    <button type="button" class="filtro-atlas" data-cat="infeccion" role="tab" aria-selected="false">Infección y humedad</button>
+                    <button type="button" class="filtro-atlas" data-cat="estructura" role="tab" aria-selected="false">Fragilidad y desprendimiento</button>
+                    <button type="button" class="filtro-atlas" data-cat="piel" role="tab" aria-selected="false">Bordes e inflamación</button>
+                    <button type="button" class="filtro-atlas" data-cat="color" role="tab" aria-selected="false">Cambios de color</button>
+                </div>
+
+                <!-- Panel interactivo de ficha detallada -->
+                <div id="ficha-detalle-oni" class="ficha-detalle-oni" aria-live="polite"></div>
+
+                <!-- Grilla de 7 tarjetas visuales -->
+                <div id="grid-onicopatias" class="grid-onicopatias"></div>
+            </div>
+        </section>
+
+        <!-- 3. RUTINA INTERACTIVA Y CHEQUEO PRE-CITA -->
+        <section id="rutina-interactiva" class="fondo-rosa">
+            <div class="contenedor">
+                <div class="grid-rutina-doble">
+                    <!-- Checklist interactivo antes de la cita -->
+                    <div class="tarjeta-cuidado-interactiva">
+                        <span class="kicker">Semáforo previo al spa</span>
+                        <h2>Chequeo rápido antes de su cita</h2>
+                        <p class="sub-cuidado">Marque los puntos que se cumplen hoy en sus manos o pies para saber si está lista para su servicio:</p>
+
+                        <div id="checklist-precita" class="checklist-precita">
+                            <label class="item-check">
+                                <input type="checkbox" value="color">
+                                <span>Mis uñas no tienen manchas verdes ni color amarillo grueso.</span>
+                            </label>
+                            <label class="item-check">
+                                <input type="checkbox" value="piel">
+                                <span>No tengo heridas abiertas, pus ni hinchazón alrededor de la uña.</span>
+                            </label>
+                            <label class="item-check">
+                                <input type="checkbox" value="dolor">
+                                <span>No siento dolor al presionar la uña ni al ponerme zapatos.</span>
+                            </label>
+                            <label class="item-check">
+                                <input type="checkbox" value="firme">
+                                <span>La uña está bien adherida y sin levantamientos dolorosos.</span>
+                            </label>
+                            <label class="item-check">
+                                <input type="checkbox" value="retiro">
+                                <span>Si tuve gel o acrílico, no lo arranqué a la fuerza.</span>
+                            </label>
+                        </div>
+
+                        <div class="progreso-check-wrap">
+                            <div class="progreso-check-barra"><div id="progreso-check-fill" class="progreso-check-fill"></div></div>
+                            <strong id="progreso-check-texto">0 de 5 verificados</strong>
+                        </div>
+                        <div id="estado-precita" class="estado-precita">Marque las casillas para ver nuestra recomendación antes de agendar.</div>
+                    </div>
+
+                    <!-- Guía interactiva de hábitos por momento del día -->
+                    <div class="tarjeta-cuidado-interactiva">
+                        <span class="kicker">Hábitos que fortalecen</span>
+                        <h2>Qué sí ayuda y qué evitar en casa</h2>
+                        <p class="sub-cuidado">Elija un momento del día para ver el consejo práctico de nuestras especialistas:</p>
+
+                        <div class="tabs-habitos" role="tablist" aria-label="Momentos de cuidado">
+                            <button type="button" class="tab-habito activo" data-habito="lavado" role="tab" aria-selected="true">Al lavar</button>
+                            <button type="button" class="tab-habito" data-habito="limado" role="tab" aria-selected="false">Al limar</button>
+                            <button type="button" class="tab-habito" data-habito="noche" role="tab" aria-selected="false">En la noche</button>
+                            <button type="button" class="tab-habito" data-habito="retiro" role="tab" aria-selected="false">Al retirar gel</button>
+                        </div>
+
+                        <div id="panel-habito" class="panel-habito" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PREGUNTAS FRECUENTES CON FILTRO -->
+        <section id="preguntas-cuidado">
+            <div class="contenedor">
+                <div class="faq-cabecera">
+                    <div>
+                        <span class="kicker">Dudas frecuentes</span>
+                        <h2>Preguntas sobre <em>salud y prevención</em></h2>
+                    </div>
+                    <label class="faq-buscador">
+                        <span>Filtrar pregunta:</span>
+                        <input type="search" id="filtro-faq" placeholder="Ej. capas, cutícula, encarnada, gel...">
+                    </label>
+                </div>
+
+                <div id="lista-faq" class="consejos">
+                    <details open data-tags="capas quebradiza debil limar aceite">
+                        <summary>¿Qué hacer si mis uñas se quiebran o se abren en capas?</summary>
+                        <p>Llévelas a un largo corto o moderado y lime siempre hacia un mismo lado con lima fina. Use guantes al lavar platos y aplique aceite de jojoba o almendras en cutículas cada noche.</p>
+                    </details>
+
+                    <details data-tags="encarnada pie cortar esquina dolor">
+                        <summary>¿Cómo evitar las uñas encarnadas en los pies?</summary>
+                        <p>Corte la uña de forma recta sin redondear ni cavar las esquinas. Prefiera calzado cómodo en la punta y nunca intente sacar una esquina inflamada con pinzas en casa.</p>
+                    </details>
+
+                    <details data-tags="manchas blancas rayas golpe oscura medico">
+                        <summary>¿Por qué salen manchas blancas o líneas oscuras en las uñas?</summary>
+                        <p>Los puntos blancos aislados suelen salir por golpes suaves y desaparecen al crecer la uña. Si aparece una franja oscura vertical persistente que no sube con el crecimiento, pida valoración dermatológica.</p>
+                    </details>
+
+                    <details data-tags="cuticula hidratacion aceite pellejito proteger">
+                        <summary>¿Por qué no conviene cortar toda la cutícula?</summary>
+                        <p>La cutícula es el sello natural que impide el paso de agua y bacterias hacia la raíz de la uña. En Maoli retiramos solo la piel seca levantada e hidratamos a diario con aceites suaves.</p>
+                    </details>
+
+                    <details data-tags="hongo verde humedad acrilico gel aplazar cita">
+                        <summary>¿Cuándo es mejor aplazar una cita en el spa?</summary>
+                        <p>Si nota mancha verdosa, olor fuerte, uña engrosada amarillenta, herida abierta o inflamación dolorosa, escríbanos por WhatsApp para reprogramar su turno sin costo cuando su uña esté recuperada.</p>
+                    </details>
+
+                    <details data-tags="retiro semipermanente acrilico arrancar descanso">
+                        <summary>¿Cada cuánto debo descansar del semipermanente o acrílico?</summary>
+                        <p>Si el retiro se hace de forma profesional sin arrancar las capas de la uña natural, puede mantenerlo de manera continua. Recomendamos hacer pausa y baño de parafina hidratante si nota sensibilidad o adelgazamiento.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contenedor">
+            <div class="cols">
+                <div>
+                    <a class="logo" href="index.html">
+                        <svg class="logo-svg" viewBox="0 0 120 84" aria-hidden="true">
+                            <path class="logo-aro" d="M18 24 A46 32 0 0 1 102 20" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                            <path class="logo-aro" d="M18 62 A46 32 0 0 0 102 60" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                            <path class="logo-estrella" d="M100 12 L103 20 L111 23 L103 26 L100 34 L97 26 L89 23 L97 20 Z"/>
+                            <path class="logo-estrella" d="M19 52 L21 57 L26 59 L21 61 L19 66 L17 61 L12 59 L17 57 Z" opacity="0.85"/>
+                            <text class="logo-mo" x="60" y="51" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-weight="700">MO</text>
+                        </svg>
+                        <span class="logo-texto">
+                            <span class="logo-script">Maoli</span>
+                            <span class="logo-sub">Nail Spa</span>
+                        </span>
+                    </a>
+                    <p>Yopal, Casanare<br>Lunes a sábado, 9:00 a.m. a 7:00 p.m.</p>
+                </div>
+                <div>
+                    <h4>Menú</h4>
+                    <ul>
+                        <li><a href="servicios.html">Servicios y precios</a></li>
+                        <li><a href="guia-formas.html">Guía de formas</a></li>
+                        <li><a href="disenos.html">Diseños y nail art</a></li>
+                        <li><a href="disenador.html">Crea tu diseño</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Atención</h4>
+                    <ul>
+                        <li><a href="reservar.html">Reservar cita</a></li>
+                        <li><a href="nosotros.html">Sobre el spa</a></li>
+                        <li><a href="login.html">Mi tarjeta (8vo gratis)</a></li>
+                        <li><a href="admin-tarjetas.html">Acceso equipo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <div class="redes">
+                        <a href="https://wa.me/573142543018?text=Hola%20Maoli%20Nail%20Spa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <a href="https://www.instagram.com/maoli_nail_spa" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </div>
+                    <p>Línea directa: <a href="tel:+573142543018">+57 314 254 3018</a></p>
+                </div>
+            </div>
+            <div class="copy">© 2026 Maoli Nail Spa. Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <a class="boton-whatsapp-flotante" href="https://wa.me/573142543018?text=Hola%20Maoli%20Nail%20Spa,%20tengo%20una%20pregunta%20sobre%20el%20cuidado%20de%20mis%20u%C3%B1as" target="_blank" rel="noopener noreferrer" aria-label="Escríbanos por WhatsApp al 314 254 3018">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.37C9.37 7.37 9.11 7.43 8.89 7.67C8.67 7.91 8.05 8.49 8.05 9.68C8.05 10.87 8.92 12.02 9.04 12.18C9.16 12.34 10.74 14.77 13.16 15.82C13.74 16.07 14.19 16.22 14.54 16.33C15.12 16.52 15.65 16.49 16.07 16.43C16.54 16.36 17.52 15.84 17.72 15.28C17.92 14.72 17.92 14.24 17.86 14.14C17.8 14.04 17.64 13.98 17.4 13.86C17.16 13.74 15.98 13.16 15.76 13.08C15.54 13 15.38 12.96 15.22 13.2C15.06 13.44 14.6 14.04 14.46 14.2C14.32 14.36 14.18 14.38 13.94 14.26C13.7 14.14 12.93 13.89 12.01 13.07C11.3 12.44 10.81 11.65 10.67 11.41C10.53 11.17 10.66 11.04 10.78 10.92C10.89 10.81 11.02 10.63 11.14 10.49C11.26 10.35 11.3 10.25 11.38 10.09C11.46 9.93 11.42 9.79 11.36 9.67C11.3 9.55 10.84 8.42 10.65 7.96C10.46 7.51 10.27 7.57 10.13 7.56C10 7.56 9.84 7.56 9.68 7.56L9.53 7.37Z"/></svg>
+        <span>WhatsApp</span>
+    </a>
+
+    <script src="js/cuidado.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

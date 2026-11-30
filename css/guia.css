@@ -1,0 +1,169 @@
+/* Guía interactiva de formas de uñas */
+.selector {
+    display: grid;
+    gap: 8px;
+    max-width: 480px;
+    margin-bottom: 24px;
+}
+
+.selector label {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--ciruela);
+}
+
+.selector select {
+    font: inherit;
+    min-height: 46px;
+    padding: 11px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--borde);
+    background: var(--perla);
+    color: var(--ciruela);
+    cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.selector select:focus {
+    border-color: var(--laca);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(182, 70, 106, 0.14);
+}
+
+.resultado {
+    background: var(--ciruela);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 30px;
+    max-width: 900px;
+    animation: fadeIn 240ms var(--ease-out);
+}
+
+.resultado[hidden] {
+    display: none;
+}
+
+.resultado strong {
+    color: var(--rosa-medio);
+}
+
+.resultado-fotos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.resultado-foto-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 6px 12px 6px 6px;
+}
+
+.resultado-foto-item img {
+    width: 48px;
+    height: 60px;
+    object-fit: contain;
+    background: var(--secundario-suave);
+    border-radius: 8px;
+}
+
+.resultado-foto-item span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.formas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.forma {
+    border: 1.5px solid var(--borde);
+    border-radius: 22px;
+    padding: 16px;
+    text-align: center;
+    background: var(--perla);
+    transition: border-color 200ms ease, transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), opacity 200ms ease;
+}
+
+.forma-fotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.forma img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    background: var(--secundario-suave);
+    padding: 6px;
+    border-radius: 12px;
+    margin-bottom: 0;
+}
+
+.forma:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
+}
+
+.forma h3 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    color: var(--ciruela);
+}
+
+.forma p {
+    font-size: 0.9rem;
+    color: var(--gris);
+    margin-bottom: 12px;
+    min-height: 42px;
+}
+
+.forma small {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--secundario-suave);
+    color: var(--ciruela);
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.forma.recomendada {
+    border-color: var(--laca);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(148, 48, 82, 0.16);
+}
+
+.forma.recomendada small {
+    background: var(--laca);
+    color: #fff;
+}
+
+.forma.atenuada {
+    opacity: 0.45;
+}
+
+@media (max-width: 900px) {
+    .formas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 580px) {
+    .formas {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,94 @@
+/* Presentaciones animadas suaves para cada recuadro fotográfico de Maoli Nail Spa */
+.presentacion-activa {
+    position: relative;
+    overflow: hidden;
+}
+
+.presentacion-activa .pill-flotante,
+.presentacion-activa .cinta-esquina {
+    z-index: 8;
+}
+
+.presentacion-capas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.presentacion-img-capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    opacity: 0;
+    transform: scale(1.03);
+    transition: opacity 680ms var(--ease-out), transform 3600ms ease-out;
+    pointer-events: none;
+}
+
+.presentacion-img-capa.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.presentacion-img-base {
+    opacity: 1;
+    transition: opacity 680ms var(--ease-out), transform 3600ms ease-out;
+}
+
+.presentacion-img-base.oculta {
+    opacity: 0;
+    transform: scale(1.03);
+}
+
+.presentacion-puntos {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(74, 47, 39, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.presentacion-punto {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    border: 0;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: width 220ms var(--ease-out), background-color 180ms ease;
+}
+
+.presentacion-punto.activo {
+    width: 16px;
+    background: var(--rosa-claro);
+}
+
+.presentacion-historia-fade {
+    transition: opacity 420ms ease, transform 420ms var(--ease-out);
+}
+
+.presentacion-historia-fade.cambiando {
+    opacity: 0.25;
+    transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .presentacion-img-capa,
+    .presentacion-img-base {
+        transition: none !important;
+        transform: none !important;
+    }
+}

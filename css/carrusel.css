@@ -1,0 +1,204 @@
+/* Hero editorial boutique y guía en 3 pasos para reservar sin complicaciones */
+.hero-editorial {
+    background: radial-gradient(circle at 84% 22%, #fae6ee 0%, #fff9fb 56%, #faf1eb 100%);
+    border-bottom: 1px solid var(--borde);
+    padding: 52px 0 64px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-texto h1 {
+    font-size: clamp(2.5rem, 5vw, 4.1rem);
+    line-height: 1.06;
+    color: var(--ciruela);
+    margin-bottom: 18px;
+}
+
+.hero-texto p {
+    font-size: 1.08rem;
+    max-width: 48ch;
+    color: var(--ciruela-suave);
+    margin-bottom: 26px;
+}
+
+.hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.hero-ayuda-directa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.92rem;
+    color: var(--ciruela-suave);
+    padding-top: 8px;
+}
+
+.hero-ayuda-directa a {
+    font-weight: 700;
+    color: var(--laca-oscura);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Composición editorial en arco con fotografía real */
+.hero-galeria {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.hero-arco {
+    position: relative;
+    width: min(390px, 100%);
+    background: linear-gradient(160deg, var(--perla) 0%, var(--champana-suave) 100%);
+    border: 1.5px solid var(--rosa-medio);
+    border-radius: 210px 210px 28px 28px;
+    padding: 16px;
+    box-shadow: var(--sombra);
+}
+
+.hero-arco img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 190px 190px 18px 18px;
+    background: var(--secundario-suave);
+}
+
+.hero-insignia {
+    position: absolute;
+    bottom: 22px;
+    left: -18px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--champana);
+    border-radius: 18px;
+    padding: 12px 16px;
+    box-shadow: var(--sombra);
+    max-width: 220px;
+}
+
+.hero-insignia strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    color: var(--laca-oscura);
+    line-height: 1.1;
+}
+
+.hero-insignia span {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--ciruela-suave);
+    margin-top: 2px;
+}
+
+.hero-miniatura {
+    position: absolute;
+    top: 24px;
+    right: -14px;
+    width: 112px;
+    padding: 6px;
+    background: var(--perla);
+    border: 1.5px solid var(--borde);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+}
+
+.hero-miniatura img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--secundario-suave);
+}
+
+/* Barra clara de 3 pasos para cualquier edad */
+.franja-pasos {
+    padding: 44px 0;
+    background: var(--perla);
+    border-bottom: 1px solid var(--borde);
+}
+
+.pasos-rapidos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.paso-item {
+    background: var(--dominante);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 22px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.paso-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--secundario-suave);
+    border: 1.5px solid var(--champana);
+    color: var(--laca-oscura);
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.paso-item h3 {
+    font-size: 1.28rem;
+    color: var(--ciruela);
+    margin-bottom: 4px;
+}
+
+.paso-item p {
+    font-size: 0.92rem;
+    color: var(--ciruela-suave);
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .hero-texto {
+        text-align: center;
+    }
+    .hero-texto p {
+        margin: 0 auto 24px;
+    }
+    .hero-acciones,
+    .hero-ayuda-directa {
+        justify-content: center;
+    }
+    .hero-insignia {
+        left: 8px;
+        bottom: 12px;
+    }
+    .hero-miniatura {
+        right: 4px;
+        width: 92px;
+    }
+    .pasos-rapidos {
+        grid-template-columns: 1fr;
+    }
+}

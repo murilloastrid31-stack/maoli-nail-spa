@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#fff9fa">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Maoli Admin">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="imagenes/icono-app-192.png">
+    <title>Control de Tarjetas (Equipo) | Maoli Nail Spa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%23fcf8f6'/><path d='M14 24 A28 20 0 0 1 66 22' fill='none' stroke='%23a47864' stroke-width='2.4' stroke-linecap='round'/><path d='M14 56 A28 20 0 0 0 66 54' fill='none' stroke='%23a47864' stroke-width='2.4' stroke-linecap='round'/><path d='M65 14 L67 20 L73 22 L67 24 L65 30 L63 24 L57 22 L63 20 Z' fill='%238f4e56'/><text x='40' y='49' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ba8b8c'>MO</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="contenedor barra">
+            <div>
+                <a class="util-link" href="index.html">← Volver al sitio</a>
+            </div>
+            <a class="logo" href="index.html">
+                <svg class="logo-svg" viewBox="0 0 120 84" aria-hidden="true">
+                    <path class="logo-aro" d="M18 24 A46 32 0 0 1 102 20" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                    <path class="logo-aro" d="M18 62 A46 32 0 0 0 102 60" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+                    <path class="logo-estrella" d="M100 12 L103 20 L111 23 L103 26 L100 34 L97 26 L89 23 L97 20 Z"/>
+                    <path class="logo-estrella" d="M19 52 L21 57 L26 59 L21 61 L19 66 L17 61 L12 59 L17 57 Z" opacity="0.85"/>
+                    <text class="logo-mo" x="60" y="51" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-weight="700">MO</text>
+                </svg>
+                <span class="logo-texto">
+                    <span class="logo-script">Maoli</span>
+                    <span class="logo-sub">Nail Spa</span>
+                </span>
+            </a>
+
+            <div class="acciones">
+                <a class="boton rosa-claro" href="login.html">Vista de clienta</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="cabecera-pagina">
+            <div class="contenedor">
+                <h1>Administración de tarjetas</h1>
+                <p class="intro">Espacio interno para corroborar citas, sumar sellos y aplicar el octavo servicio GRATIS.</p>
+            </div>
+        </div>
+
+        <section class="seccion-admin">
+            <div class="contenedor">
+
+                <!-- Pantalla de acceso solo para el equipo del salón -->
+                <div id="acceso-equipo" class="caja-acceso-equipo">
+                    <h2>Acceso del equipo</h2>
+                    <p>Ingrese la clave interna del salón para administrar las tarjetas activas.</p>
+                    <div id="error-pin" class="alerta-auth error" role="alert" hidden></div>
+                    <form id="form-pin" class="form-pin">
+                        <label for="input-pin">Clave de acceso
+                            <input id="input-pin" type="password" inputmode="numeric" required autocomplete="current-password" placeholder="Clave interna (ej. 2026)">
+                        </label>
+                        <button type="submit" class="boton">Entrar al panel</button>
+                    </form>
+                </div>
+
+                <!-- Panel completo (visible solo tras ingresar la clave) -->
+                <div id="admin-panel" class="admin-panel" hidden>
+                    <div class="admin-barra-superior">
+                        <div class="estado-badges">
+                            <button type="button" id="btn-toggle-nueva" class="boton">Crear tarjeta</button>
+                            <button type="button" id="btn-toggle-pin" class="boton suave">Cambiar clave</button>
+                        </div>
+                        <button type="button" id="btn-bloquear-admin" class="boton suave">Bloquear panel</button>
+                    </div>
+
+                    <div id="mensaje-admin" class="alerta-auth exito" role="status" hidden></div>
+
+                    <!-- Formulario para crear tarjeta nueva desde el salón -->
+                    <div id="caja-nueva-tarjeta" class="caja-accion-admin" hidden>
+                        <h3>Nueva tarjeta de clienta</h3>
+                        <form id="form-nueva-tarjeta" class="grid-form-admin">
+                            <label>Nombre completo
+                                <input id="nueva-nombre" class="input-inline" required placeholder="Ej. Sofía Mendoza">
+                            </label>
+                            <label>WhatsApp
+                                <input id="nueva-telefono" class="input-inline" type="tel" required placeholder="Ej. 311 555 1234">
+                            </label>
+                            <label>Servicio favorito
+                                <select id="nueva-servicio" class="input-inline">
+                                    <option value="Manicure Spa">Manicure Spa</option>
+                                    <option value="Pedicure Spa Profundo">Pedicure Spa Profundo</option>
+                                    <option value="Esmaltado Semipermanente">Esmaltado Semipermanente</option>
+                                    <option value="Extensiones Acrílicas">Extensiones Acrílicas</option>
+                                    <option value="Nail Art Personalizado">Nail Art Personalizado</option>
+                                    <option value="Baño de Parafina">Baño de Parafina</option>
+                                </select>
+                            </label>
+                            <label>Primer servicio tomado (opcional)
+                                <select id="nueva-primer-servicio" class="input-inline">
+                                    <option value="">Ninguno todavía</option>
+                                    <option value="Manicure Spa">Manicure Spa</option>
+                                    <option value="Pedicure Spa Profundo">Pedicure Spa Profundo</option>
+                                    <option value="Esmaltado Semipermanente">Esmaltado Semipermanente</option>
+                                    <option value="Extensiones Acrílicas">Extensiones Acrílicas</option>
+                                    <option value="Nail Art Personalizado">Nail Art Personalizado</option>
+                                    <option value="Baño de Parafina">Baño de Parafina</option>
+                                </select>
+                            </label>
+                            <label>Fecha del servicio
+                                <input id="nueva-fecha" type="date" class="input-inline">
+                            </label>
+                            <button type="submit" class="boton">Guardar tarjeta</button>
+                        </form>
+                    </div>
+
+                    <!-- Formulario para cambiar clave del panel -->
+                    <div id="caja-cambiar-pin" class="caja-accion-admin" hidden>
+                        <h3>Cambiar clave interna</h3>
+                        <form id="form-cambiar-pin" class="grid-form-admin">
+                            <label>Nueva clave (mínimo 4 caracteres)
+                                <input id="nuevo-pin" type="password" class="input-inline" minlength="4" required placeholder="Escriba la nueva clave">
+                            </label>
+                            <button type="submit" class="boton">Guardar clave</button>
+                        </form>
+                    </div>
+
+                    <!-- Resumen de métricas -->
+                    <div class="metricas-admin">
+                        <div class="metrica-card">
+                            <span>Tarjetas activas</span>
+                            <strong id="stat-activas">0</strong>
+                        </div>
+                        <div class="metrica-card acento">
+                            <span>Listas para servicio gratis</span>
+                            <strong id="stat-listas">0</strong>
+                        </div>
+                        <div class="metrica-card">
+                            <span>Citas por corroborar</span>
+                            <strong id="stat-pendientes">0</strong>
+                        </div>
+                    </div>
+
+                    <!-- Buscador y filtros -->
+                    <div class="barra-herramientas">
+                        <div class="fila-busqueda">
+                            <input id="buscar-cliente" class="input-buscar" type="search" placeholder="Buscar por nombre o WhatsApp...">
+                        </div>
+                        <div class="filtros-admin">
+                            <button type="button" class="btn-filtro activo" data-filtro="activas">Tarjetas activas</button>
+                            <button type="button" class="btn-filtro" data-filtro="descuento">Listas para gratis</button>
+                            <button type="button" class="btn-filtro" data-filtro="pendientes">Por corroborar</button>
+                            <button type="button" class="btn-filtro" data-filtro="todas">Ver todas</button>
+                        </div>
+                    </div>
+
+                    <!-- Lista de tarjetas -->
+                    <div id="lista-tarjetas-admin" class="lista-tarjetas-admin"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/fidelidad.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

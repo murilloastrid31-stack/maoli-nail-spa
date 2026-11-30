@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" role="img" aria-label="Ilustración clínica de onicomicosis: uña con cambio de color amarillento y engrosamiento en el borde">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fdf9f7"/>
+      <stop offset="100%" stop-color="#f3e4e2"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99577"/>
+      <stop offset="32%" stop-color="#ecc2a8"/>
+      <stop offset="68%" stop-color="#dfad8f"/>
+      <stop offset="100%" stop-color="#b98365"/>
+    </linearGradient>
+    <linearGradient id="nailHealthy" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#eec8c5"/>
+      <stop offset="55%" stop-color="#e7c3ad"/>
+      <stop offset="100%" stop-color="#c99b4a"/>
+    </linearGradient>
+    <linearGradient id="fungus" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#b5832d"/>
+      <stop offset="48%" stop-color="#d8b45c"/>
+      <stop offset="100%" stop-color="#ede0a6"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4a2f27" flood-opacity="0.16"/>
+    </filter>
+    <clipPath id="nailClip">
+      <path d="M168 184 C168 110, 174 68, 220 66 C266 68, 272 110, 272 184 C272 208, 248 220, 220 220 C192 220, 168 208, 168 184 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="440" height="320" fill="url(#bg)"/>
+  <circle cx="372" cy="54" r="56" fill="#fadde1" opacity="0.48"/>
+  <circle cx="62" cy="264" r="70" fill="#e8d5d0" opacity="0.42"/>
+  <g filter="url(#shadow)">
+    <!-- Dedo -->
+    <path d="M148 320 L152 134 C153 68, 178 38, 220 38 C262 38, 287 68, 288 134 L292 320 Z" fill="url(#skin)"/>
+    <!-- Pliegue sutil de nudillo -->
+    <path d="M180 264 Q220 274 260 264" fill="none" stroke="#9e6d52" stroke-width="2" opacity="0.34" stroke-linecap="round"/>
+    <path d="M188 274 Q220 282 252 274" fill="none" stroke="#fff3ec" stroke-width="1.4" opacity="0.45" stroke-linecap="round"/>
+    <!-- Lecho y cutícula -->
+    <path d="M166 184 C166 212, 192 225, 220 225 C248 225, 274 212, 274 184" fill="none" stroke="#9d6452" stroke-width="3.2" opacity="0.35"/>
+    <!-- Lámina ungueal base -->
+    <path d="M168 184 C168 110, 174 68, 220 66 C266 68, 272 110, 272 184 C272 208, 248 220, 220 220 C192 220, 168 208, 168 184 Z" fill="url(#nailHealthy)" stroke="#8f6342" stroke-width="1.6"/>
+    <!-- Zona afectada amarillenta, opaca y engrosada -->
+    <g clip-path="url(#nailClip)">
+      <path d="M160 60 L282 60 L282 146 C264 154, 246 132, 226 150 C208 166, 188 140, 160 156 Z" fill="url(#fungus)"/>
+      <path d="M182 64 C198 92, 206 116, 204 148" fill="none" stroke="#8a5f1d" stroke-width="2.2" opacity="0.45"/>
+      <path d="M234 64 C244 96, 250 124, 246 146" fill="none" stroke="#8a5f1d" stroke-width="2" opacity="0.4"/>
+      <!-- Textura quebradiza/engrosada en la punta -->
+      <path d="M174 78 Q195 72 214 78 Q236 70 264 80" fill="none" stroke="#7c5215" stroke-width="3" opacity="0.45" stroke-dasharray="6 4"/>
+      <path d="M178 96 Q204 90 228 98 Q248 92 266 100" fill="none" stroke="#fff7d6" stroke-width="2" opacity="0.55" stroke-dasharray="5 5"/>
+      <!-- Lúnula sana en base -->
+      <ellipse cx="220" cy="212" rx="30" ry="12" fill="#fff4ef" opacity="0.55"/>
+    </g>
+    <!-- Borde superior irregular (engrosamiento) -->
+    <path d="M175 84 C188 68, 204 65, 220 65 C236 65, 252 68, 265 84" fill="none" stroke="#8a5d1c" stroke-width="3.2" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <!-- Indicadores discretos de observación -->
+  <circle cx="248" cy="96" r="18" fill="none" stroke="#8f4e56" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="248" cy="96" r="4" fill="#8f4e56"/>
+</svg>

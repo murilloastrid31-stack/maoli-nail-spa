@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" role="img" aria-label="Ilustración clínica de paroniquia: enrojecimiento e inflamación suave junto al borde y cutícula de la uña">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fdf9f7"/>
+      <stop offset="100%" stop-color="#f3e4e2"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99577"/>
+      <stop offset="32%" stop-color="#ecc2a8"/>
+      <stop offset="68%" stop-color="#dfad8f"/>
+      <stop offset="100%" stop-color="#b98365"/>
+    </linearGradient>
+    <radialGradient id="inflam" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4525a" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#df7c7e" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#df7c7e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nailClean" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e3a9a9"/>
+      <stop offset="35%" stop-color="#f8d2d2"/>
+      <stop offset="100%" stop-color="#dda3a3"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4a2f27" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="440" height="320" fill="url(#bg)"/>
+  <circle cx="364" cy="70" r="54" fill="#fadde1" opacity="0.5"/>
+  <circle cx="78" cy="252" r="64" fill="#e8d5d0" opacity="0.42"/>
+  <g filter="url(#shadow)">
+    <!-- Dedo con ligera hinchazón en el pliegue lateral derecho -->
+    <path d="M150 320 L154 134 C155 68, 178 38, 220 38 C262 38, 286 68, 290 132 C300 162, 300 198, 290 222 L292 320 Z" fill="url(#skin)"/>
+    <!-- Área rojiza e inflamada en borde lateral y cutícula -->
+    <ellipse cx="276" cy="176" rx="28" ry="44" fill="url(#inflam)"/>
+    <ellipse cx="238" cy="222" rx="44" ry="20" fill="url(#inflam)"/>
+    <path d="M182 268 Q220 278 258 268" fill="none" stroke="#9e6d52" stroke-width="2" opacity="0.32" stroke-linecap="round"/>
+    <!-- Borde cuticular enrojecido -->
+    <path d="M168 188 C168 214, 192 226, 220 226 C248 226, 272 214, 272 188" fill="none" stroke="#b93c47" stroke-width="3.8" opacity="0.6"/>
+    <!-- Uña natural -->
+    <path d="M170 188 C170 112, 176 68, 220 66 C264 68, 270 112, 270 188 C270 210, 248 222, 220 222 C192 222, 170 210, 170 188 Z" fill="url(#nailClean)" stroke="#bd8989" stroke-width="1.5"/>
+    <!-- Borde libre sano -->
+    <path d="M176 92 C192 84, 248 84, 264 92 C260 74, 242 66, 220 66 C198 66, 180 74, 176 92 Z" fill="#fff6f2" opacity="0.88"/>
+    <ellipse cx="198" cy="144" rx="8" ry="38" fill="#ffffff" opacity="0.36"/>
+  </g>
+  <circle cx="280" cy="176" r="20" fill="none" stroke="#8f4e56" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="280" cy="176" r="4" fill="#8f4e56"/>
+</svg>

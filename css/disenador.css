@@ -1,0 +1,479 @@
+/* Estudio Interactivo de Diseño de Uñas — Solo clientas registradas */
+.seccion-disenador {
+    padding: 46px 0 84px;
+    background: var(--dominante);
+}
+
+/* Puerta de acceso exclusiva para clientas registradas */
+.gate-disenador {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--perla);
+    border: 1.5px solid var(--borde);
+    border-radius: 24px;
+    padding: 36px 32px;
+    box-shadow: var(--sombra);
+    display: grid;
+    gap: 18px;
+    text-align: center;
+}
+
+.gate-disenador h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+    color: var(--ciruela);
+    margin-bottom: 4px;
+}
+
+.gate-disenador p {
+    color: var(--ciruela-suave);
+    font-size: 1rem;
+}
+
+.gate-form {
+    display: grid;
+    gap: 14px;
+    text-align: left;
+    margin-top: 6px;
+}
+
+.gate-form label {
+    display: grid;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--ciruela);
+}
+
+.gate-form input {
+    min-height: 48px;
+    padding: 11px 15px;
+    border-radius: 14px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    font: inherit;
+    color: var(--ciruela);
+}
+
+.gate-form input:focus {
+    border-color: var(--laca);
+    background: var(--perla);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(164, 120, 100, 0.22);
+}
+
+.gate-alerta {
+    background: var(--secundario-suave);
+    border: 1.5px solid var(--laca);
+    color: var(--laca-oscura);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Mesa interactiva del estudio */
+.estudio-barra-clienta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--ciruela);
+    color: #fff;
+    border-radius: 18px;
+    padding: 16px 22px;
+    margin-bottom: 24px;
+}
+
+.estudio-barra-clienta strong {
+    color: var(--rosa-claro);
+}
+
+.estudio-barra-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.estudio-grid {
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Columna izquierda: Mano interactiva + Controles de dedo + Asesoría */
+.escenario-mano {
+    position: sticky;
+    top: 136px;
+    display: grid;
+    gap: 18px;
+}
+
+.marco-canvas {
+    background: var(--perla);
+    border: 1.5px solid var(--borde);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: var(--sombra);
+    display: grid;
+    gap: 14px;
+}
+
+.barra-dedos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-dedo {
+    min-height: 38px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    color: var(--ciruela);
+    font: 700 0.82rem var(--texto);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.btn-dedo.activo {
+    background: var(--ciruela);
+    border-color: var(--ciruela);
+    color: #fff;
+}
+
+.btn-dedo.todas.activo {
+    background: var(--laca);
+    border-color: var(--laca);
+    color: #fff;
+}
+
+.canvas-envoltura {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid var(--rosa-medio);
+    background: var(--secundario-suave);
+}
+
+#canvas-mano {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.pista-canvas {
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--gris);
+    font-weight: 600;
+}
+
+/* Tarjeta de Asesoría Maoli en vivo */
+.asesoria-card {
+    background: var(--ciruela);
+    color: #fff;
+    border-radius: 22px;
+    padding: 22px 24px;
+    display: grid;
+    gap: 12px;
+    box-shadow: var(--sombra);
+}
+
+.asesoria-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 1px solid rgba(248, 220, 230, 0.16);
+    padding-bottom: 10px;
+}
+
+.asesoria-top h3 {
+    font-size: 1.48rem;
+    color: var(--rosa-claro);
+}
+
+.asesoria-precio {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--laca);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.asesoria-lista {
+    display: grid;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #f0dce5;
+}
+
+.asesoria-lista strong {
+    color: var(--rosa-claro);
+}
+
+.asesoria-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 6px;
+}
+
+.asesoria-acciones .boton {
+    flex: 1 1 170px;
+}
+
+/* Columna derecha: Panel de herramientas táctil */
+.panel-herramientas {
+    display: grid;
+    gap: 16px;
+}
+
+.bloque-control {
+    background: var(--perla);
+    border: 1.5px solid var(--borde);
+    border-radius: 20px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 12px;
+}
+
+.bloque-control h3 {
+    font-family: var(--texto);
+    font-size: 0.94rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ciruela);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.presets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.preset-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px 7px 7px;
+    border-radius: 14px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    color: var(--ciruela);
+    font: 700 0.83rem var(--texto);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 150ms var(--ease-out), border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.preset-card img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1.5px solid var(--rosa-medio);
+    flex-shrink: 0;
+}
+
+.preset-card:hover {
+    border-color: var(--mocha);
+    background: var(--champana-suave);
+    transform: translateY(-1px);
+}
+
+.preset-card.activo {
+    background: var(--ciruela);
+    border-color: var(--ciruela);
+    color: #fff;
+}
+
+.preset-card.activo img {
+    border-color: var(--rosa-claro);
+}
+
+.presets-fila,
+.chips-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip-opcion {
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--borde);
+    background: var(--dominante);
+    color: var(--ciruela);
+    font: 600 0.86rem var(--texto);
+    cursor: pointer;
+    transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.chip-opcion:hover {
+    border-color: var(--laca);
+}
+
+.chip-opcion:active {
+    transform: scale(0.96);
+}
+
+.chip-opcion.activo {
+    background: var(--ciruela);
+    border-color: var(--ciruela);
+    color: #fff;
+}
+
+/* Paleta de tonos de piel y esmaltes */
+.paleta-circulos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.swatch-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(74, 47, 39, 0.20);
+    cursor: pointer;
+    transition: transform 150ms var(--ease-out), box-shadow 150ms ease;
+}
+
+.swatch-btn:hover {
+    transform: scale(1.1);
+}
+
+.swatch-btn.activo {
+    border-color: var(--ciruela);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--laca);
+    transform: scale(1.08);
+}
+
+.color-libre {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ciruela-suave);
+}
+
+.color-libre input[type="color"] {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid var(--borde);
+    border-radius: 10px;
+    padding: 2px;
+    background: var(--perla);
+    cursor: pointer;
+}
+
+/* Herramienta de pincel libre */
+.pincel-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.pincel-controles input[type="range"] {
+    accent-color: var(--laca);
+}
+
+/* Diseños guardados en el perfil */
+.lista-guardados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.card-guardado {
+    background: var(--dominante);
+    border: 1.5px solid var(--borde);
+    border-radius: 14px;
+    padding: 10px;
+    display: grid;
+    gap: 8px;
+    text-align: center;
+}
+
+.card-guardado img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card-guardado strong {
+    font-size: 0.84rem;
+    color: var(--ciruela);
+}
+
+.card-guardado .acciones-g {
+    display: flex;
+    gap: 6px;
+}
+
+.card-guardado button {
+    flex: 1;
+    min-height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+    background: var(--perla);
+    color: var(--ciruela);
+    font: 700 0.76rem var(--texto);
+    cursor: pointer;
+}
+
+.estado-guardado {
+    background: var(--secundario-suave);
+    border: 1px solid var(--rosa-medio);
+    color: var(--ciruela);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+@media (max-width: 960px) {
+    .estudio-grid {
+        grid-template-columns: 1fr;
+    }
+    .escenario-mano {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .seccion-disenador {
+        padding-bottom: 110px;
+    }
+    .gate-disenador {
+        padding: 24px 18px;
+    }
+    .marco-canvas,
+    .bloque-control {
+        padding: 15px;
+    }
+    .whatsapp-flotante {
+        padding: 10px 14px;
+        font-size: 0.84rem;
+        bottom: 12px;
+        right: 12px;
+    }
+}
