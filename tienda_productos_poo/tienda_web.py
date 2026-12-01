@@ -119,5 +119,5 @@ def confirmar_compra():
     total_texto = "$" + f"{total:,}".replace(",", ".")
     return {
         "ok": True,
-        "mensaje": "Pedido confirmado con Python por " + total_texto + ". Stock descontado en los objetos."
+        "mensaje": "Pedido confirmado por " + total_texto + ". Puede recogerlo en el salón o pedir domicilio por WhatsApp."
     }

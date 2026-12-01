@@ -1,6 +1,6 @@
 // Tienda de productos Maoli Nail Spa (exclusiva para usuarias registradas)
-// - En computador (> 768 px): ejecuta los archivos reales producto.py, productos.py y tienda_web.py con Pyodide
-// - En celular (<= 768 px): usa la versión ligera directa en HTML/JS para carga instantánea
+// - En cualquier navegador de computador (PC): ejecuta producto.py, productos.py y tienda_web.py automáticamente
+// - En celular: usa la versión ligera directa en HTML/JS para carga instantánea
 document.addEventListener('DOMContentLoaded', () => {
     const gate = document.getElementById('gate-tienda');
     const tienda = document.getElementById('tienda-activa');
@@ -8,9 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const campoTel = document.getElementById('gate-tienda-tel');
     const alerta = document.getElementById('gate-tienda-alerta');
     const saludo = document.getElementById('saludo-tienda');
-    const badgeMotor = document.getElementById('estado-motor-py');
-    const panelConsola = document.getElementById('panel-consola-py');
-    const logConsola = document.getElementById('log-python-poo');
 
     const grid = document.getElementById('grid-productos');
     const listaCarrito = document.getElementById('lista-carrito');
@@ -25,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnCerrarModal = document.getElementById('btn-cerrar-modal');
     const btnModalAgregar = document.getElementById('btn-modal-agregar');
 
-    // Catálogo local ligero (usado en celular y mientras arranca Python en computador)
+    // Catálogo local ligero (usado en celular y mientras arranca Python en segundo plano en PC)
     const productosLocales = [
         {
             indice: 0,
@@ -130,22 +127,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let clientaActiva = null;
     let indiceModal = null;
 
-    // Estado del motor real de Python (solo en computador > 768 px)
-    const esComputador = window.innerWidth > 768;
+    // Detectar computador (cualquier navegador de PC) vs celular
+    const esMovil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')
+        || (window.innerWidth <= 768 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const esComputador = !esMovil;
     let pyModulo = null;
     let pyCargando = false;
-    const historialPy = [];
 
     function precioBonito(valor) {
         return '$' + Number(valor || 0).toLocaleString('es-CO');
-    }
-
-    function registrarLogPy(linea) {
-        historialPy.push(linea);
-        if (historialPy.length > 14) historialPy.shift();
-        if (logConsola) {
-            logConsola.textContent = historialPy.join('\n');
-        }
     }
 
     function pyAObjeto(proxy) {
@@ -170,16 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function iniciarMotorPython() {
-        if (!esComputador) {
-            if (badgeMotor) badgeMotor.textContent = 'Modo celular rápido (HTML)';
-            return;
-        }
-        if (pyModulo || pyCargando) return;
+        if (!esComputador || pyModulo || pyCargando) return;
         pyCargando = true;
-
-        if (badgeMotor) badgeMotor.textContent = 'Cargando motor Python (producto.py + productos.py)...';
-        if (panelConsola) panelConsola.hidden = false;
-        registrarLogPy('>>> Iniciando Python en el navegador (Pyodide)...');
 
         try {
             if (typeof window.loadPyodide !== 'function') {
@@ -189,20 +171,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.5/full/'
             });
 
-            // Cargar los archivos reales .py del proyecto POO
+            // Cargar y ejecutar los archivos reales .py del proyecto POO
             const archivos = ['producto.py', 'productos.py', 'tienda_web.py'];
             for (const nombre of archivos) {
                 const resp = await fetch('tienda_productos_poo/' + nombre);
                 if (!resp.ok) throw new Error('No se pudo leer ' + nombre);
                 const codigo = await resp.text();
                 pyodide.FS.writeFile(nombre, codigo, { encoding: 'utf8' });
-                registrarLogPy('>>> Cargado archivo real: tienda_productos_poo/' + nombre);
             }
 
             pyodide.runPython('import sys\nif "." not in sys.path:\n    sys.path.insert(0, ".")');
             pyModulo = pyodide.pyimport('tienda_web');
 
-            // Si la clienta agregó algo mientras cargaba Python, sincronizarlo al carrito Python
             if (carritoLocal.length > 0) {
                 carritoLocal.forEach((item) => {
                     pyAObjeto(pyModulo.agregar_producto(item.indice));
@@ -210,16 +190,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 carritoLocal = [];
             }
 
-            if (badgeMotor) {
-                badgeMotor.textContent = 'Motor Python activo (producto.py + productos.py)';
-                badgeMotor.classList.add('python-activo');
-            }
-            registrarLogPy('>>> Motor Python listo: 4 pilares POO activos en computador.');
             pintarCatalogo();
             pintarCarrito();
         } catch {
-            if (badgeMotor) badgeMotor.textContent = 'Tienda HTML activa (Python listo para servidor web)';
-            registrarLogPy('>>> Sin conexión al motor Python Web; la tienda sigue funcionando en modo HTML.');
+            // Si no hay conexión al motor Python Web, la tienda sigue funcionando en modo HTML sin interrupciones
         } finally {
             pyCargando = false;
         }
@@ -300,9 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function obtenerListaFiltrada() {
         if (pyModulo) {
-            const listaPy = pyAObjeto(pyModulo.obtener_productos(filtroActual));
-            registrarLogPy(`>>> tienda_web.obtener_productos("${filtroActual}") -> ${listaPy.length} objetos Producto`);
-            return listaPy;
+            return pyAObjeto(pyModulo.obtener_productos(filtroActual));
         }
         return productosLocales.filter((p) => {
             if (filtroActual === 'Todos') return true;
@@ -314,7 +286,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function agregarAlCarritoPorIndice(indice) {
         if (pyModulo) {
             const res = pyAObjeto(pyModulo.agregar_producto(indice));
-            registrarLogPy(`>>> tienda_web.agregar_producto(${indice}) -> ${res.mensaje}`);
             if (!res.ok && estadoPedido) {
                 estadoPedido.textContent = res.mensaje;
                 estadoPedido.hidden = false;
@@ -347,14 +318,10 @@ document.addEventListener('DOMContentLoaded', () => {
             : productosLocales[indice];
         if (!prod) return;
 
-        if (pyModulo) {
-            registrarLogPy(`>>> ${prod.clase}.beneficio() + ${prod.clase}.uso() [Polimorfismo]`);
-        }
-
         indiceModal = indice;
         document.getElementById('modal-prod-img').src = prod.imagen;
         document.getElementById('modal-prod-img').alt = prod.nombre;
-        document.getElementById('modal-prod-cat').textContent = `${prod.categoria} · Clase ${prod.clase} · Stock: ${prod.stock}`;
+        document.getElementById('modal-prod-cat').textContent = `${prod.categoria} · Disponibles: ${prod.stock}`;
         document.getElementById('modal-prod-titulo').textContent = prod.nombre;
         document.getElementById('modal-prod-detalle').textContent = prod.detalle;
         document.getElementById('modal-prod-beneficio').textContent = prod.beneficio;
@@ -456,7 +423,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 row.querySelector('.btn-quitar').addEventListener('click', () => {
                     if (pyModulo) {
                         pyModulo.quitar_producto(item.pos);
-                        registrarLogPy(`>>> tienda_web.quitar_producto(${item.pos})`);
                     } else {
                         carritoLocal.splice(item.pos, 1);
                     }
@@ -483,7 +449,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btnConfirmar.addEventListener('click', () => {
             if (pyModulo) {
                 const res = pyAObjeto(pyModulo.confirmar_compra());
-                registrarLogPy(`>>> tienda_web.confirmar_compra() -> ${res.mensaje}`);
                 if (estadoPedido) {
                     estadoPedido.textContent = res.mensaje;
                     estadoPedido.hidden = false;
@@ -520,7 +485,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btnVaciar.addEventListener('click', () => {
             if (pyModulo) {
                 pyModulo.vaciar_todo();
-                registrarLogPy('>>> tienda_web.vaciar_todo()');
             } else {
                 carritoLocal = [];
             }

@@ -134,54 +134,6 @@
     color: #f0e2df;
 }
 
-.pill-motor {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 4px 11px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.03em;
-    background: rgba(250, 221, 225, 0.16);
-    border: 1px solid rgba(250, 221, 225, 0.35);
-    color: var(--rosa-claro);
-}
-
-.pill-motor.python-activo {
-    background: #e3f2e6;
-    border-color: #a9caa9;
-    color: #1f512d;
-}
-
-.panel-consola-py {
-    margin-top: 26px;
-    background: var(--perla);
-    border: 1.5px solid var(--borde);
-    border-radius: 18px;
-    padding: 16px 20px;
-}
-
-.panel-consola-py summary {
-    font-weight: 800;
-    font-size: 0.92rem;
-    color: var(--ciruela);
-    cursor: pointer;
-}
-
-.log-python-poo {
-    margin-top: 12px;
-    background: var(--ciruela-oscuro);
-    color: var(--rosa-claro);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 0.82rem;
-    line-height: 1.55;
-    max-height: 210px;
-    overflow-y: auto;
-    white-space: pre-wrap;
-}
-
 .tienda-barra-acciones {
     display: flex;
     flex-wrap: wrap;

@@ -23,7 +23,7 @@ class Mantequilla(Producto):
         return "Nutre la piel seca de manos y piernas con textura cremosa."
 
     def uso(self):
-        return "Aplicar despues del baño con un masaje suave."
+        return "Aplicar después del baño con un masaje suave."
 
     def detalle(self):
         return "Mantequilla corporal | Aroma: " + self.__aroma + " | Peso: " + self.__peso
@@ -42,10 +42,10 @@ class Crema(Producto):
         return self.__contenido
 
     def beneficio(self):
-        return "Hidrata a diario sin dejar sensacion grasosa en las manos."
+        return "Hidrata a diario sin dejar sensación grasosa en las manos."
 
     def uso(self):
-        return "Aplicar en manos y pies despues de lavarse."
+        return "Aplicar en manos y pies después de lavarse."
 
     def detalle(self):
         return "Crema hidratante | Piel: " + self.__piel + " | Envase: " + self.__contenido
@@ -64,10 +64,10 @@ class Oleo(Producto):
         return self.__ml
 
     def beneficio(self):
-        return "Suaviza cuticulas secas, da brillo y evita pellejitos."
+        return "Suaviza cutículas secas, da brillo y evita pellejitos."
 
     def uso(self):
-        return "Poner una gota en cada cuticula antes de dormir."
+        return "Poner una gota en cada cutícula antes de dormir."
 
     def detalle(self):
         return "Óleo hidratante | Base: " + self.__aceite + " | Envase: " + self.__ml
@@ -88,7 +88,7 @@ class Base(Producto):
         return self.__acabado
 
     def beneficio(self):
-        return "Endurece uñas debiles o en capas para que crezcan fuertes."
+        return "Endurece uñas débiles o en capas para que crezcan fuertes."
 
     def uso(self):
         return "Aplicar una capa fina sobre la uña limpia antes del esmalte."
