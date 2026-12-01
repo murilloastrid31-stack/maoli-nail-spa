@@ -94,6 +94,7 @@ function inicializarAnunciosYBuscador() {
         { titulo: 'Nail Art y Flores 3D', detalle: 'Desde $15.000', url: 'disenos.html', claves: 'nail art disenos flores 3d francesa catrina dorado' },
         { titulo: 'Baño de Parafina', detalle: '$25.000', url: 'reservar.html?servicio=Ba%C3%B1o+de+Parafina', claves: 'parafina hidratacion manos secas tibia' },
         { titulo: 'Crea tu diseño (Mano interactiva)', detalle: 'Exclusivo registradas', url: 'disenador.html', claves: 'disenador mano interactiva juego crear probar colores' },
+        { titulo: 'Tienda de productos Maoli', detalle: 'Exclusivo registradas', url: 'tienda.html', claves: 'tienda productos mantequilla crema hidratante oleo base fortalecedora comprar' },
         { titulo: 'Guía de formas de uñas', detalle: 'Asesoría visual', url: 'guia-formas.html', claves: 'guia formas redondas cuadradas ovaladas almendradas dedos' },
         { titulo: 'Tarjeta 8vo servicio GRATIS', detalle: 'Acumule sellos', url: 'login.html', claves: 'tarjeta sellos puntos gratis beneficio cuenta' },
         { titulo: 'Pedir cita a domicilio', detalle: 'Yopal · 3 pasos', url: 'reservar.html', claves: 'domicilio casa cita agendar reservar turno' },

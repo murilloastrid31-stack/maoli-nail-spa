@@ -1,589 +1,447 @@
-"""
-Proyecto colaborativo: Tienda de Productos - Maoli Nail Spa
-Archivo principal: tienda_maoli.py
-
-Usa los 4 pilares de la POO (desde producto.py y productos.py)
-junto con interfaces gráficas en Tkinter e imágenes con PIL,
-con la misma paleta Mocha Mousse y Blushing Bride de la página web.
-"""
+# Tienda de productos - Maoli Nail Spa
+# Archivo principal: tienda_maoli.py
+# Inspirado en los ejercicios codigo.py (Kairos Gym) y Actividad2 POO (002.py y 004.py)
+# Solo pueden ingresar usuarios registrados en la pagina principal de Maoli.
 
 import os
 import tkinter as tk
 from PIL import Image, ImageTk
+from productos import crear_lista, Mantequilla, Crema, Oleo, Base
 
-from productos import (
-    crear_biblioteca,
-    MantequillaCorporal,
-    CremaHidratante,
-    OleoHidratante,
-    BaseFortalecedora
-)
+# Colores de Maoli Nail Spa (paleta Mocha Mousse)
+fondo = "#FCF8F6"
+rosa = "#FADDE1"
+mocha = "#A47864"
+vino = "#8F4E56"
+oscuro = "#4A2F27"
+blanco = "#FFFFFF"
 
-# Colores oficiales de Maoli Nail Spa (paleta Mocha Mousse)
-COLOR_FONDO = "#FCF8F6"      # Crema suave
-COLOR_ROSA = "#FADDE1"       # Blushing Bride
-COLOR_MOCHA = "#A47864"      # Mocha Mousse
-COLOR_BOTON = "#8F4E56"      # Dusty Rose oscuro
-COLOR_OSCURO = "#4A2F27"     # Chocolate Fondant
-COLOR_BLANCO = "#FFFFFF"
+# Carpeta donde esta este archivo para encontrar las imagenes
+carpeta = os.path.dirname(os.path.abspath(__file__))
 
-# Carpeta donde está guardado este archivo (para encontrar siempre las imágenes)
-CARPETA_ACTUAL = os.path.dirname(os.path.abspath(__file__))
+# Usuarios registrados en la pagina principal (mismos numeros de js/fidelidad.js)
+registrados = {
+    "3142543018": "Mariana López",
+    "3104567890": "Camila Torres",
+    "3209876543": "Laura Gómez"
+}
 
-# Datos compartidos entre ventanas (igual que en el proyecto del gimnasio)
-biblioteca = crear_biblioteca()
+lista = crear_lista()
 carrito = []
-nombre_clienta = ""
-telefono_clienta = ""
-producto_actual = biblioteca[0]
+cliente = ""
+celular = ""
+actual = lista[0]
 
 
-# Función auxiliar para cargar una imagen y cambiar su tamaño
-def cargar_foto(nombre_archivo, ancho, alto):
-    ruta = os.path.join(CARPETA_ACTUAL, "imagenes", nombre_archivo)
-    imagen_pil = Image.open(ruta).resize((ancho, alto))
-    return ImageTk.PhotoImage(imagen_pil)
+def cargar_foto(archivo, ancho, alto):
+    ruta = os.path.join(carpeta, "imagenes", archivo)
+    img = Image.open(ruta).resize((ancho, alto))
+    return ImageTk.PhotoImage(img)
 
 
-# ============================================================
-# VENTANA 3: CARRITO Y CONFIRMACIÓN DE COMPRA
-# ============================================================
-def abrir_carrito(ventana_tienda, actualizar_contador, refrescar_vista):
-    v_carrito = tk.Toplevel(ventana)
-    v_carrito.title("Carrito de compras - Maoli Nail Spa")
-    v_carrito.geometry("460x500")
-    v_carrito.config(bg=COLOR_FONDO)
+# ---- VENTANA DE INGRESO (SOLO USUARIOS REGISTRADOS EN LA PAGINA PRINCIPAL) ----
+def ingreso():
+    ventana.withdraw()
+    nueva = tk.Toplevel(ventana)
+    nueva.title("Ingreso - Maoli Nail Spa")
+    nueva.geometry("420x390")
+    nueva.config(bg=fondo)
+    nueva.protocol("WM_DELETE_WINDOW", ventana.destroy)
+
+    foto_logo = cargar_foto("logo_maoli.png", 90, 90)
+    lbl_logo = tk.Label(nueva, image=foto_logo, bg=fondo)
+    lbl_logo.image = foto_logo
+    lbl_logo.pack(pady=10)
 
     tk.Label(
-        v_carrito,
-        text="RESUMEN DE SU PEDIDO",
+        nueva,
+        text="ACCESO CLIENTAS REGISTRADAS",
+        font=("Arial", 14, "bold"),
+        bg=fondo,
+        fg=oscuro
+    ).pack(pady=4)
+
+    tk.Label(
+        nueva,
+        text="Ingrese el teléfono registrado en la página principal:",
+        bg=fondo,
+        fg=mocha
+    ).pack(pady=4)
+
+    entrada = tk.Entry(nueva, width=26, font=("Arial", 11))
+    entrada.pack(pady=8)
+
+    mensaje = tk.Label(nueva, text="", bg=fondo, fg="red", wraplength=340)
+    mensaje.pack(pady=4)
+
+    def validar():
+        global cliente, celular
+        tel = entrada.get().replace(" ", "").replace("-", "")
+
+        if tel == "":
+            mensaje.config(text="Escriba su número de teléfono.")
+        elif tel in registrados:
+            cliente = registrados[tel]
+            celular = tel
+            nueva.destroy()
+            tienda()
+        else:
+            mensaje.config(
+                text="Usuario no registrado.\nRegístrese primero en la página principal (Mi tarjeta) para entrar."
+            )
+
+    tk.Button(
+        nueva,
+        text="INGRESAR A LA TIENDA",
+        command=validar,
+        bg=vino,
+        fg=blanco,
+        font=("Arial", 10, "bold"),
+        padx=14,
+        pady=6
+    ).pack(pady=10)
+
+    tk.Label(
+        nueva,
+        text="Ejemplo registrado: 3104567890",
+        bg=rosa,
+        fg=oscuro,
+        padx=10,
+        pady=4,
+        font=("Arial", 9)
+    ).pack(pady=6)
+
+
+# ---- VENTANA EXTRA: FICHA DEL PRODUCTO (ESTILO 004.py) ----
+def ver_ficha(prod, actualizar_carrito):
+    ficha = tk.Toplevel(ventana)
+    ficha.title("Detalle - " + prod.get_nombre())
+    ficha.geometry("360x470")
+    ficha.config(bg=fondo)
+
+    tk.Label(
+        ficha,
+        text=prod.get_nombre(),
+        font=("Arial", 12, "bold"),
+        bg=oscuro,
+        fg=rosa,
+        pady=10
+    ).pack(fill="x")
+
+    foto = cargar_foto(prod.get_imagen(), 160, 160)
+    img_lbl = tk.Label(ficha, image=foto, bg=rosa, bd=2, relief="solid")
+    img_lbl.image = foto
+    img_lbl.pack(pady=10)
+
+    # Polimorfismo: cada clase hija responde distinto a detalle, beneficio y uso
+    datos = (
+        "Categoría: " + prod.get_categoria()
+        + "\nPrecio: " + prod.precio_bonito()
+        + "\nDisponibles: " + str(prod.get_stock())
+        + "\n\n" + prod.detalle()
+        + "\n\nBeneficio: " + prod.beneficio()
+        + "\nUso: " + prod.uso()
+    )
+
+    tk.Label(
+        ficha,
+        text=datos,
+        bg=blanco,
+        fg=oscuro,
+        wraplength=310,
+        justify="left",
+        padx=10,
+        pady=8,
+        relief="solid",
+        bd=1
+    ).pack(padx=14, fill="x")
+
+    aviso = tk.Label(ficha, text="", bg=fondo, fg="green")
+    aviso.pack(pady=4)
+
+    def sumar():
+        if prod.get_stock() > 0:
+            carrito.append(prod)
+            actualizar_carrito()
+            aviso.config(text="¡Agregado al carrito!", fg="green")
+        else:
+            aviso.config(text="Sin stock disponible.", fg="red")
+
+    tk.Button(ficha, text="AGREGAR AL CARRITO", command=sumar, bg=vino, fg=blanco, width=22).pack(pady=4)
+    tk.Button(ficha, text="CERRAR", command=ficha.destroy, bg=oscuro, fg=blanco, width=22).pack(pady=4)
+
+
+# ---- VENTANA DE PAGO Y RESUMEN (ESTILO codigo.py) ----
+def pago(actualizar_carrito, refrescar):
+    nueva = tk.Toplevel(ventana)
+    nueva.title("Confirmación de pedido")
+    nueva.geometry("430x460")
+    nueva.config(bg=fondo)
+
+    tk.Label(
+        nueva,
+        text="RESUMEN DE PEDIDO",
         font=("Arial", 16, "bold"),
-        bg=COLOR_OSCURO,
-        fg=COLOR_ROSA,
+        bg=oscuro,
+        fg=rosa,
         pady=12
     ).pack(fill="x")
 
-    tk.Label(
-        v_carrito,
-        text="Clienta: " + nombre_clienta + "  |  Teléfono: " + telefono_clienta,
-        font=("Arial", 10, "bold"),
-        bg=COLOR_ROSA,
-        fg=COLOR_OSCURO,
-        pady=6
-    ).pack(fill="x")
-
-    resumen_texto = tk.Label(
-        v_carrito,
+    resumen = tk.Label(
+        nueva,
         text="",
-        font=("Arial", 10),
-        bg=COLOR_BLANCO,
-        fg=COLOR_OSCURO,
+        bg=blanco,
+        fg=oscuro,
+        width=44,
+        height=10,
         justify="left",
-        width=48,
-        height=11,
         relief="solid",
         bd=1
     )
-    resumen_texto.pack(pady=14, padx=16)
+    resumen.pack(pady=12)
 
-    etiqueta_total = tk.Label(
-        v_carrito,
-        text="Total a pagar: $0",
-        font=("Arial", 13, "bold"),
-        bg=COLOR_FONDO,
-        fg=COLOR_BOTON
-    )
-    etiqueta_total.pack(pady=4)
+    total_lbl = tk.Label(nueva, text="Total: $0", font=("Arial", 13, "bold"), bg=fondo, fg=vino)
+    total_lbl.pack()
 
-    mensaje_estado = tk.Label(
-        v_carrito,
-        text="",
-        font=("Arial", 10, "bold"),
-        bg=COLOR_FONDO,
-        fg=COLOR_OSCURO
-    )
-    mensaje_estado.pack(pady=6)
+    resultado = tk.Label(nueva, text="Pedido pendiente", bg=fondo, fg=oscuro, font=("Arial", 10, "bold"))
+    resultado.pack(pady=6)
 
-    def mostrar_lista():
+    def pintar_resumen():
         if len(carrito) == 0:
-            resumen_texto.config(text="\nSu carrito está vacío.\nAgregue productos desde la tienda.")
-            etiqueta_total.config(text="Total a pagar: $0")
+            resumen.config(text="Nombre: " + cliente + "\nTeléfono: " + celular + "\n\nEl carrito está vacío.")
+            total_lbl.config(text="Total: $0")
         else:
-            lineas = ""
-            total = 0
-            numero = 1
-            for prod in carrito:
-                lineas = lineas + str(numero) + ". " + prod.getNombre() + " - " + prod.precio_texto() + "\n"
-                total = total + prod.getPrecio()
-                numero = numero + 1
-            resumen_texto.config(text=lineas)
-            total_bonito = "$" + f"{total:,}".replace(",", ".")
-            etiqueta_total.config(text="Total a pagar: " + total_bonito)
+            texto_lista = "Nombre: " + cliente + "\nTeléfono: " + celular + "\n\nProductos:\n"
+            suma = 0
+            for item in carrito:
+                texto_lista = texto_lista + "- " + item.get_nombre() + " (" + item.precio_bonito() + ")\n"
+                suma = suma + item.get_precio()
+            resumen.config(text=texto_lista)
+            total_lbl.config(text="Total: $" + f"{suma:,}".replace(",", "."))
 
-    def confirmar_pedido():
+    def confirmar():
         if len(carrito) == 0:
-            mensaje_estado.config(text="Primero agregue al menos un producto.", fg="red")
+            resultado.config(text="Agregue primero un producto.", fg="red")
             return
-
-        # Descontamos stock de cada producto usando su método encapsulado
-        for prod in carrito:
-            prod.descontar_stock()
-
+        for item in carrito:
+            item.bajar_stock()
         carrito.clear()
-        mostrar_lista()
-        actualizar_contador()
-        refrescar_vista()
-        mensaje_estado.config(text="¡Pedido confirmado correctamente! Gracias por comprar en Maoli.", fg="green")
+        pintar_resumen()
+        actualizar_carrito()
+        refrescar()
+        resultado.config(text="¡Pedido registrado correctamente!", fg="green")
 
-    def vaciar_carrito():
+    def limpiar():
         carrito.clear()
-        mostrar_lista()
-        actualizar_contador()
-        mensaje_estado.config(text="Carrito vaciado.", fg=COLOR_MOCHA)
+        pintar_resumen()
+        actualizar_carrito()
+        resultado.config(text="Carrito vaciado.", fg=mocha)
 
-    mostrar_lista()
+    pintar_resumen()
 
-    tk.Button(
-        v_carrito,
-        text="CONFIRMAR PEDIDO",
-        command=confirmar_pedido,
-        bg=COLOR_BOTON,
-        fg=COLOR_BLANCO,
-        font=("Arial", 10, "bold"),
-        width=24,
-        pady=6
-    ).pack(pady=6)
-
-    tk.Button(
-        v_carrito,
-        text="VACIAR CARRITO",
-        command=vaciar_carrito,
-        bg=COLOR_ROSA,
-        fg=COLOR_OSCURO,
-        font=("Arial", 9, "bold"),
-        width=24,
-        pady=4
-    ).pack(pady=4)
-
-    tk.Button(
-        v_carrito,
-        text="VOLVER A LA TIENDA",
-        command=v_carrito.destroy,
-        bg=COLOR_OSCURO,
-        fg=COLOR_BLANCO,
-        font=("Arial", 9, "bold"),
-        width=24,
-        pady=4
-    ).pack(pady=6)
+    tk.Button(nueva, text="REGISTRAR PEDIDO", command=confirmar, bg=vino, fg=blanco, width=22, pady=5).pack(pady=5)
+    tk.Button(nueva, text="VACIAR CARRITO", command=limpiar, bg=rosa, fg=oscuro, width=22, pady=4).pack(pady=3)
+    tk.Button(nueva, text="VOLVER A LA TIENDA", command=nueva.destroy, bg=oscuro, fg=blanco, width=22, pady=4).pack(pady=5)
 
 
-# ============================================================
-# VENTANA EXTRA: FICHA DETALLADA DEL PRODUCTO (ESTILO 004.py)
-# ============================================================
-def abrir_ficha_producto(prod, actualizar_contador, refrescar_vista):
-    v_ficha = tk.Toplevel(ventana)
-    v_ficha.title("Detalle - " + prod.getNombre())
-    v_ficha.geometry("380x500")
-    v_ficha.config(bg=COLOR_FONDO)
+# ---- VENTANA PRINCIPAL DE LA TIENDA (ESTILO 002.py + codigo.py) ----
+def tienda():
+    nueva = tk.Toplevel(ventana)
+    nueva.title("Tienda Maoli Nail Spa")
+    nueva.geometry("800x590")
+    nueva.config(bg=fondo)
+    nueva.protocol("WM_DELETE_WINDOW", ventana.destroy)
 
-    tk.Label(
-        v_ficha,
-        text=prod.getNombre(),
-        font=("Arial", 13, "bold"),
-        bg=COLOR_OSCURO,
-        fg=COLOR_ROSA,
-        pady=10,
-        wraplength=340
-    ).pack(fill="x")
-
-    foto = cargar_foto(prod.getImagen(), 170, 170)
-    lbl_foto = tk.Label(v_ficha, image=foto, bg=COLOR_ROSA, bd=3, relief="solid")
-    lbl_foto.image = foto
-    lbl_foto.pack(pady=12)
-
-    # Polimorfismo: llamamos los mismos métodos y cada clase hija responde distinto
-    info = (
-        "Categoría: " + prod.getCategoria() + "\n"
-        + "Precio: " + prod.precio_texto() + "\n"
-        + "Disponibles: " + str(prod.getStock()) + " unidades\n\n"
-        + prod.detalle_propio() + "\n\n"
-        + "Beneficio:\n" + prod.mostrar_beneficio() + "\n\n"
-        + "Modo de uso:\n" + prod.modo_de_uso()
-    )
-
-    tk.Label(
-        v_ficha,
-        text=info,
-        font=("Arial", 9),
-        bg=COLOR_BLANCO,
-        fg=COLOR_OSCURO,
-        wraplength=320,
-        justify="left",
-        padx=12,
-        pady=10,
-        relief="solid",
-        bd=1
-    ).pack(padx=16, fill="x")
-
-    aviso = tk.Label(v_ficha, text="", bg=COLOR_FONDO, fg="green", font=("Arial", 9, "bold"))
-    aviso.pack(pady=6)
-
-    def agregar_desde_ficha():
-        if prod.getStock() > 0:
-            carrito.append(prod)
-            actualizar_contador()
-            aviso.config(text="¡Producto agregado al carrito!", fg="green")
-        else:
-            aviso.config(text="Sin unidades disponibles por ahora.", fg="red")
-
-    tk.Button(
-        v_ficha,
-        text="AGREGAR AL CARRITO",
-        command=agregar_desde_ficha,
-        bg=COLOR_BOTON,
-        fg=COLOR_BLANCO,
-        font=("Arial", 10, "bold"),
-        width=22
-    ).pack(pady=4)
-
-    tk.Button(
-        v_ficha,
-        text="CERRAR",
-        command=v_ficha.destroy,
-        bg=COLOR_OSCURO,
-        fg=COLOR_BLANCO,
-        width=22
-    ).pack(pady=4)
-
-
-# ============================================================
-# VENTANA 2: BIBLIOTECA / TIENDA PRINCIPAL DE PRODUCTOS
-# ============================================================
-def abrir_tienda():
-    ventana.withdraw()
-
-    v_tienda = tk.Toplevel(ventana)
-    v_tienda.title("Maoli Nail Spa - Biblioteca de Productos")
-    v_tienda.geometry("820x600")
-    v_tienda.config(bg=COLOR_FONDO)
-    v_tienda.protocol("WM_DELETE_WINDOW", ventana.destroy)
-
-    # Barra superior
-    barra = tk.Frame(v_tienda, bg=COLOR_OSCURO, pady=10, padx=16)
+    # Encabezado con logo
+    barra = tk.Frame(nueva, bg=oscuro, padx=14, pady=8)
     barra.pack(fill="x")
+
+    logo_mini = cargar_foto("logo_maoli.png", 44, 44)
+    lbl_logo = tk.Label(barra, image=logo_mini, bg=oscuro)
+    lbl_logo.image = logo_mini
+    lbl_logo.pack(side="left", padx=(0, 10))
 
     tk.Label(
         barra,
-        text="MAOLI NAIL SPA  |  Tienda de Cuidado",
+        text="MAOLI NAIL SPA  |  Tienda",
         font=("Arial", 14, "bold"),
-        bg=COLOR_OSCURO,
-        fg=COLOR_BLANCO
+        bg=oscuro,
+        fg=blanco
     ).pack(side="left")
 
     lbl_carrito = tk.Label(
         barra,
-        text="Carrito: 0 productos",
+        text="Carrito: 0",
         font=("Arial", 10, "bold"),
-        bg=COLOR_ROSA,
-        fg=COLOR_OSCURO,
+        bg=rosa,
+        fg=oscuro,
         padx=10,
         pady=4
     )
     lbl_carrito.pack(side="right")
 
-    # Saludo a la clienta
     tk.Label(
-        v_tienda,
-        text="Bienvenida, " + nombre_clienta + ". Elija una categoría o toque un producto para ver su ficha.",
+        nueva,
+        text="Bienvenida, " + cliente + "  |  Elija una categoría y toque un producto",
+        bg=rosa,
+        fg=oscuro,
         font=("Arial", 10),
-        bg=COLOR_ROSA,
-        fg=COLOR_OSCURO,
-        pady=6
+        pady=5
     ).pack(fill="x")
 
-    # Botones de filtro por categoría y tipo de producto
-    frame_filtros = tk.Frame(v_tienda, bg=COLOR_FONDO, pady=10)
-    frame_filtros.pack(fill="x")
+    # Barra de filtros
+    barra_filtros = tk.Frame(nueva, bg=fondo, pady=8)
+    barra_filtros.pack(fill="x")
 
-    # Cuerpo principal dividido en 2 columnas: catálogo izquierda + vista previa derecha
-    cuerpo = tk.Frame(v_tienda, bg=COLOR_FONDO, padx=16)
+    # Zona principal: catalogo a la izquierda y vista del producto a la derecha
+    cuerpo = tk.Frame(nueva, bg=fondo, padx=14)
     cuerpo.pack(fill="both", expand=True)
 
-    col_izq = tk.Frame(cuerpo, bg=COLOR_FONDO, width=320)
-    col_izq.pack(side="left", fill="y", padx=(0, 14))
+    izq = tk.Frame(cuerpo, bg=fondo)
+    izq.pack(side="left", fill="y", padx=(0, 12))
 
-    tk.Label(
-        col_izq,
-        text="Catálogo de productos",
-        font=("Arial", 12, "bold"),
-        bg=COLOR_FONDO,
-        fg=COLOR_OSCURO
-    ).pack(pady=(0, 8))
+    der = tk.Frame(cuerpo, bg=blanco, relief="solid", bd=1, padx=16, pady=12)
+    der.pack(side="right", fill="both", expand=True)
 
-    contenedor_botones = tk.Frame(col_izq, bg=COLOR_FONDO)
-    contenedor_botones.pack(fill="both", expand=True)
+    titulo = tk.Label(der, text="", font=("Arial", 13, "bold"), bg=blanco, fg=oscuro)
+    titulo.pack()
 
-    # Columna derecha: tarjeta de vista previa del producto elegido
-    col_der = tk.Frame(cuerpo, bg=COLOR_BLANCO, relief="solid", bd=1, padx=18, pady=14)
-    col_der.pack(side="right", fill="both", expand=True)
+    sub = tk.Label(der, text="", font=("Arial", 10, "bold"), bg=rosa, fg=oscuro, padx=8, pady=3)
+    sub.pack(pady=4)
 
-    lbl_titulo_prod = tk.Label(
-        col_der,
-        text="",
-        font=("Arial", 14, "bold"),
-        bg=COLOR_BLANCO,
-        fg=COLOR_OSCURO
-    )
-    lbl_titulo_prod.pack(pady=(0, 4))
+    imagen = tk.Label(der, bg=blanco)
+    imagen.pack(pady=6)
 
-    lbl_cat_precio = tk.Label(
-        col_der,
-        text="",
-        font=("Arial", 11, "bold"),
-        bg=COLOR_ROSA,
-        fg=COLOR_OSCURO,
-        padx=10,
-        pady=4
-    )
-    lbl_cat_precio.pack(pady=4)
+    texto = tk.Label(der, text="", bg=blanco, fg=oscuro, wraplength=370, justify="left")
+    texto.pack(pady=6)
 
-    lbl_imagen = tk.Label(col_der, bg=COLOR_BLANCO)
-    lbl_imagen.pack(pady=8)
+    aviso = tk.Label(der, text="", bg=blanco, fg="green", font=("Arial", 9, "bold"))
+    aviso.pack()
 
-    lbl_info = tk.Label(
-        col_der,
-        text="",
-        font=("Arial", 10),
-        bg=COLOR_BLANCO,
-        fg=COLOR_OSCURO,
-        wraplength=390,
-        justify="left"
-    )
-    lbl_info.pack(pady=6)
+    def actualizar_carrito():
+        lbl_carrito.config(text="Carrito: " + str(len(carrito)))
 
-    lbl_aviso = tk.Label(
-        col_der,
-        text="",
-        font=("Arial", 9, "bold"),
-        bg=COLOR_BLANCO,
-        fg="green"
-    )
-    lbl_aviso.pack(pady=4)
+    def mostrar(prod):
+        global actual
+        actual = prod
+        titulo.config(text=prod.get_nombre())
+        sub.config(text=prod.get_categoria() + " | " + prod.precio_bonito() + " | Stock: " + str(prod.get_stock()))
 
-    def actualizar_contador():
-        lbl_carrito.config(text="Carrito: " + str(len(carrito)) + " productos")
+        foto = cargar_foto(prod.get_imagen(), 160, 160)
+        imagen.config(image=foto)
+        imagen.image = foto
 
-    def ver_producto(prod):
-        global producto_actual
-        producto_actual = prod
-
-        lbl_titulo_prod.config(text=prod.getNombre())
-        lbl_cat_precio.config(
-            text=prod.getCategoria() + "  |  " + prod.precio_texto() + "  |  Stock: " + str(prod.getStock())
+        # Polimorfismo en accion
+        texto.config(
+            text=prod.detalle() + "\n\nBeneficio: " + prod.beneficio() + "\n\nModo de uso: " + prod.uso()
         )
+        aviso.config(text="")
 
-        foto = cargar_foto(prod.getImagen(), 165, 165)
-        lbl_imagen.config(image=foto)
-        lbl_imagen.image = foto
+    def refrescar():
+        mostrar(actual)
 
-        # Polimorfismo: cada tipo de producto responde distinto a los mismos métodos
-        texto_completo = (
-            prod.detalle_propio() + "\n\n"
-            + "Beneficio: " + prod.mostrar_beneficio() + "\n\n"
-            + "Modo de uso: " + prod.modo_de_uso()
-        )
-        lbl_info.config(text=texto_completo)
-        lbl_aviso.config(text="")
-
-    def refrescar_vista():
-        ver_producto(producto_actual)
-
-    def agregar_actual():
-        if producto_actual.getStock() > 0:
-            carrito.append(producto_actual)
-            actualizar_contador()
-            lbl_aviso.config(text="¡Agregado al carrito correctamente!", fg="green")
+    def agregar():
+        if actual.get_stock() > 0:
+            carrito.append(actual)
+            actualizar_carrito()
+            aviso.config(text="¡Producto agregado al carrito!", fg="green")
         else:
-            lbl_aviso.config(text="No quedan unidades disponibles de este producto.", fg="red")
+            aviso.config(text="Producto agotado.", fg="red")
 
-    # Botones de acción dentro de la tarjeta de producto
-    frame_acciones_prod = tk.Frame(col_der, bg=COLOR_BLANCO)
-    frame_acciones_prod.pack(pady=8)
+    fila_btn = tk.Frame(der, bg=blanco)
+    fila_btn.pack(pady=8)
 
-    tk.Button(
-        frame_acciones_prod,
-        text="AGREGAR AL CARRITO",
-        command=agregar_actual,
-        bg=COLOR_BOTON,
-        fg=COLOR_BLANCO,
-        font=("Arial", 10, "bold"),
-        padx=14,
-        pady=6
-    ).pack(side="left", padx=6)
+    tk.Button(fila_btn, text="Agregar al carrito", command=agregar, bg=vino, fg=blanco, font=("Arial", 9, "bold"), padx=10, pady=5).pack(side="left", padx=5)
+    tk.Button(fila_btn, text="Ver ficha aparte", command=lambda: ver_ficha(actual, actualizar_carrito), bg=rosa, fg=oscuro, font=("Arial", 9, "bold"), padx=10, pady=5).pack(side="left", padx=5)
 
-    tk.Button(
-        frame_acciones_prod,
-        text="VER EN VENTANA APARTE",
-        command=lambda: abrir_ficha_producto(producto_actual, actualizar_contador, refrescar_vista),
-        bg=COLOR_ROSA,
-        fg=COLOR_OSCURO,
-        font=("Arial", 9, "bold"),
-        padx=10,
-        pady=6
-    ).pack(side="left", padx=6)
+    def filtrar(opcion):
+        for w in izq.winfo_children():
+            w.destroy()
 
-    # Función para cargar los botones del catálogo según el filtro elegido
-    def cargar_catalogo(filtro):
-        for widget in contenedor_botones.winfo_children():
-            widget.destroy()
+        visibles = []
+        for prod in lista:
+            if opcion == "Todos":
+                visibles.append(prod)
+            elif opcion == "Hidratación" and prod.get_categoria() == "Hidratación":
+                visibles.append(prod)
+            elif opcion == "Fortalecer" and prod.get_categoria() == "Fortalecer":
+                visibles.append(prod)
+            elif opcion == "Mantequillas" and isinstance(prod, Mantequilla):
+                visibles.append(prod)
+            elif opcion == "Cremas" and isinstance(prod, Crema):
+                visibles.append(prod)
+            elif opcion == "Óleos" and isinstance(prod, Oleo):
+                visibles.append(prod)
+            elif opcion == "Bases" and isinstance(prod, Base):
+                visibles.append(prod)
 
-        encontrados = []
-        for prod in biblioteca:
-            if filtro == "Todos":
-                encontrados.append(prod)
-            elif filtro == "Hidratación" and prod.getCategoria() == "Hidratación":
-                encontrados.append(prod)
-            elif filtro == "Fortalecer" and prod.getCategoria() == "Fortalecer":
-                encontrados.append(prod)
-            elif filtro == "Mantequillas" and isinstance(prod, MantequillaCorporal):
-                encontrados.append(prod)
-            elif filtro == "Cremas" and isinstance(prod, CremaHidratante):
-                encontrados.append(prod)
-            elif filtro == "Óleos" and isinstance(prod, OleoHidratante):
-                encontrados.append(prod)
-            elif filtro == "Bases" and isinstance(prod, BaseFortalecedora):
-                encontrados.append(prod)
-
-        for prod in encontrados:
-            texto_btn = prod.getNombre() + "  (" + prod.precio_texto() + ")"
+        for prod in visibles:
             tk.Button(
-                contenedor_botones,
-                text=texto_btn,
-                command=lambda p=prod: ver_producto(p),
-                bg=COLOR_BLANCO,
-                fg=COLOR_OSCURO,
-                activebackground=COLOR_ROSA,
-                font=("Arial", 9, "bold"),
-                width=36,
+                izq,
+                text=prod.get_nombre() + " - " + prod.precio_bonito(),
+                command=lambda p=prod: mostrar(p),
+                bg=blanco,
+                fg=oscuro,
+                activebackground=rosa,
+                width=35,
                 anchor="w",
-                padx=10,
-                pady=6
+                padx=8,
+                pady=5
             ).pack(pady=3)
 
-        if len(encontrados) > 0:
-            ver_producto(encontrados[0])
+        if len(visibles) > 0:
+            mostrar(visibles[0])
 
-    # Botones de filtros
-    filtros = ["Todos", "Hidratación", "Fortalecer", "Mantequillas", "Cremas", "Óleos", "Bases"]
-    for nombre_filtro in filtros:
-        color_bg = COLOR_OSCURO if nombre_filtro in ["Todos", "Hidratación", "Fortalecer"] else COLOR_MOCHA
-        tk.Button(
-            frame_filtros,
-            text=nombre_filtro,
-            command=lambda f=nombre_filtro: cargar_catalogo(f),
-            bg=color_bg,
-            fg=COLOR_BLANCO,
-            font=("Arial", 9, "bold"),
-            padx=10,
-            pady=4
-        ).pack(side="left", padx=4)
+    opciones = ["Todos", "Hidratación", "Fortalecer", "Mantequillas", "Cremas", "Óleos", "Bases"]
+    for op in opciones:
+        bg_op = oscuro if op in ["Todos", "Hidratación", "Fortalecer"] else mocha
+        tk.Button(barra_filtros, text=op, command=lambda f=op: filtrar(f), bg=bg_op, fg=blanco, padx=8, pady=4).pack(side="left", padx=4)
 
-    # Barra inferior con botón de carrito y cerrar
-    pie = tk.Frame(v_tienda, bg=COLOR_FONDO, pady=12)
+    pie = tk.Frame(nueva, bg=fondo, pady=10)
     pie.pack(fill="x")
 
-    tk.Button(
-        pie,
-        text="VER CARRITO Y CONFIRMAR PEDIDO",
-        command=lambda: abrir_carrito(v_tienda, actualizar_contador, refrescar_vista),
-        bg=COLOR_BOTON,
-        fg=COLOR_BLANCO,
-        font=("Arial", 10, "bold"),
-        padx=18,
-        pady=6
-    ).pack(side="left", padx=16)
+    tk.Button(pie, text="VER CARRITO Y PAGAR", command=lambda: pago(actualizar_carrito, refrescar), bg=vino, fg=blanco, font=("Arial", 10, "bold"), padx=14, pady=6).pack(side="left", padx=14)
+    tk.Button(pie, text="FINALIZAR", command=ventana.destroy, bg=oscuro, fg=blanco, font=("Arial", 10, "bold"), padx=14, pady=6).pack(side="right", padx=14)
 
-    tk.Button(
-        pie,
-        text="SALIR",
-        command=ventana.destroy,
-        bg=COLOR_OSCURO,
-        fg=COLOR_BLANCO,
-        font=("Arial", 10, "bold"),
-        padx=18,
-        pady=6
-    ).pack(side="right", padx=16)
-
-    # Cargar todos los productos al abrir
-    cargar_catalogo("Todos")
+    filtrar("Todos")
 
 
-# ============================================================
-# VENTANA 1: BIENVENIDA Y REGISTRO DE CLIENTA
-# ============================================================
+# ---- VENTANA DE BIENVENIDA CON LOGO (ESTILO codigo.py) ----
 ventana = tk.Tk()
-ventana.title("Maoli Nail Spa - Tienda de Productos")
-ventana.geometry("460x420")
-ventana.config(bg=COLOR_FONDO)
+ventana.title("Maoli Nail Spa - Tienda")
+ventana.geometry("450x420")
+ventana.config(bg=fondo)
+
+logo_inicio = cargar_foto("logo_maoli.png", 130, 130)
+lbl_logo_inicio = tk.Label(ventana, image=logo_inicio, bg=fondo)
+lbl_logo_inicio.image = logo_inicio
+lbl_logo_inicio.pack(pady=18)
 
 tk.Label(
     ventana,
-    text="MAOLI NAIL SPA",
+    text="Maoli Nail Spa",
     font=("Arial", 22, "bold"),
-    bg=COLOR_OSCURO,
-    fg=COLOR_ROSA,
-    pady=18
-).pack(fill="x")
+    bg=fondo,
+    fg=oscuro
+).pack()
 
 tk.Label(
     ventana,
-    text="Biblioteca y Tienda de Productos de Cuidado",
-    font=("Arial", 11, "bold"),
-    bg=COLOR_ROSA,
-    fg=COLOR_OSCURO,
-    pady=6
-).pack(fill="x")
-
-tk.Label(
-    ventana,
-    text="Para hidratación: Mantequillas, Cremas y Óleos\nPara fortalecer: Bases fortalecedoras",
-    font=("Arial", 10),
-    bg=COLOR_FONDO,
-    fg=COLOR_MOCHA
-).pack(pady=16)
-
-tk.Label(ventana, text="Nombre de la clienta:", bg=COLOR_FONDO, fg=COLOR_OSCURO, font=("Arial", 10, "bold")).pack()
-entrada_nombre = tk.Entry(ventana, width=30, font=("Arial", 10))
-entrada_nombre.pack(pady=6)
-
-tk.Label(ventana, text="Teléfono o WhatsApp:", bg=COLOR_FONDO, fg=COLOR_OSCURO, font=("Arial", 10, "bold")).pack()
-entrada_telefono = tk.Entry(ventana, width=30, font=("Arial", 10))
-entrada_telefono.pack(pady=6)
-
-mensaje_inicio = tk.Label(ventana, text="", bg=COLOR_FONDO, fg="red", font=("Arial", 9, "bold"))
-mensaje_inicio.pack(pady=4)
-
-
-def ingresar():
-    global nombre_clienta, telefono_clienta
-    nombre_clienta = entrada_nombre.get()
-    telefono_clienta = entrada_telefono.get()
-
-    if nombre_clienta != "" and telefono_clienta != "":
-        abrir_tienda()
-    else:
-        mensaje_inicio.config(text="Complete su nombre y teléfono para continuar.")
-
+    text="Tienda de hidratación y bases fortalecedoras\nExclusiva para clientas registradas",
+    bg=fondo,
+    fg=mocha,
+    font=("Arial", 10)
+).pack(pady=10)
 
 tk.Button(
     ventana,
-    text="ENTRAR A LA TIENDA",
-    command=ingresar,
-    bg=COLOR_BOTON,
-    fg=COLOR_BLANCO,
+    text="INICIAR",
+    command=ingreso,
+    bg=vino,
+    fg=blanco,
     font=("Arial", 11, "bold"),
-    padx=20,
+    padx=24,
     pady=8
-).pack(pady=14)
+).pack(pady=18)
 
 ventana.mainloop()

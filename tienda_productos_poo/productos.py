@@ -1,178 +1,112 @@
-"""
-Proyecto colaborativo: Biblioteca de Productos - Maoli Nail Spa
-Archivo: productos.py
-
-Pilares de la POO aplicados en este archivo:
-3. Herencia: Las 4 clases hijas heredan de la clase padre Producto usando super().
-4. Polimorfismo: Cada clase hija implementa mostrar_beneficio(), modo_de_uso()
-   y detalle_propio() con un resultado diferente según el tipo de producto.
-"""
+# Biblioteca de productos - Maoli Nail Spa
+# Archivo: productos.py
+# Pilares aplicados: Herencia y Polimorfismo (estilo EJ/hijas.py)
 
 from producto import Producto
 
 
-# ---- CATEGORÍA: HIDRATACIÓN ----
+# ---- PARA HIDRATACION ----
 
-class MantequillaCorporal(Producto):
+class Mantequilla(Producto):
     def __init__(self, nombre, precio, stock, imagen, aroma, peso):
         super().__init__(nombre, "Hidratación", precio, stock, imagen)
         self.__aroma = aroma
         self.__peso = peso
 
-    def getAroma(self):
+    def get_aroma(self):
         return self.__aroma
 
-    def getPeso(self):
+    def get_peso(self):
         return self.__peso
 
-    def mostrar_beneficio(self):
-        return "Nutre profundamente la piel seca de manos, brazos y piernas con textura cremosa."
+    def beneficio(self):
+        return "Nutre la piel seca de manos y piernas con textura cremosa."
 
-    def modo_de_uso(self):
-        return "Aplicar después de la ducha con masaje suave hasta que se absorba."
+    def uso(self):
+        return "Aplicar despues del baño con un masaje suave."
 
-    def detalle_propio(self):
-        return "Tipo: Mantequilla corporal | Aroma: " + self.__aroma + " | Contenido: " + self.__peso
+    def detalle(self):
+        return "Mantequilla corporal | Aroma: " + self.__aroma + " | Peso: " + self.__peso
 
 
-class CremaHidratante(Producto):
-    def __init__(self, nombre, precio, stock, imagen, tipo_piel, contenido):
+class Crema(Producto):
+    def __init__(self, nombre, precio, stock, imagen, piel, contenido):
         super().__init__(nombre, "Hidratación", precio, stock, imagen)
-        self.__tipo_piel = tipo_piel
+        self.__piel = piel
         self.__contenido = contenido
 
-    def getTipoPiel(self):
-        return self.__tipo_piel
+    def get_piel(self):
+        return self.__piel
 
-    def getContenido(self):
+    def get_contenido(self):
         return self.__contenido
 
-    def mostrar_beneficio(self):
-        return "Hidrata a diario sin dejar sensación grasosa y deja las manos suaves."
+    def beneficio(self):
+        return "Hidrata a diario sin dejar sensacion grasosa en las manos."
 
-    def modo_de_uso(self):
-        return "Aplicar en manos y pies varias veces al día, sobre todo después de lavarse."
+    def uso(self):
+        return "Aplicar en manos y pies despues de lavarse."
 
-    def detalle_propio(self):
-        return "Tipo: Crema hidratante | Piel: " + self.__tipo_piel + " | Contenido: " + self.__contenido
+    def detalle(self):
+        return "Crema hidratante | Piel: " + self.__piel + " | Envase: " + self.__contenido
 
 
-class OleoHidratante(Producto):
-    def __init__(self, nombre, precio, stock, imagen, aceite_principal, ml):
+class Oleo(Producto):
+    def __init__(self, nombre, precio, stock, imagen, aceite, ml):
         super().__init__(nombre, "Hidratación", precio, stock, imagen)
-        self.__aceite_principal = aceite_principal
+        self.__aceite = aceite
         self.__ml = ml
 
-    def getAceitePrincipal(self):
-        return self.__aceite_principal
+    def get_aceite(self):
+        return self.__aceite
 
-    def getMl(self):
+    def get_ml(self):
         return self.__ml
 
-    def mostrar_beneficio(self):
-        return "Suaviza cutículas resecas, aporta brillo natural y evita los pellejitos."
+    def beneficio(self):
+        return "Suaviza cuticulas secas, da brillo y evita pellejitos."
 
-    def modo_de_uso(self):
-        return "Poner una gota en cada cutícula antes de dormir y masajear suavemente."
+    def uso(self):
+        return "Poner una gota en cada cuticula antes de dormir."
 
-    def detalle_propio(self):
-        return "Tipo: Óleo hidratante | Base: " + self.__aceite_principal + " | Envase: " + self.__ml
+    def detalle(self):
+        return "Óleo hidratante | Base: " + self.__aceite + " | Envase: " + self.__ml
 
 
-# ---- CATEGORÍA: FORTALECER ----
+# ---- PARA FORTALECER ----
 
-class BaseFortalecedora(Producto):
-    def __init__(self, nombre, precio, stock, imagen, componente, acabado):
+class Base(Producto):
+    def __init__(self, nombre, precio, stock, imagen, activo, acabado):
         super().__init__(nombre, "Fortalecer", precio, stock, imagen)
-        self.__componente = componente
+        self.__activo = activo
         self.__acabado = acabado
 
-    def getComponente(self):
-        return self.__componente
+    def get_activo(self):
+        return self.__activo
 
-    def getAcabado(self):
+    def get_acabado(self):
         return self.__acabado
 
-    def mostrar_beneficio(self):
-        return "Endurece uñas débiles o en capas y ayuda a que crezcan más resistentes."
+    def beneficio(self):
+        return "Endurece uñas debiles o en capas para que crezcan fuertes."
 
-    def modo_de_uso(self):
-        return "Aplicar una capa fina sobre la uña limpia antes del esmalte o dos veces por semana."
+    def uso(self):
+        return "Aplicar una capa fina sobre la uña limpia antes del esmalte."
 
-    def detalle_propio(self):
-        return "Tipo: Base fortalecedora | Activo: " + self.__componente + " | Acabado: " + self.__acabado
+    def detalle(self):
+        return "Base fortalecedora | Activo: " + self.__activo + " | Acabado: " + self.__acabado
 
 
-# Función que crea la biblioteca inicial de productos de Maoli Nail Spa
-def crear_biblioteca():
-    lista_productos = [
-        # Para hidratación: Mantequillas corporales
-        MantequillaCorporal(
-            "Mantequilla Vainilla y Karité",
-            38000,
-            10,
-            "mantequilla.jpg",
-            "Vainilla suave",
-            "200 g"
-        ),
-        MantequillaCorporal(
-            "Mantequilla Frutos Rojos",
-            40000,
-            8,
-            "mantequilla.jpg",
-            "Frutos rojos",
-            "200 g"
-        ),
-        # Para hidratación: Cremas hidratantes
-        CremaHidratante(
-            "Crema de Rosas y Avena",
-            28000,
-            12,
-            "crema.jpg",
-            "Piel seca y sensible",
-            "150 ml"
-        ),
-        CremaHidratante(
-            "Crema de Coco y Aloe Vera",
-            26000,
-            15,
-            "crema.jpg",
-            "Todo tipo de piel",
-            "150 ml"
-        ),
-        # Para hidratación: Óleos hidratantes
-        OleoHidratante(
-            "Óleo de Almendras y Vitamina E",
-            24000,
-            14,
-            "oleo.jpg",
-            "Almendras dulces",
-            "30 ml"
-        ),
-        OleoHidratante(
-            "Óleo de Jojoba para Cutículas",
-            26000,
-            10,
-            "oleo.jpg",
-            "Aceite de jojoba",
-            "15 ml"
-        ),
-        # Para fortalecer: Bases fortalecedoras
-        BaseFortalecedora(
-            "Base de Biotina y Calcio",
-            22000,
-            16,
-            "base.jpg",
-            "Biotina y calcio",
-            "Brillo natural"
-        ),
-        BaseFortalecedora(
-            "Base de Ajo y Queratina",
-            25000,
-            11,
-            "base.jpg",
-            "Extracto de ajo y queratina",
-            "Transparente"
-        )
+# Lista con los productos de la biblioteca de Maoli Nail Spa
+def crear_lista():
+    lista = [
+        Mantequilla("Mantequilla Vainilla y Karité", 38000, 10, "mantequilla.jpg", "Vainilla", "200 g"),
+        Mantequilla("Mantequilla Frutos Rojos", 40000, 8, "mantequilla.jpg", "Frutos rojos", "200 g"),
+        Crema("Crema de Rosas y Avena", 28000, 12, "crema.jpg", "Piel seca", "150 ml"),
+        Crema("Crema de Coco y Aloe", 26000, 15, "crema.jpg", "Todo tipo", "150 ml"),
+        Oleo("Óleo de Almendras y Vitamina E", 24000, 14, "oleo.jpg", "Almendras", "30 ml"),
+        Oleo("Óleo de Jojoba Cutículas", 26000, 10, "oleo.jpg", "Jojoba", "15 ml"),
+        Base("Base de Biotina y Calcio", 22000, 16, "base.jpg", "Biotina y calcio", "Brillo natural"),
+        Base("Base de Ajo y Queratina", 25000, 11, "base.jpg", "Ajo y queratina", "Transparente")
     ]
-    return lista_productos
+    return lista
