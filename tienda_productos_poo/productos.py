@@ -100,13 +100,13 @@ class Base(Producto):
 # Lista con los productos de la biblioteca de Maoli Nail Spa
 def crear_lista():
     lista = [
-        Mantequilla("Mantequilla Vainilla y Karité", 38000, 10, "mantequilla.jpg", "Vainilla", "200 g"),
-        Mantequilla("Mantequilla Frutos Rojos", 40000, 8, "mantequilla.jpg", "Frutos rojos", "200 g"),
-        Crema("Crema de Rosas y Avena", 28000, 12, "crema.jpg", "Piel seca", "150 ml"),
-        Crema("Crema de Coco y Aloe", 26000, 15, "crema.jpg", "Todo tipo", "150 ml"),
-        Oleo("Óleo de Almendras y Vitamina E", 24000, 14, "oleo.jpg", "Almendras", "30 ml"),
-        Oleo("Óleo de Jojoba Cutículas", 26000, 10, "oleo.jpg", "Jojoba", "15 ml"),
-        Base("Base de Biotina y Calcio", 22000, 16, "base.jpg", "Biotina y calcio", "Brillo natural"),
-        Base("Base de Ajo y Queratina", 25000, 11, "base.jpg", "Ajo y queratina", "Transparente")
+        Mantequilla("Mantequilla Vainilla y Karité", 38000, 10, "mantequilla_vainilla.jpg", "Vainilla", "200 g"),
+        Mantequilla("Mantequilla Frutos Rojos", 40000, 8, "mantequilla_frutos.jpg", "Frutos rojos", "200 g"),
+        Crema("Crema de Rosas y Avena", 28000, 12, "crema_rosas.jpg", "Piel seca", "150 ml"),
+        Crema("Crema de Coco y Aloe", 26000, 15, "crema_coco.jpg", "Todo tipo", "150 ml"),
+        Oleo("Óleo de Almendras y Vitamina E", 24000, 14, "oleo_almendras.jpg", "Almendras", "30 ml"),
+        Oleo("Óleo de Jojoba Cutículas", 26000, 10, "oleo_jojoba.jpg", "Jojoba", "15 ml"),
+        Base("Base de Biotina y Calcio", 22000, 16, "base_biotina.jpg", "Biotina y calcio", "Brillo natural"),
+        Base("Base de Ajo y Queratina", 25000, 11, "base_queratina.jpg", "Ajo y queratina", "Transparente")
     ]
     return lista

@@ -1,4 +1,4 @@
-/* Presentaciones animadas suaves para cada recuadro fotográfico de Maoli Nail Spa */
+/* Carruseles deslizantes suaves para todos los recuadros con varias fotos en Maoli Nail Spa */
 .presentacion-activa {
     position: relative;
     overflow: hidden;
@@ -12,44 +12,112 @@
 .presentacion-capas {
     position: relative;
     width: 100%;
-    height: 100%;
     display: block;
+    overflow: hidden;
 }
 
-.presentacion-img-capa {
-    position: absolute;
-    inset: 0;
+.presentacion-capas.presentacion-llena {
+    height: 100%;
+}
+
+.presentacion-capas.presentacion-circular {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.presentacion-ancla-oculta {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    user-select: none;
+}
+
+.presentacion-visor {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.presentacion-pista {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transform: translate3d(0%, 0, 0);
+    transition: transform 620ms var(--ease-out);
+    will-change: transform;
+}
+
+.presentacion-diapo {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.presentacion-diapo-img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    display: block;
+    object-fit: cover;
     object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Flechas discretas (visibles al pasar el cursor o enfocar en PC) */
+.presentacion-flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 7;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(250, 221, 225, 0.42);
+    background: rgba(51, 31, 25, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
     opacity: 0;
-    transform: scale(1.03);
-    transition: opacity 680ms var(--ease-out), transform 3600ms ease-out;
-    pointer-events: none;
+    transition: opacity 180ms ease, background-color 160ms ease, transform 180ms var(--ease-out);
 }
 
-.presentacion-img-capa.visible {
+.presentacion-flecha.ant {
+    left: 8px;
+}
+
+.presentacion-flecha.sig {
+    right: 8px;
+}
+
+.presentacion-activa:hover .presentacion-flecha,
+.presentacion-activa:focus-within .presentacion-flecha {
     opacity: 1;
-    transform: scale(1);
 }
 
-.presentacion-img-base {
-    opacity: 1;
-    transition: opacity 680ms var(--ease-out), transform 3600ms ease-out;
+.presentacion-flecha:hover {
+    background: var(--laca);
+    transform: translateY(-50%) scale(1.06);
 }
 
-.presentacion-img-base.oculta {
-    opacity: 0;
-    transform: scale(1.03);
-}
-
+/* Indicadores discretos inferiores */
 .presentacion-puntos {
     position: absolute;
     left: 50%;
     bottom: 8px;
     transform: translateX(-50%);
-    z-index: 6;
+    z-index: 7;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -66,9 +134,9 @@
     border-radius: 999px;
     border: 0;
     padding: 0;
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.48);
     cursor: pointer;
-    transition: width 220ms var(--ease-out), background-color 180ms ease;
+    transition: width 240ms var(--ease-out), background-color 180ms ease;
 }
 
 .presentacion-punto.activo {
@@ -76,19 +144,22 @@
     background: var(--rosa-claro);
 }
 
-.presentacion-historia-fade {
-    transition: opacity 420ms ease, transform 420ms var(--ease-out);
+/* En pantallas táctiles pequeñas, mantener la vista limpia usando swipe y puntos */
+@media (hover: none) {
+    .presentacion-flecha {
+        display: none;
+    }
 }
 
-.presentacion-historia-fade.cambiando {
-    opacity: 0.25;
-    transform: scale(0.94);
+@media (max-width: 760px) {
+    .presentacion-capas.presentacion-foto-servicio {
+        max-width: 210px;
+        margin: 0 auto;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .presentacion-img-capa,
-    .presentacion-img-base {
+    .presentacion-pista {
         transition: none !important;
-        transform: none !important;
     }
 }

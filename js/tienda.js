@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: 'Mantequilla Vainilla y Karité',
             precio: 38000,
             stock: 10,
-            imagen: 'tienda_productos_poo/imagenes/mantequilla.jpg',
+            imagen: 'tienda_productos_poo/imagenes/mantequilla_vainilla.jpg',
             detalle: 'Mantequilla corporal | Aroma: Vainilla | Peso: 200 g',
             beneficio: 'Nutre la piel seca de manos y piernas con textura cremosa.',
             uso: 'Aplicar después del baño con un masaje suave.'
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: 'Mantequilla Frutos Rojos',
             precio: 40000,
             stock: 8,
-            imagen: 'tienda_productos_poo/imagenes/mantequilla.jpg',
+            imagen: 'tienda_productos_poo/imagenes/mantequilla_frutos.jpg',
             detalle: 'Mantequilla corporal | Aroma: Frutos rojos | Peso: 200 g',
             beneficio: 'Nutre la piel seca de manos y piernas con textura cremosa.',
             uso: 'Aplicar después del baño con un masaje suave.'
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: 'Crema de Rosas y Avena',
             precio: 28000,
             stock: 12,
-            imagen: 'tienda_productos_poo/imagenes/crema.jpg',
+            imagen: 'tienda_productos_poo/imagenes/crema_rosas.jpg',
             detalle: 'Crema hidratante | Piel: Piel seca | Envase: 150 ml',
             beneficio: 'Hidrata a diario sin dejar sensación grasosa en las manos.',
             uso: 'Aplicar en manos y pies después de lavarse.'
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: 'Crema de Coco y Aloe',
             precio: 26000,
             stock: 15,
-            imagen: 'tienda_productos_poo/imagenes/crema.jpg',
+            imagen: 'tienda_productos_poo/imagenes/crema_coco.jpg',
             detalle: 'Crema hidratante | Piel: Todo tipo | Envase: 150 ml',
             beneficio: 'Hidrata a diario sin dejar sensación grasosa en las manos.',
             uso: 'Aplicar en manos y pies después de lavarse.'
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: 'Óleo de Almendras y Vitamina E',
             precio: 24000,
             stock: 14,
-            imagen: 'tienda_productos_poo/imagenes/oleo.jpg',
+            imagen: 'tienda_productos_poo/imagenes/oleo_almendras.jpg',
             detalle: 'Óleo hidratante | Base: Almendras | Envase: 30 ml',
             beneficio: 'Suaviza cutículas secas, da brillo y evita pellejitos.',
             uso: 'Poner una gota en cada cutícula antes de dormir.'
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: 'Óleo de Jojoba Cutículas',
             precio: 26000,
             stock: 10,
-            imagen: 'tienda_productos_poo/imagenes/oleo.jpg',
+            imagen: 'tienda_productos_poo/imagenes/oleo_jojoba.jpg',
             detalle: 'Óleo hidratante | Base: Jojoba | Envase: 15 ml',
             beneficio: 'Suaviza cutículas secas, da brillo y evita pellejitos.',
             uso: 'Poner una gota en cada cutícula antes de dormir.'
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: 'Base de Biotina y Calcio',
             precio: 22000,
             stock: 16,
-            imagen: 'tienda_productos_poo/imagenes/base.jpg',
+            imagen: 'tienda_productos_poo/imagenes/base_biotina.jpg',
             detalle: 'Base fortalecedora | Activo: Biotina y calcio | Brillo natural',
             beneficio: 'Endurece uñas débiles o en capas para que crezcan fuertes.',
             uso: 'Aplicar una capa fina sobre la uña limpia antes del esmalte.'
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: 'Base de Ajo y Queratina',
             precio: 25000,
             stock: 11,
-            imagen: 'tienda_productos_poo/imagenes/base.jpg',
+            imagen: 'tienda_productos_poo/imagenes/base_queratina.jpg',
             detalle: 'Base fortalecedora | Activo: Ajo y queratina | Transparente',
             beneficio: 'Endurece uñas débiles o en capas para que crezcan fuertes.',
             uso: 'Aplicar una capa fina sobre la uña limpia antes del esmalte.'
@@ -379,6 +379,10 @@ document.addEventListener('DOMContentLoaded', () => {
             card.querySelector('.btn-ver').addEventListener('click', () => abrirModal(prod.indice));
             grid.appendChild(card);
         });
+
+        if (window.MaoliAnimaciones) {
+            window.MaoliAnimaciones.prepararImagenes(grid);
+        }
     }
 
     function pintarCarrito() {
@@ -501,7 +505,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 b.classList.toggle('activo', act);
                 b.setAttribute('aria-selected', act ? 'true' : 'false');
             });
-            pintarCatalogo();
+            if (window.MaoliAnimaciones && grid) {
+                window.MaoliAnimaciones.transicionSeccion(grid, pintarCatalogo, {
+                    columnas: 2,
+                    tarjetas: 4,
+                    duracion: 165
+                });
+            } else {
+                pintarCatalogo();
+            }
         });
     });
 

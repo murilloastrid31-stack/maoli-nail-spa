@@ -1,8 +1,10 @@
-// Motor global de presentaciones animadas en cada recuadro fotográfico de Maoli Nail Spa
+// Motor global de carruseles deslizantes para cada recuadro fotográfico con varias fotos en Maoli Nail Spa
 document.addEventListener('DOMContentLoaded', () => {
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
 
-    // Catálogo curado por estilo combinando todos los trabajos reales + las 18 fotos nuevas
+    // Catálogo curado por estilo combinando todos los trabajos reales + fotos dedicadas
     const COLECCIONES = {
         natural: [
             'imagenes/reales/trabajo-12.jpeg',
@@ -77,6 +79,19 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
     };
 
+    // Observador compartido para pausar carruseles fuera de pantalla (ahorra batería y mantiene 60fps)
+    const estadosVisibles = new WeakMap();
+    const observadorVisibilidad = ('IntersectionObserver' in window)
+        ? new IntersectionObserver(
+            (entradas) => {
+                entradas.forEach((entrada) => {
+                    estadosVisibles.set(entrada.target, entrada.isIntersecting);
+                });
+            },
+            { threshold: 0.12 }
+        )
+        : null;
+
     function deducirListaParaImagen(img) {
         const attr = img.dataset.slides || (img.parentElement && img.parentElement.dataset.slides);
         if (attr) {
@@ -114,12 +129,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return lista;
     }
 
-    function inicializarPresentacionEnImagen(img, indiceGlobal) {
+    function inicializarCarruselEnImagen(img, indiceGlobal) {
         if (!img || img.dataset.presentacionInit === '1') return;
         const contenedor = img.parentElement;
         if (!contenedor) return;
 
-        // Evitar previews del formulario de reserva o canvas/iconos
+        // Evitar previews del formulario de reserva o miniaturas de confirmación
         if (img.id === 'img-preview' || img.classList.contains('miniatura-confirmacion')) return;
 
         const lista = deducirListaParaImagen(img);
@@ -127,101 +142,202 @@ document.addEventListener('DOMContentLoaded', () => {
 
         img.dataset.presentacionInit = '1';
 
-        // Caso especial: aros circulares de historias y medallones de categorías (transición suave sin puntos encima)
-        if (contenedor.classList.contains('historia-aro') || contenedor.classList.contains('circulo')) {
-            let idx = 0;
-            img.classList.add('presentacion-historia-fade');
-            if (!reduceMotion) {
-                const intervalo = 3600 + (indiceGlobal % 4) * 550;
-                setInterval(() => {
-                    idx = (idx + 1) % lista.length;
-                    img.classList.add('cambiando');
-                    setTimeout(() => {
-                        img.src = lista[idx];
-                        img.classList.remove('cambiando');
-                    }, 260);
-                }, intervalo);
-            }
-            return;
+        const esCircular = contenedor.classList.contains('historia-aro') || contenedor.classList.contains('circulo');
+        const estiloImg = window.getComputedStyle(img);
+        const ajusteFit = (estiloImg.objectFit && estiloImg.objectFit !== 'fill') ? estiloImg.objectFit : 'cover';
+        const ajustePos = estiloImg.objectPosition || 'center center';
+        const radioImg = estiloImg.borderRadius && estiloImg.borderRadius !== '0px' ? estiloImg.borderRadius : '';
+        const paddingImg = estiloImg.padding;
+        const fondoImg = (estiloImg.backgroundColor && estiloImg.backgroundColor !== 'rgba(0, 0, 0, 0)')
+            ? estiloImg.backgroundColor
+            : '';
+        const bordeImg = (estiloImg.borderWidth && estiloImg.borderWidth !== '0px') ? estiloImg.border : '';
+        const altOriginal = img.getAttribute('alt') || '';
+
+        // Envolver la imagen para mantener intactos el tamaño, aspecto, bordes y badges hermanos
+        const wrapper = document.createElement('div');
+        wrapper.className = 'presentacion-activa presentacion-capas';
+        if (esCircular) {
+            wrapper.classList.add('presentacion-circular');
+        }
+        if (img.classList.contains('foto-servicio')) {
+            wrapper.classList.add('presentacion-foto-servicio');
+        }
+        if (img.classList.contains('foto-experiencia')) {
+            wrapper.classList.add('presentacion-llena');
+        }
+        if (radioImg) {
+            wrapper.style.borderRadius = radioImg;
         }
 
-        // Si el contenedor tiene varias imágenes hermanas (como .forma-fotos o .banner-guia-fotos), envolver esta imagen
-        let marco = contenedor;
-        const imgsHermanas = Array.from(contenedor.children).filter((el) => el.tagName === 'IMG');
-        if (imgsHermanas.length > 1 || contenedor.classList.contains('muestra-destacada') || contenedor.classList.contains('tarjeta-detalle') || contenedor.classList.contains('experiencia-destacada') || contenedor.classList.contains('salon-ficha-visual') || contenedor.classList.contains('card-consejo') || contenedor.tagName === 'FIGURE') {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'presentacion-activa presentacion-capas';
-            if (img.classList.contains('foto-servicio')) {
-                wrapper.style.borderRadius = '90px 90px 16px 16px';
-            } else if (img.classList.contains('foto-experiencia')) {
-                wrapper.style.height = '100%';
-            }
-            contenedor.insertBefore(wrapper, img);
-            wrapper.appendChild(img);
-            marco = wrapper;
-        } else {
-            marco.classList.add('presentacion-activa');
+        // Asegurar que badges hermanos en el contenedor sigan quedando por encima
+        if (contenedor.querySelector(':scope > .pill-flotante, :scope > .cinta-esquina')) {
+            contenedor.classList.add('presentacion-activa');
         }
 
-        img.classList.add('presentacion-img-base');
+        contenedor.insertBefore(wrapper, img);
+        wrapper.appendChild(img);
 
-        // Capa secundaria para fundido cruzado sin parpadeo ni cambio de tamaño
-        const capa = document.createElement('img');
-        capa.className = 'presentacion-img-capa';
-        capa.alt = '';
-        capa.setAttribute('aria-hidden', 'true');
-        capa.src = lista[1];
-        marco.appendChild(capa);
+        // Mantener la imagen original solo como ancla invisible para preservar exactamente el alto/aspecto
+        img.classList.add('presentacion-ancla-oculta');
+        img.setAttribute('aria-hidden', 'true');
+        img.alt = '';
 
-        // Indicadores discretos clickeables
-        const barraPuntos = document.createElement('div');
-        barraPuntos.className = 'presentacion-puntos';
-        barraPuntos.setAttribute('aria-hidden', 'true');
+        // Visor + pista horizontal deslizante estilo carrusel
+        const visor = document.createElement('div');
+        visor.className = 'presentacion-visor';
+        if (radioImg) visor.style.borderRadius = radioImg;
+        if (bordeImg) visor.style.border = bordeImg;
 
-        const puntos = lista.map((_, i) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.tabIndex = -1;
-            btn.className = `presentacion-punto${i === 0 ? ' activo' : ''}`;
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                mostrarIndice(i);
-            });
-            barraPuntos.appendChild(btn);
-            return btn;
+        const pista = document.createElement('div');
+        pista.className = 'presentacion-pista';
+
+        lista.forEach((srcSlide, idx) => {
+            const diapo = document.createElement('div');
+            diapo.className = 'presentacion-diapo maoli-marco-carga';
+            if (fondoImg) diapo.style.backgroundColor = fondoImg;
+
+            const foto = document.createElement('img');
+            foto.className = 'presentacion-diapo-img';
+            foto.src = srcSlide;
+            foto.loading = idx === 0 ? 'eager' : 'lazy';
+            foto.decoding = 'async';
+            foto.alt = idx === 0 ? altOriginal : '';
+            if (idx > 0) foto.setAttribute('aria-hidden', 'true');
+
+            foto.style.objectFit = ajusteFit;
+            foto.style.objectPosition = ajustePos;
+            if (paddingImg && paddingImg !== '0px') {
+                foto.style.padding = paddingImg;
+            }
+            if (fondoImg) {
+                foto.style.backgroundColor = fondoImg;
+            }
+
+            if (foto.complete && foto.naturalWidth > 0) {
+                diapo.classList.remove('maoli-marco-carga');
+            } else {
+                const quitarShimmer = () => diapo.classList.remove('maoli-marco-carga');
+                foto.addEventListener('load', quitarShimmer, { once: true });
+                foto.addEventListener('error', quitarShimmer, { once: true });
+                setTimeout(quitarShimmer, 1400);
+            }
+
+            diapo.appendChild(foto);
+            pista.appendChild(diapo);
         });
-        marco.appendChild(barraPuntos);
+
+        visor.appendChild(pista);
+        wrapper.appendChild(visor);
 
         let actual = 0;
         let pausado = false;
+        let puntos = [];
 
-        function mostrarIndice(nuevo) {
+        function irA(nuevo) {
             actual = (nuevo + lista.length) % lista.length;
+            pista.style.transform = `translate3d(${-actual * 100}%, 0, 0)`;
             puntos.forEach((p, i) => p.classList.toggle('activo', i === actual));
-
-            if (actual === 0) {
-                capa.classList.remove('visible');
-                img.classList.remove('oculta');
-            } else {
-                capa.src = lista[actual];
-                requestAnimationFrame(() => {
-                    capa.classList.add('visible');
-                    img.classList.add('oculta');
-                });
-            }
         }
 
-        marco.addEventListener('mouseenter', () => { pausado = true; });
-        marco.addEventListener('mouseleave', () => { pausado = false; });
+        // Controles interactivos (puntos + flechas discretas) en recuadros no circulares
+        if (!esCircular) {
+            const btnAnt = document.createElement('button');
+            btnAnt.type = 'button';
+            btnAnt.className = 'presentacion-flecha ant';
+            btnAnt.setAttribute('aria-label', 'Foto anterior');
+            btnAnt.textContent = '‹';
+            btnAnt.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                irA(actual - 1);
+            });
+
+            const btnSig = document.createElement('button');
+            btnSig.type = 'button';
+            btnSig.className = 'presentacion-flecha sig';
+            btnSig.setAttribute('aria-label', 'Foto siguiente');
+            btnSig.textContent = '›';
+            btnSig.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                irA(actual + 1);
+            });
+
+            wrapper.append(btnAnt, btnSig);
+
+            const barraPuntos = document.createElement('div');
+            barraPuntos.className = 'presentacion-puntos';
+            barraPuntos.setAttribute('aria-hidden', 'true');
+
+            puntos = lista.map((_, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.tabIndex = -1;
+                btn.className = `presentacion-punto${i === 0 ? ' activo' : ''}`;
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    irA(i);
+                });
+                barraPuntos.appendChild(btn);
+                return btn;
+            });
+            wrapper.appendChild(barraPuntos);
+
+            // Soporte de deslizamiento táctil (swipe) en celular sin bloquear el scroll vertical
+            let inicioX = 0;
+            let inicioY = 0;
+            visor.addEventListener(
+                'touchstart',
+                (e) => {
+                    if (!e.touches || !e.touches[0]) return;
+                    inicioX = e.touches[0].clientX;
+                    inicioY = e.touches[0].clientY;
+                    pausado = true;
+                },
+                { passive: true }
+            );
+            visor.addEventListener(
+                'touchend',
+                (e) => {
+                    if (e.changedTouches && e.changedTouches[0]) {
+                        const dx = e.changedTouches[0].clientX - inicioX;
+                        const dy = e.changedTouches[0].clientY - inicioY;
+                        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                            irA(dx < 0 ? actual + 1 : actual - 1);
+                        }
+                    }
+                    setTimeout(() => {
+                        pausado = false;
+                    }, 900);
+                },
+                { passive: true }
+            );
+        }
+
+        wrapper.addEventListener('mouseenter', () => {
+            pausado = true;
+        });
+        wrapper.addEventListener('mouseleave', () => {
+            pausado = false;
+        });
+
+        estadosVisibles.set(wrapper, true);
+        if (observadorVisibilidad) {
+            observadorVisibilidad.observe(wrapper);
+        }
 
         if (!reduceMotion) {
-            const cadencia = 3400 + (indiceGlobal % 5) * 650;
+            const cadencia = esCircular
+                ? 3900 + (indiceGlobal % 4) * 600
+                : 3500 + (indiceGlobal % 5) * 650;
+
             setInterval(() => {
-                if (pausado) return;
-                // Solo animar si es visible en el DOM (no dentro de una pestaña oculta)
-                if (marco.offsetParent === null) return;
-                mostrarIndice(actual + 1);
+                if (pausado || document.hidden) return;
+                if (wrapper.offsetParent === null) return;
+                if (observadorVisibilidad && !estadosVisibles.get(wrapper)) return;
+                irA(actual + 1);
             }, cadencia);
         }
     }
@@ -245,5 +361,5 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     const imagenes = document.querySelectorAll(selectores.join(', '));
-    imagenes.forEach((img, i) => inicializarPresentacionEnImagen(img, i));
+    imagenes.forEach((img, i) => inicializarCarruselEnImagen(img, i));
 });

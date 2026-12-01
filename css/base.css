@@ -48,9 +48,42 @@
     display: none !important;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: maoliSalidaVista 160ms ease-out both;
+}
+
+::view-transition-new(root) {
+    animation: maoliEntradaVista 240ms var(--ease-out) both;
+}
+
+@keyframes maoliSalidaVista {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.35;
+    }
+}
+
+@keyframes maoliEntradaVista {
+    from {
+        opacity: 0.35;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    background: var(--dominante);
     -webkit-text-size-adjust: 100%;
 }
 
@@ -58,7 +91,7 @@ body {
     font-family: var(--texto);
     font-size: 16.5px;
     color: var(--ciruela);
-    background: var(--perla);
+    background: var(--dominante);
     line-height: 1.62;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -291,11 +324,235 @@ img {
     }
 }
 
+/* ---- DIVULGACIÓN PROGRESIVA AL HACER SCROLL (una sola vez por bloque) ---- */
+.revelar-scroll {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.revelar-scroll.revelar-pendiente {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    will-change: opacity, transform;
+}
+
+.revelar-scroll.revelar-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        opacity 520ms var(--ease-out) var(--revelar-delay, 0ms),
+        transform 580ms var(--ease-out) var(--revelar-delay, 0ms);
+}
+
+/* ---- ESQUELETOS DE CARGA (Opción A: cambio de página, filtros e imágenes) ---- */
+@keyframes maoliShimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.maoli-shimmer {
+    background: linear-gradient(
+        105deg,
+        #f2e3e0 18%,
+        #fdf8f7 48%,
+        #eedad6 78%
+    );
+    background-size: 220% 100%;
+    animation: maoliShimmer 1.3s ease-in-out infinite;
+}
+
+.maoli-marco-carga {
+    background: linear-gradient(
+        105deg,
+        #f3e6e3 18%,
+        #fdf8f7 48%,
+        #efddd9 78%
+    );
+    background-size: 220% 100%;
+    animation: maoliShimmer 1.35s ease-in-out infinite;
+}
+
+img.maoli-img-cargando {
+    opacity: 0;
+    transition: opacity 320ms var(--ease-out);
+}
+
+img.maoli-img-lista {
+    opacity: 1;
+    transition: opacity 320ms var(--ease-out);
+}
+
+/* Cortina esqueleto cálida al cambiar de página del menú (evita parpadeo blanco) */
+.maoli-esqueleto-pagina {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    background: var(--dominante);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+    overflow: hidden;
+}
+
+.maoli-esqueleto-pagina.activo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.maoli-esqueleto-top {
+    height: 112px;
+    background: var(--ciruela);
+    border-bottom: 3px solid var(--laca);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.maoli-esqueleto-marca {
+    width: 150px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(250, 221, 225, 0.24);
+}
+
+.maoli-esqueleto-cuerpo {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 36px 24px;
+    display: grid;
+    gap: 24px;
+}
+
+.maoli-esqueleto-hero {
+    border-radius: 24px;
+    padding: 28px;
+    background: var(--perla);
+    border: 1px solid var(--borde);
+    display: grid;
+    gap: 12px;
+}
+
+.maoli-esqueleto-linea {
+    height: 14px;
+    border-radius: 999px;
+}
+
+.maoli-esqueleto-linea.corta {
+    width: 150px;
+    height: 12px;
+}
+
+.maoli-esqueleto-linea.titulo {
+    width: min(440px, 82%);
+    height: 30px;
+}
+
+.maoli-esqueleto-linea.media {
+    width: min(560px, 94%);
+}
+
+.maoli-esqueleto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.maoli-esqueleto-card {
+    background: var(--perla);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 14px;
+    display: grid;
+    gap: 12px;
+}
+
+.maoli-esqueleto-foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+}
+
+/* Micro-esqueleto suave al cambiar pestañas o filtros internos */
+.maoli-seccion-relativa {
+    position: relative;
+}
+
+.maoli-velo-seccion {
+    position: absolute;
+    inset: -6px;
+    z-index: 25;
+    border-radius: 20px;
+    background: rgba(252, 248, 246, 0.94);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(var(--velo-cols, 3), minmax(0, 1fr));
+    gap: 16px;
+    align-content: start;
+    opacity: 1;
+    transition: opacity 220ms var(--ease-out);
+    pointer-events: none;
+}
+
+.maoli-velo-seccion.oscuro {
+    background: rgba(51, 31, 25, 0.92);
+}
+
+.maoli-velo-seccion.oscuro .maoli-esqueleto-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(250, 221, 225, 0.18);
+}
+
+.maoli-velo-seccion.oscuro .maoli-shimmer {
+    background: linear-gradient(
+        105deg,
+        rgba(250, 221, 225, 0.10) 18%,
+        rgba(250, 221, 225, 0.24) 48%,
+        rgba(250, 221, 225, 0.10) 78%
+    );
+    background-size: 220% 100%;
+}
+
+.maoli-velo-seccion.saliendo {
+    opacity: 0;
+}
+
+@media (max-width: 820px) {
+    .maoli-esqueleto-grid,
+    .maoli-velo-seccion {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .maoli-esqueleto-grid,
+    .maoli-velo-seccion {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    .revelar-scroll,
+    .revelar-scroll.revelar-pendiente {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .maoli-esqueleto-pagina {
+        display: none !important;
     }
 }

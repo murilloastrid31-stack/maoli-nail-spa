@@ -667,8 +667,19 @@ document.addEventListener('DOMContentLoaded', () => {
             if (visibles.length && !visibles.some((v) => v.id === oniActivaId)) {
                 oniActivaId = visibles[0].id;
             }
-            renderizarGridAtlas();
-            renderizarFichaDetalle();
+            const actualizarAtlas = () => {
+                renderizarGridAtlas();
+                renderizarFichaDetalle();
+            };
+            if (window.MaoliAnimaciones && contGrid) {
+                window.MaoliAnimaciones.transicionSeccion(contGrid, actualizarAtlas, {
+                    columnas: 3,
+                    tarjetas: 3,
+                    duracion: 160
+                });
+            } else {
+                actualizarAtlas();
+            }
         });
     });
 
@@ -731,7 +742,15 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             btn.classList.add('activo');
             btn.setAttribute('aria-selected', 'true');
-            renderizarHabito(btn.dataset.habito);
+            if (window.MaoliAnimaciones && panelHabito) {
+                window.MaoliAnimaciones.transicionSeccion(panelHabito, () => renderizarHabito(btn.dataset.habito), {
+                    columnas: 2,
+                    tarjetas: 2,
+                    duracion: 150
+                });
+            } else {
+                renderizarHabito(btn.dataset.habito);
+            }
         });
     });
     renderizarHabito('lavado');

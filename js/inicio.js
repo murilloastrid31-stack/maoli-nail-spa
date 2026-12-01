@@ -101,27 +101,42 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             if (!railServicios) return;
-            const cards = railServicios.querySelectorAll('.card-conversion');
-            let visibles = 0;
-            cards.forEach((card) => {
-                const cats = (card.dataset.categoria || '').split(',');
-                const mostrar = cat === 'todos' || cats.includes(cat);
-                card.hidden = !mostrar;
-                if (mostrar) visibles++;
-            });
 
-            if (contadorServicios) {
-                contadorServicios.textContent = `Mostrando ${visibles} de ${cards.length} opciones disponibles`;
+            const aplicarFiltro = () => {
+                const cards = railServicios.querySelectorAll('.card-conversion');
+                let visibles = 0;
+                cards.forEach((card) => {
+                    const cats = (card.dataset.categoria || '').split(',');
+                    const mostrar = cat === 'todos' || cats.includes(cat);
+                    card.hidden = !mostrar;
+                    if (mostrar) visibles++;
+                });
+
+                if (contadorServicios) {
+                    contadorServicios.textContent = `Mostrando ${visibles} de ${cards.length} opciones disponibles`;
+                }
+
+                railServicios.scrollTo({ left: 0, behavior: 'smooth' });
+                setTimeout(actualizarProgresoRail, 120);
+            };
+
+            if (window.MaoliAnimaciones) {
+                window.MaoliAnimaciones.transicionSeccion(railServicios, aplicarFiltro, {
+                    columnas: 3,
+                    tarjetas: 3,
+                    oscuro: true,
+                    duracion: 160
+                });
+            } else {
+                aplicarFiltro();
             }
-
-            railServicios.scrollTo({ left: 0, behavior: 'smooth' });
-            setTimeout(actualizarProgresoRail, 120);
         });
     });
 
     // 3. Pestañas subrayadas de "Recomendados por ocasión" (banda blanca)
     const tabsOcasion = document.querySelectorAll('.tab-linea');
     const panelesOcasion = document.querySelectorAll('.grid-editorial');
+    const contenedorTabsOcasion = panelesOcasion.length ? panelesOcasion[0].parentElement : null;
 
     tabsOcasion.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -131,9 +146,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 t.classList.toggle('activo', activo);
                 t.setAttribute('aria-selected', activo ? 'true' : 'false');
             });
-            panelesOcasion.forEach((panel) => {
-                panel.hidden = panel.id !== destino;
-            });
+
+            const cambiarPanel = () => {
+                panelesOcasion.forEach((panel) => {
+                    panel.hidden = panel.id !== destino;
+                });
+            };
+
+            if (window.MaoliAnimaciones && contenedorTabsOcasion) {
+                window.MaoliAnimaciones.transicionSeccion(contenedorTabsOcasion, cambiarPanel, {
+                    columnas: 4,
+                    tarjetas: 4,
+                    duracion: 160
+                });
+            } else {
+                cambiarPanel();
+            }
         });
     });
 });

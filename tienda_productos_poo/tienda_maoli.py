@@ -5,7 +5,7 @@
 
 import os
 import tkinter as tk
-from PIL import Image, ImageTk
+from PIL import Image, ImageTk, ImageOps
 from productos import crear_lista, Mantequilla, Crema, Oleo, Base
 
 # Colores de Maoli Nail Spa (paleta Mocha Mousse)
@@ -35,7 +35,7 @@ actual = lista[0]
 
 def cargar_foto(archivo, ancho, alto):
     ruta = os.path.join(carpeta, "imagenes", archivo)
-    img = Image.open(ruta).resize((ancho, alto))
+    img = ImageOps.fit(Image.open(ruta), (ancho, alto))
     return ImageTk.PhotoImage(img)
 
 

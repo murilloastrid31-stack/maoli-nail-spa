@@ -214,8 +214,9 @@
 
 .prod-media img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 4.4;
     object-fit: cover;
+    object-position: center;
     display: block;
 }
 
@@ -432,8 +433,11 @@
 
 .modal-caja img {
     width: 100%;
-    height: 230px;
-    object-fit: cover;
+    height: 290px;
+    object-fit: contain;
+    background: var(--dominante);
+    padding: 12px;
+    border-bottom: 1px solid var(--borde);
     display: block;
 }
 
